@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+*.key
+
+# macOS
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+# Cursor local settings
+.cursor/
+
+# Test and cache files
+.pytest_cache/
+.mypy_cache/
+
+# Logs
+*.log
+
+# Generated plots
+results/*.png
+results/*.pdf
+
+# Temporary files
+*.tmp
+*.bak

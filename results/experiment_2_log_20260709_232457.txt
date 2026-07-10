@@ -1,0 +1,10 @@
+Experiment 2: Utility Weight Sensitivity
+Random seed: 42
+Steps per policy: 20
+Log file: results/experiment_2_log_20260709_232457.txt
+CSV summary file: results/experiment_2_summary_20260709_232457.csv
+
+===== Running Policy: throughput_focused =====
+Utility weights: {'throughput_weight': 1.0, 'interference_weight': 0.5, 'energy_weight': 0.3}
+
+----------------------------

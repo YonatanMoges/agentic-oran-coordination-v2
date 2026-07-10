@@ -1,0 +1,187 @@
+Experiment: balanced
+Utility weights: {'throughput_weight': 1.0, 'interference_weight': 1.0, 'energy_weight': 0.8}
+Log file: experiment_balanced_20260530_171904.txt
+
+===== Running Baseline =====
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+
+Baseline | Step 1
+Throughput: 5
+Interference: 1
+Energy: 1
+Reward: 4.5
+Coordination Summary: Baseline mode: actions executed without explicit coordination.
+Conflict Detected: False
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'high', 'reason': 'Throughput is low', 'constraint': 'Limit interference', 'priority': 0.8}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Prioritize throughput recovery', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.7}
+
+Baseline | Step 2
+Throughput: 15
+Interference: 6
+Energy: 6
+Reward: 12.0
+Coordination Summary: Baseline mode: actions executed without explicit coordination.
+Conflict Detected: False
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'medium', 'reason': 'Interference is high', 'constraint': 'Limit interference', 'priority': 0.9}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE2', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+
+Baseline | Step 3
+Throughput: 10
+Interference: 3
+Energy: 3
+Reward: 8.5
+Coordination Summary: Baseline mode: actions executed without explicit coordination.
+Conflict Detected: False
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+
+Baseline | Step 4
+Throughput: 5
+Interference: 1
+Energy: 1
+Reward: 4.5
+Coordination Summary: Baseline mode: actions executed without explicit coordination.
+Conflict Detected: False
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'high', 'reason': 'Throughput is low', 'constraint': 'Limit interference', 'priority': 0.8}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Prioritize throughput recovery', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.7}
+
+Baseline | Step 5
+Throughput: 15
+Interference: 6
+Energy: 6
+Reward: 12.0
+Coordination Summary: Baseline mode: actions executed without explicit coordination.
+Conflict Detected: False
+
+==== Baseline Summary ====
+Average Throughput: 10.00
+Average Interference: 3.40
+Average Energy: 3.40
+Average Reward: 8.30
+
+===== Running Proposed =====
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+
+Coordination Engine
+Received from PowerAgent: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Received from ResourceAgent: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+Initial -> Power: low, User: UE1, Interference: 1
+No conflict detected. Original proposals accepted.
+
+Proposed | Step 1
+Throughput: 5
+Interference: 1
+Energy: 1
+Reward: 4.5
+Coordination Summary: Proposed mode: structured messages used for explicit conflict detection and negotiation.
+Conflict Detected: False
+Negotiation Rounds:
+  Round 1 | agreement | CoordinationEngine
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'high', 'reason': 'Throughput is low', 'constraint': 'Limit interference', 'priority': 0.8}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Prioritize throughput recovery', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.7}
+
+Coordination Engine
+Received from PowerAgent: {'agent': 'PowerAgent', 'proposal': 'high', 'reason': 'Throughput is low', 'constraint': 'Limit interference', 'priority': 0.8}
+Received from ResourceAgent: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Prioritize throughput recovery', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.7}
+Initial -> Power: high, User: UE1, Interference: 6
+Conflict detected: High interference
+Negotiation Result -> Power: medium, User: UE1
+Negotiation Reason -> Selected medium because it achieved the highest utility score (4.60).
+
+Proposed | Step 2
+Throughput: 10
+Interference: 3
+Energy: 3
+Reward: 8.5
+Coordination Summary: Proposed mode: structured messages used for explicit conflict detection and negotiation.
+Conflict Detected: True
+Negotiation Rounds:
+  Round 1 | objection | ResourceAgent
+  Round 2 | revision | PowerAgent
+  Round 3 | agreement | CoordinationEngine
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE2', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+
+Coordination Engine
+Received from PowerAgent: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Received from ResourceAgent: {'agent': 'ResourceAgent', 'proposal': 'UE2', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+Initial -> Power: low, User: UE2, Interference: 1
+No conflict detected. Original proposals accepted.
+
+Proposed | Step 3
+Throughput: 5
+Interference: 1
+Energy: 1
+Reward: 4.5
+Coordination Summary: Proposed mode: structured messages used for explicit conflict detection and negotiation.
+Conflict Detected: False
+Negotiation Rounds:
+  Round 1 | agreement | CoordinationEngine
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'high', 'reason': 'Throughput is low', 'constraint': 'Limit interference', 'priority': 0.8}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Prioritize throughput recovery', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.7}
+
+Coordination Engine
+Received from PowerAgent: {'agent': 'PowerAgent', 'proposal': 'high', 'reason': 'Throughput is low', 'constraint': 'Limit interference', 'priority': 0.8}
+Received from ResourceAgent: {'agent': 'ResourceAgent', 'proposal': 'UE1', 'reason': 'Prioritize throughput recovery', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.7}
+Initial -> Power: high, User: UE1, Interference: 6
+Conflict detected: High interference
+Negotiation Result -> Power: medium, User: UE1
+Negotiation Reason -> Selected medium because it achieved the highest utility score (4.60).
+
+Proposed | Step 4
+Throughput: 10
+Interference: 3
+Energy: 3
+Reward: 8.5
+Coordination Summary: Proposed mode: structured messages used for explicit conflict detection and negotiation.
+Conflict Detected: True
+Negotiation Rounds:
+  Round 1 | objection | ResourceAgent
+  Round 2 | revision | PowerAgent
+  Round 3 | agreement | CoordinationEngine
+
+----------------------------
+Power Agent Message: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Resource Agent Message: {'agent': 'ResourceAgent', 'proposal': 'UE2', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+
+Coordination Engine
+Received from PowerAgent: {'agent': 'PowerAgent', 'proposal': 'low', 'reason': 'Network conditions are stable', 'constraint': 'Limit interference', 'priority': 0.5}
+Received from ResourceAgent: {'agent': 'ResourceAgent', 'proposal': 'UE2', 'reason': 'Balanced resource allocation', 'constraint': 'Avoid overloaded RBG allocation', 'priority': 0.5}
+Initial -> Power: low, User: UE2, Interference: 1
+No conflict detected. Original proposals accepted.
+
+Proposed | Step 5
+Throughput: 5
+Interference: 1
+Energy: 1
+Reward: 4.5
+Coordination Summary: Proposed mode: structured messages used for explicit conflict detection and negotiation.
+Conflict Detected: False
+Negotiation Rounds:
+  Round 1 | agreement | CoordinationEngine
+
+==== Proposed Summary ====
+Average Throughput: 7.00
+Average Interference: 1.80
+Average Energy: 1.80
+Average Reward: 6.10
