@@ -66,7 +66,7 @@ def run_mode(mode="baseline", steps=5, scenario="normal"):
         power = power_message["proposal"]
         user = resource_message["proposal"]
 
-        initial_result = env.step(power, user)
+        initial_result = env.evaluate_action(power, user)
 
         if mode == "baseline":
             power, user, coordination_log = baseline_coordination(power, user)
@@ -75,7 +75,8 @@ def run_mode(mode="baseline", steps=5, scenario="normal"):
             power, user, coordination_log = proposed_coordination(
                 power_message,
                 resource_message,
-                initial_result["interference"]
+                initial_result["interference"],
+                env
             )
 
         else:

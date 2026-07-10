@@ -6,7 +6,6 @@ from config import (
     INTERFERENCE_WEIGHT,
     ENERGY_WEIGHT
 )
-from environment import simulate_environment
 
 
 CONFLICT_PENALTY_WEIGHT = 2.0
@@ -52,7 +51,7 @@ def baseline_coordination(power, user):
     return power, user, coordination_log
 
 
-def proposed_coordination(power_message, resource_message, interference):
+def proposed_coordination(power_message, resource_message, interference, env):
     power = power_message["proposal"]
     user = resource_message["proposal"]
 
@@ -84,7 +83,7 @@ def proposed_coordination(power_message, resource_message, interference):
         best_utility = float("-inf")
 
         for candidate in candidate_powers:
-            candidate_result = simulate_environment(candidate, user)
+            candidate_result = env.evaluate_action(candidate, user)
             utility = calculate_utility(candidate_result)
 
             candidate_evaluations.append({

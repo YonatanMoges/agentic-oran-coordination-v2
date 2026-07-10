@@ -1,0 +1,4 @@
+policy,steps,throughput_weight,interference_weight,energy_weight,avg_throughput,avg_interference,avg_energy,avg_reward,conflicts_detected,negotiations_triggered,actions_changed
+throughput_focused,20,1.0,0.5,0.3,16.27,2.2,2.2,15.17,12,12,12
+balanced,20,1.0,1.0,0.8,16.27,2.2,2.2,15.17,12,12,12
+safety_focused,20,1.0,2.0,1.5,16.27,2.2,2.2,15.17,12,12,12

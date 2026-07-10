@@ -80,13 +80,11 @@ class ORANEnvironment:
         }
         return power_map[power]
 
-    def step(self, power, user):
+    def evaluate_action(self, power, user):
         """
-        Apply power and user allocation decision, then compute KPIs.
+        Compute KPIs for a candidate action using the current state.
+        Does not mutate users, buffers, channel quality, or random state.
         """
-
-        self.update_network_state()
-
         power_value = self.power_to_value(power)
         selected_user = self.users[user]
 
@@ -114,7 +112,19 @@ class ORANEnvironment:
             "scenario": self.scenario
         }
 
+    def apply_action(self, power, user, result):
+        """
+        Apply the selected action once to the environment state.
+        In this simplified model, action effects are reflected in KPIs only.
+        """
+        pass
 
-def simulate_environment(power, user, scenario="normal"):
-    env = ORANEnvironment(scenario=scenario)
-    return env.step(power, user)
+    def step(self, power, user):
+        """
+        Evaluate the selected action, apply it once, then advance state
+        for the next time step.
+        """
+        result = self.evaluate_action(power, user)
+        self.apply_action(power, user, result)
+        self.update_network_state()
+        return result
