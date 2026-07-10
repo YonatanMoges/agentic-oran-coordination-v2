@@ -1,0 +1,112 @@
+# tests/test_v2_2_rbg_allocation.py
+
+import copy
+import random
+import unittest
+from unittest.mock import patch
+
+from agents import ResourceAgent, allocate_rbgs_by_buffer
+from config import RBGS
+from environment import ORANEnvironment
+
+
+class TestV22RBGAllocation(unittest.TestCase):
+
+    def setUp(self):
+        self.env = ORANEnvironment(scenario="normal")
+        self.agent = ResourceAgent()
+
+    def test_resource_agent_allocates_all_four_rbgs(self):
+        state = self.env.get_state()
+        message = self.agent.propose_action(state)
+        allocation = message["proposal"]
+
+        self.assertEqual(set(allocation.keys()), set(RBGS))
+        self.assertEqual(len(allocation), 4)
+        for rbg, user in allocation.items():
+            self.assertIn(rbg, RBGS)
+            self.assertIn(user, self.env.users)
+
+    def test_active_ues_receive_at_least_one_rbg(self):
+        users = self.env.users
+        allocation = allocate_rbgs_by_buffer(users, RBGS)
+        active_users = [user for user in users if users[user]["buffer"] > 0]
+
+        for user in active_users:
+            assigned = sum(1 for assigned_user in allocation.values() if assigned_user == user)
+            self.assertGreaterEqual(assigned, 1)
+
+    def test_validate_allocation_rejects_unknown_ue_or_rbg(self):
+        valid = self.agent.propose_action(self.env.get_state())["proposal"]
+
+        with self.assertRaises(ValueError):
+            self.env.validate_allocation({"RBG1": "UE1", "RBG2": "UE2"})
+
+        bad_ue = dict(valid)
+        bad_ue["RBG1"] = "UE9"
+        with self.assertRaises(ValueError):
+            self.env.validate_allocation(bad_ue)
+
+        bad_rbg = dict(valid)
+        bad_rbg["RBG9"] = bad_rbg.pop("RBG1")
+        with self.assertRaises(ValueError):
+            self.env.validate_allocation(bad_rbg)
+
+    def test_evaluate_action_does_not_mutate_state(self):
+        allocation = self.agent.propose_action(self.env.get_state())["proposal"]
+        before_users = copy.deepcopy(self.env.users)
+        rng_state = random.getstate()
+
+        self.env.evaluate_action("medium", allocation)
+
+        self.assertEqual(self.env.users, before_users)
+        self.assertEqual(random.getstate(), rng_state)
+
+    def test_step_advances_state_once(self):
+        allocation = self.agent.propose_action(self.env.get_state())["proposal"]
+
+        random.seed(7)
+        env_manual = ORANEnvironment(scenario="normal")
+        result = env_manual.evaluate_action("medium", allocation)
+        env_manual.apply_action("medium", allocation, result)
+        env_manual.update_network_state()
+        manual_state = copy.deepcopy(env_manual.users)
+
+        random.seed(7)
+        env_step = ORANEnvironment(scenario="normal")
+        env_step.step("medium", allocation)
+        step_state = copy.deepcopy(env_step.users)
+
+        self.assertEqual(manual_state, step_state)
+
+    def test_buffers_reduced_before_arrivals(self):
+        allocation = self.agent.propose_action(self.env.get_state())["proposal"]
+        result = self.env.evaluate_action("high", allocation)
+        buffers_before_apply = {
+            user: self.env.users[user]["buffer"] for user in self.env.users
+        }
+
+        self.env.apply_action("high", allocation, result)
+
+        for user, metrics in result["per_user_metrics"].items():
+            expected = max(0, round(buffers_before_apply[user] - metrics["throughput"], 2))
+            self.assertEqual(self.env.users[user]["buffer"], expected)
+            self.assertEqual(self.env.users[user]["previous_throughput"], metrics["throughput"])
+
+        buffers_after_apply = {
+            user: self.env.users[user]["buffer"] for user in self.env.users
+        }
+        arrival_rates = {
+            user: self.env.users[user]["arrival_rate"] for user in self.env.users
+        }
+
+        with patch("environment.random.randint", return_value=0):
+            self.env.update_network_state()
+
+        for user in self.env.users:
+            expected = round(buffers_after_apply[user] + arrival_rates[user], 2)
+            self.assertEqual(self.env.users[user]["buffer"], expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

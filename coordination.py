@@ -38,29 +38,32 @@ def detect_conflict(power, interference):
     return interference > INTERFERENCE_THRESHOLD
 
 
-def baseline_coordination(power, user):
+def baseline_coordination(power, allocation):
     coordination_log = {
         "coordination_type": "baseline",
         "conflict_detected": False,
         "negotiation_rounds": [],
         "final_power": power,
-        "final_user": user,
+        "final_allocation": allocation,
         "summary": "Baseline mode: actions executed without explicit coordination."
     }
 
-    return power, user, coordination_log
+    return power, allocation, coordination_log
 
 
 def proposed_coordination(power_message, resource_message, interference, env):
     power = power_message["proposal"]
-    user = resource_message["proposal"]
+    allocation = resource_message["proposal"]
 
     negotiation_rounds = []
 
     print("\nCoordination Engine")
     print(f"Received from PowerAgent: {power_message}")
     print(f"Received from ResourceAgent: {resource_message}")
-    print(f"Initial -> Power: {power}, User: {user}, Interference: {interference}")
+    print(
+        f"Initial -> Power: {power}, Allocation: {allocation}, "
+        f"Interference: {interference}"
+    )
 
     conflict_detected = detect_conflict(power, interference)
 
@@ -83,7 +86,7 @@ def proposed_coordination(power_message, resource_message, interference, env):
         best_utility = float("-inf")
 
         for candidate in candidate_powers:
-            candidate_result = env.evaluate_action(candidate, user)
+            candidate_result = env.evaluate_action(candidate, allocation)
             utility = calculate_utility(candidate_result)
 
             candidate_evaluations.append({
@@ -122,7 +125,7 @@ def proposed_coordination(power_message, resource_message, interference, env):
             "type": "agreement",
             "agent": "CoordinationEngine",
             "final_power": power,
-            "final_user": user,
+            "final_allocation": allocation,
             "message": "Final coordinated action accepted after negotiation."
         }
         negotiation_rounds.append(agreement)
@@ -138,7 +141,7 @@ def proposed_coordination(power_message, resource_message, interference, env):
                 f"Weights(T={THROUGHPUT_WEIGHT}, I={INTERFERENCE_WEIGHT}, E={ENERGY_WEIGHT})"
             )
 
-        print(f"Negotiation Result -> Power: {power}, User: {user}")
+        print(f"Negotiation Result -> Power: {power}, Allocation: {allocation}")
         print(f"Negotiation Reason -> {revision_reason}")
 
     else:
@@ -149,7 +152,7 @@ def proposed_coordination(power_message, resource_message, interference, env):
             "type": "agreement",
             "agent": "CoordinationEngine",
             "final_power": power,
-            "final_user": user,
+            "final_allocation": allocation,
             "message": "No conflict detected. Original proposals accepted."
         }
         negotiation_rounds.append(agreement)
@@ -158,12 +161,12 @@ def proposed_coordination(power_message, resource_message, interference, env):
         "coordination_type": "proposed",
         "conflict_detected": conflict_detected,
         "initial_power": power_message["proposal"],
-        "initial_user": resource_message["proposal"],
+        "initial_allocation": resource_message["proposal"],
         "final_power": power,
-        "final_user": user,
+        "final_allocation": allocation,
         "interference": interference,
         "negotiation_rounds": negotiation_rounds,
         "summary": "Proposed mode: structured messages used for explicit conflict detection, utility-aware negotiation, and action selection."
     }
 
-    return power, user, coordination_log
+    return power, allocation, coordination_log

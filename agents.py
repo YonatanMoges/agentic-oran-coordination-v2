@@ -1,7 +1,38 @@
 # agents.py
 
-import random
-from config import USERS
+from config import RBGS, USERS
+
+
+def allocate_rbgs_by_buffer(users, rbgs):
+    """
+    Version 2.2: deterministic RBG allocation based primarily on buffer demand.
+
+    1. Active UEs (buffer > 0) receive at least one RBG when enough RBGs exist.
+    2. Remaining RBGs go to the UEs with the highest buffer demand.
+    """
+    rbgs_list = list(rbgs)
+    sorted_users = sorted(
+        users.keys(),
+        key=lambda user: (-users[user]["buffer"], user),
+    )
+    active_users = [user for user in sorted_users if users[user]["buffer"] > 0]
+
+    if not active_users:
+        active_users = list(sorted_users)
+
+    allocation = {}
+
+    if len(active_users) <= len(rbgs_list):
+        for index, user in enumerate(active_users):
+            allocation[rbgs_list[index]] = user
+        remaining_rbgs = rbgs_list[len(active_users):]
+    else:
+        remaining_rbgs = rbgs_list
+
+    for rbg in remaining_rbgs:
+        allocation[rbg] = sorted_users[0]
+
+    return allocation
 
 
 class PowerAgent:
@@ -52,26 +83,27 @@ class PowerAgent:
 
 class ResourceAgent:
     """
-    Version 2.1 scaffolding: selects among all UEs present in environment state.
-    RBG assignment is not yet implemented.
+    Version 2.2: proposes a full RBG allocation dictionary for all four RBGs.
     """
 
     def observe(self, state):
         return state
 
     def propose_action(self, state):
-
         users = state.get("users")
+        rbgs = state.get("rbgs", RBGS)
 
         if users:
-            # Version 2.1: choose from UE1, UE2, and UE3 based on buffer demand.
-            proposal = max(users, key=lambda user: users[user]["buffer"])
-            reason = "Selected user with highest buffer demand"
+            proposal = allocate_rbgs_by_buffer(users, rbgs)
+            reason = (
+                "Allocated RBGs by buffer demand with at least one RBG "
+                "for each active UE when possible"
+            )
             priority = 0.8
-
         else:
-            proposal = random.choice(USERS)
-            reason = "Balanced resource allocation"
+            fallback_user = USERS[0]
+            proposal = {rbg: fallback_user for rbg in rbgs}
+            reason = "Fallback balanced resource allocation"
             priority = 0.5
 
         return {

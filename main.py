@@ -30,7 +30,6 @@ def build_agent_state(previous_result, env):
     state = previous_result.copy()
     env_state = env.get_state()
     state["users"] = env_state["users"]
-    # Version 2.1 scaffolding: expose RBG list to agents without changing interfaces.
     state["rbgs"] = env_state["rbgs"]
     return state
 
@@ -67,15 +66,17 @@ def run_mode(mode="baseline", steps=5, scenario="normal"):
         print("Resource Agent Message:", resource_message)
 
         power = power_message["proposal"]
-        user = resource_message["proposal"]
+        allocation = resource_message["proposal"]
 
-        initial_result = env.evaluate_action(power, user)
+        initial_result = env.evaluate_action(power, allocation)
 
         if mode == "baseline":
-            power, user, coordination_log = baseline_coordination(power, user)
+            power, allocation, coordination_log = baseline_coordination(
+                power, allocation
+            )
 
         elif mode == "proposed":
-            power, user, coordination_log = proposed_coordination(
+            power, allocation, coordination_log = proposed_coordination(
                 power_message,
                 resource_message,
                 initial_result["interference"],
@@ -88,7 +89,7 @@ def run_mode(mode="baseline", steps=5, scenario="normal"):
         coordination_log["step"] = step
         coordination_logs.append(coordination_log)
 
-        final_result = env.step(power, user)
+        final_result = env.step(power, allocation)
         results.append(final_result)
 
         log_metrics(step, final_result, mode.capitalize(), coordination_log)
