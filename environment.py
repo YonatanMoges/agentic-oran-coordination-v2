@@ -1,8 +1,16 @@
 # environment.py
 
-import copy
+import math
 import random
-from config import BETA, RBGS, USERS
+
+from config import (
+    BANDWIDTH_PER_RBG,
+    BETA,
+    INTERFERENCE_COEFF,
+    NOISE,
+    RBGS,
+    TRANSMIT_POWER,
+)
 
 
 class ORANEnvironment:
@@ -11,14 +19,13 @@ class ORANEnvironment:
     persistent users, channel quality, buffer demand, interference coupling,
     and KPI computation.
 
-    Version 2.1 scaffolding:
-    - Three persistent UEs (UE1, UE2, UE3) with extended per-UE state.
-    - Four RBG identifiers (RBG1–RBG4) tracked for future allocation logic.
-
-    Version 2.2:
-    - Explicit RBG allocation dictionaries map each RBG to a UE.
-    - Per-UE throughput scales with allocated RBG count using the simplified KPI model.
-    - System-level KPIs aggregate served traffic across allocated UEs.
+    Version 2.3:
+    - Per-RBG signal, interference, SINR, throughput, and energy calculations.
+    - Global power maps to explicit transmit-power values on every active RBG.
+    - System interference (top-level ``interference`` field) is the average
+      per-RBG experienced interference coupling term across active RBGs.
+      Noise is excluded from this metric because it is a constant baseline.
+    - Total energy is the sum of transmit power consumed on all active RBGs.
     """
 
     def __init__(self, scenario="normal"):
@@ -97,12 +104,9 @@ class ORANEnvironment:
             if user not in self.users:
                 raise ValueError(f"Unknown UE in allocation: {user}")
 
-    def _count_rbgs_per_user(self, allocation):
-        """Version 2.2: count how many RBGs each UE receives."""
-        counts = {user: 0 for user in self.users}
-        for user in allocation.values():
-            counts[user] += 1
-        return counts
+    def _is_rbg_active(self, user):
+        """Version 2.3: an RBG is active when its allocated UE has queued data."""
+        return self.users[user]["buffer"] > 0
 
     def update_network_state(self):
         """
@@ -131,74 +135,138 @@ class ORANEnvironment:
         }
 
     def power_to_value(self, power):
-        power_map = {
-            "low": 1,
-            "medium": 2,
-            "high": 3
-        }
-        return power_map[power]
+        """Version 2.3: map global power level to explicit transmit power."""
+        if power not in TRANSMIT_POWER:
+            raise ValueError(f"Unknown power level: {power}")
+        return TRANSMIT_POWER[power]
 
-    def _compute_ue_metrics(self, user, num_rbgs, power_value):
+    def _compute_per_rbg_metrics(self, allocation, transmit_power):
         """
-        Version 2.2: simplified per-UE KPIs scaled by allocated RBG count.
-        Per-RBG power levels and detailed interference coupling are not yet modeled.
+        Version 2.3: compute physically consistent KPIs for each allocated RBG.
+
+        Useful signal on an active RBG:
+            transmit_power × allocated UE channel quality
+        Interference coupling on each active RBG:
+            INTERFERENCE_COEFF × total active transmit power
+        Per-RBG throughput (uncapped):
+            BANDWIDTH_PER_RBG × log2(1 + sinr)
         """
-        if num_rbgs == 0:
-            return {
-                "throughput": 0.0,
-                "sinr": 0.0,
-                "num_rbgs": 0,
-                "buffer": self.users[user]["buffer"],
-                "channel_quality": self.users[user]["channel_quality"],
+        active_items = [
+            (rbg, user)
+            for rbg, user in allocation.items()
+            if self._is_rbg_active(user)
+        ]
+        total_active_power = transmit_power * len(active_items)
+        per_rbg_metrics = {}
+
+        for rbg, user in allocation.items():
+            if not self._is_rbg_active(user):
+                per_rbg_metrics[rbg] = {
+                    "user": user,
+                    "active": False,
+                    "signal": 0.0,
+                    "interference": 0.0,
+                    "sinr": 0.0,
+                    "throughput": 0.0,
+                    "energy": 0.0,
+                }
+                continue
+
+            channel_quality = self.users[user]["channel_quality"]
+            signal = transmit_power * channel_quality
+            interference = INTERFERENCE_COEFF * total_active_power
+            sinr = signal / (NOISE + interference)
+            throughput = BANDWIDTH_PER_RBG * math.log2(1 + sinr)
+            energy = transmit_power
+
+            per_rbg_metrics[rbg] = {
+                "user": user,
+                "active": True,
+                "signal": round(signal, 2),
+                "interference": round(interference, 2),
+                "sinr": round(sinr, 2),
+                "throughput": round(throughput, 2),
+                "energy": round(energy, 2),
             }
 
-        channel_quality = self.users[user]["channel_quality"]
-        buffer = self.users[user]["buffer"]
+        return per_rbg_metrics
 
-        interference = power_value ** 2
-        sinr = (channel_quality * power_value) / (1 + 0.5 * interference)
-        throughput = min(buffer, sinr * 2 * num_rbgs)
-
-        return {
-            "throughput": round(throughput, 2),
-            "sinr": round(sinr, 2),
-            "num_rbgs": num_rbgs,
-            "buffer": buffer,
-            "channel_quality": channel_quality,
-        }
-
-    def evaluate_action(self, power, allocation):
+    def _aggregate_user_metrics(self, allocation, per_rbg_metrics):
         """
-        Compute system and per-UE KPIs for a candidate action using the current state.
-        Does not mutate users, buffers, channel quality, or random state.
-
-        Version 2.2: allocation is a dict mapping each RBG to a UE.
+        Version 2.3: sum uncapped per-RBG throughput by UE and cap by buffer.
         """
-        self.validate_allocation(allocation)
+        raw_by_user = {user: 0.0 for user in self.users}
+        sinr_values = {user: [] for user in self.users}
+        rbg_counts = {user: 0 for user in self.users}
+        active_rbg_counts = {user: 0 for user in self.users}
 
-        power_value = self.power_to_value(power)
-        rbg_counts = self._count_rbgs_per_user(allocation)
+        for rbg, user in allocation.items():
+            rbg_counts[user] += 1
+            metrics = per_rbg_metrics[rbg]
+            if metrics["active"]:
+                active_rbg_counts[user] += 1
+                raw_by_user[user] += metrics["throughput"]
+                sinr_values[user].append(metrics["sinr"])
 
         per_user_metrics = {}
         for user in self.users:
-            per_user_metrics[user] = self._compute_ue_metrics(
-                user,
-                rbg_counts[user],
-                power_value,
+            buffer = self.users[user]["buffer"]
+            raw_throughput = round(raw_by_user[user], 2)
+            served_throughput = round(min(buffer, raw_throughput), 2)
+            avg_sinr = (
+                round(sum(sinr_values[user]) / len(sinr_values[user]), 2)
+                if sinr_values[user]
+                else 0.0
             )
 
-        total_throughput = sum(
-            metrics["throughput"] for metrics in per_user_metrics.values()
+            per_user_metrics[user] = {
+                "throughput": served_throughput,
+                "raw_throughput": raw_throughput,
+                "sinr": avg_sinr,
+                "num_rbgs": rbg_counts[user],
+                "active_rbgs": active_rbg_counts[user],
+                "buffer": buffer,
+                "channel_quality": self.users[user]["channel_quality"],
+            }
+
+        return per_user_metrics
+
+    def evaluate_action(self, power, allocation):
+        """
+        Compute system, per-RBG, and per-UE KPIs for a candidate action.
+        Does not mutate users, buffers, channel quality, or random state.
+        """
+        self.validate_allocation(allocation)
+
+        transmit_power = self.power_to_value(power)
+        per_rbg_metrics = self._compute_per_rbg_metrics(allocation, transmit_power)
+        per_user_metrics = self._aggregate_user_metrics(allocation, per_rbg_metrics)
+
+        total_throughput = round(
+            sum(metrics["throughput"] for metrics in per_user_metrics.values()),
+            2,
         )
 
-        interference = power_value ** 2
-        energy = power_value ** 2
-        reward = total_throughput - BETA * energy
+        active_interferences = [
+            metrics["interference"]
+            for metrics in per_rbg_metrics.values()
+            if metrics["active"]
+        ]
+        system_interference = (
+            round(sum(active_interferences) / len(active_interferences), 2)
+            if active_interferences
+            else 0.0
+        )
+
+        total_energy = round(
+            sum(metrics["energy"] for metrics in per_rbg_metrics.values()),
+            2,
+        )
 
         active_sinrs = [
             metrics["sinr"]
-            for metrics in per_user_metrics.values()
-            if metrics["num_rbgs"] > 0
+            for metrics in per_rbg_metrics.values()
+            if metrics["active"]
         ]
         system_sinr = (
             round(sum(active_sinrs) / len(active_sinrs), 2)
@@ -206,18 +274,21 @@ class ORANEnvironment:
             else 0.0
         )
 
+        reward = round(total_throughput - BETA * total_energy, 2)
+
         primary_user = max(
             self.users,
             key=lambda user: (self.users[user]["buffer"], user),
         )
 
         return {
-            "throughput": round(total_throughput, 2),
-            "interference": round(interference, 2),
-            "energy": round(energy, 2),
-            "reward": round(reward, 2),
+            "throughput": total_throughput,
+            "interference": system_interference,
+            "energy": total_energy,
+            "reward": reward,
             "sinr": system_sinr,
             "allocation": dict(allocation),
+            "per_rbg_metrics": per_rbg_metrics,
             "per_user_metrics": per_user_metrics,
             "buffer": self.users[primary_user]["buffer"],
             "channel_quality": self.users[primary_user]["channel_quality"],
@@ -227,7 +298,7 @@ class ORANEnvironment:
     def apply_action(self, power, allocation, result):
         """
         Apply the selected action once to the environment state.
-        Version 2.2: subtract served throughput from each allocated UE's buffer
+        Version 2.2: subtract served throughput from each UE's buffer
         and record previous_throughput before arrivals are added.
         """
         self.validate_allocation(allocation)
