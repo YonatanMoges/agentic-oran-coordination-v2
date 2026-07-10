@@ -28,7 +28,10 @@ class Tee:
 
 def build_agent_state(previous_result, env):
     state = previous_result.copy()
-    state["users"] = env.get_state()["users"]
+    env_state = env.get_state()
+    state["users"] = env_state["users"]
+    # Version 2.1 scaffolding: expose RBG list to agents without changing interfaces.
+    state["rbgs"] = env_state["rbgs"]
     return state
 
 

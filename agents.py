@@ -51,6 +51,10 @@ class PowerAgent:
 
 
 class ResourceAgent:
+    """
+    Version 2.1 scaffolding: selects among all UEs present in environment state.
+    RBG assignment is not yet implemented.
+    """
 
     def observe(self, state):
         return state
@@ -60,6 +64,7 @@ class ResourceAgent:
         users = state.get("users")
 
         if users:
+            # Version 2.1: choose from UE1, UE2, and UE3 based on buffer demand.
             proposal = max(users, key=lambda user: users[user]["buffer"])
             reason = "Selected user with highest buffer demand"
             priority = 0.8
