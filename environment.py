@@ -10,6 +10,8 @@ from config import (
     NOISE,
     RBGS,
     TRANSMIT_POWER,
+    BASE_USERS,
+    SCENARIOS,
 )
 
 
@@ -29,12 +31,19 @@ class ORANEnvironment:
     """
 
     def __init__(self, scenario="normal"):
+        if scenario not in SCENARIOS:
+            raise ValueError(
+                f"Unknown scenario: {scenario}. "
+                f"Available scenarios: {sorted(SCENARIOS)}"
+            )
+
         self.scenario = scenario
-        self.users = self.initialize_users(scenario)
+        self.scenario_config = dict(SCENARIOS[scenario])
+        self.users = self.initialize_users()
         self.rbgs = self.initialize_rbgs()
 
     def _make_user(self, channel_quality, buffer, arrival_rate, previous_throughput=0.0):
-        """Version 2.1 scaffolding: standard per-UE state template."""
+        """Return the standard persistent per-UE state structure."""
         return {
             "channel_quality": channel_quality,
             "buffer": buffer,
@@ -42,44 +51,32 @@ class ORANEnvironment:
             "previous_throughput": previous_throughput,
         }
 
-    def initialize_users(self, scenario):
-        if scenario == "normal":
-            return {
-                "UE1": self._make_user(channel_quality=18, buffer=40, arrival_rate=5),
-                "UE2": self._make_user(channel_quality=10, buffer=70, arrival_rate=8),
-                "UE3": self._make_user(channel_quality=14, buffer=55, arrival_rate=6),
-            }
+    def initialize_users(self):
+        """Initialize all UEs from the shared base profile and scenario multipliers."""
+        cfg = self.scenario_config
+        users = {}
 
-        elif scenario == "good_channel":
-            return {
-                "UE1": self._make_user(channel_quality=25, buffer=40, arrival_rate=5),
-                "UE2": self._make_user(channel_quality=22, buffer=60, arrival_rate=7),
-                "UE3": self._make_user(channel_quality=23, buffer=50, arrival_rate=6),
-            }
+        for user, base in BASE_USERS.items():
+            channel_quality = max(
+                1,
+                round(base["channel_quality"] * cfg["channel_multiplier"]),
+            )
+            buffer = max(
+                0,
+                round(base["buffer"] * cfg["buffer_multiplier"], 2),
+            )
+            arrival_rate = max(
+                0,
+                round(base["arrival_rate"] * cfg["arrival_multiplier"], 2),
+            )
 
-        elif scenario == "poor_channel":
-            return {
-                "UE1": self._make_user(channel_quality=8, buffer=50, arrival_rate=6),
-                "UE2": self._make_user(channel_quality=6, buffer=80, arrival_rate=9),
-                "UE3": self._make_user(channel_quality=7, buffer=65, arrival_rate=7),
-            }
+            users[user] = self._make_user(
+                channel_quality=channel_quality,
+                buffer=buffer,
+                arrival_rate=arrival_rate,
+            )
 
-        elif scenario == "high_traffic":
-            return {
-                "UE1": self._make_user(channel_quality=18, buffer=90, arrival_rate=12),
-                "UE2": self._make_user(channel_quality=10, buffer=110, arrival_rate=14),
-                "UE3": self._make_user(channel_quality=14, buffer=100, arrival_rate=13),
-            }
-
-        elif scenario == "congested":
-            return {
-                "UE1": self._make_user(channel_quality=12, buffer=100, arrival_rate=15),
-                "UE2": self._make_user(channel_quality=9, buffer=120, arrival_rate=16),
-                "UE3": self._make_user(channel_quality=10, buffer=110, arrival_rate=15),
-            }
-
-        else:
-            raise ValueError(f"Unknown scenario: {scenario}")
+        return users
 
     def initialize_rbgs(self):
         """Version 2.1 scaffolding: return the four RBG identifiers."""
@@ -113,18 +110,27 @@ class ORANEnvironment:
         Advance channel quality and buffer demand for the next time step.
         Version 2.2: traffic arrivals are applied here, after apply_action().
         """
+        channel_variation = self.scenario_config["channel_variation"]
+        buffer_variation = self.scenario_config["buffer_variation"]
+
         for user in self.users:
-            self.users[user]["channel_quality"] += random.randint(-2, 2)
+            self.users[user]["channel_quality"] += random.randint(
+                -channel_variation,
+                channel_variation,
+            )
             self.users[user]["channel_quality"] = max(
                 1,
-                self.users[user]["channel_quality"]
+                self.users[user]["channel_quality"],
             )
 
-            self.users[user]["buffer"] += random.randint(-10, 10)
+            self.users[user]["buffer"] += random.randint(
+                -buffer_variation,
+                buffer_variation,
+            )
             self.users[user]["buffer"] += self.users[user]["arrival_rate"]
             self.users[user]["buffer"] = max(
                 0,
-                self.users[user]["buffer"]
+                round(self.users[user]["buffer"], 2),
             )
 
     def get_state(self):
