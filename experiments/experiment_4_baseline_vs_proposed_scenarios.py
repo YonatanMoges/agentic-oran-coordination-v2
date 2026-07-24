@@ -104,6 +104,14 @@ def summarize_for_csv(results, coordination_logs, scenario, mode):
             sum(result["reward"] for result in results) / count,
             2,
         ),
+        "avg_delay": round(
+            sum(result["avg_delay"] for result in results) / count,
+            4,
+        ),
+        "avg_fairness": round(
+            sum(result["fairness"] for result in results) / count,
+            4,
+        ),
         "conflicts_detected": conflicts_detected,
         "negotiations_triggered": negotiations_triggered,
         "actions_changed": actions_changed,
@@ -115,6 +123,8 @@ def save_summary_csv(rows, filename):
     Save all scenario and mode summary rows to CSV.
     """
 
+    
+
     fieldnames = [
         "scenario",
         "mode",
@@ -123,6 +133,8 @@ def save_summary_csv(rows, filename):
         "avg_interference",
         "avg_energy",
         "avg_reward",
+        "avg_delay",
+        "avg_fairness",
         "conflicts_detected",
         "negotiations_triggered",
         "actions_changed",

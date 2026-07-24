@@ -48,6 +48,12 @@ def summarize_run(results):
         "avg_reward": sum(
             result["reward"] for result in results
         ) / count,
+        "avg_delay": sum(
+            result["avg_delay"] for result in results
+        ) / count,
+        "avg_fairness": sum(
+            result["fairness"] for result in results
+        ) / count,
     }
 
 
@@ -76,6 +82,8 @@ def aggregate_runs(run_rows, scenario, mode):
         "avg_interference",
         "avg_energy",
         "avg_reward",
+        "avg_delay",
+        "avg_fairness",
     ]
 
     for metric in metric_names:
@@ -170,6 +178,8 @@ def run_experiment():
         "avg_interference",
         "avg_energy",
         "avg_reward",
+        "avg_delay",
+        "avg_fairness",
     ]
 
     summary_fieldnames = [
@@ -185,6 +195,10 @@ def run_experiment():
         "avg_energy_std",
         "avg_reward_mean",
         "avg_reward_std",
+        "avg_delay_mean",
+        "avg_delay_std",
+        "avg_fairness_mean",
+        "avg_fairness_std",
     ]
 
     save_csv(

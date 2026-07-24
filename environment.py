@@ -225,6 +225,11 @@ class ORANEnvironment:
                 else 0.0
             )
 
+            # Queue-based delay proxy, measured in approximate simulation steps.
+            # A minimum service rate of 1.0 keeps the value finite when a UE
+            # receives no throughput during the current step.
+            delay_proxy = round(buffer / max(served_throughput, 1.0), 4)
+
             per_user_metrics[user] = {
                 "throughput": served_throughput,
                 "raw_throughput": raw_throughput,
@@ -233,6 +238,7 @@ class ORANEnvironment:
                 "active_rbgs": active_rbg_counts[user],
                 "buffer": buffer,
                 "channel_quality": self.users[user]["channel_quality"],
+                "delay": delay_proxy,
             }
 
         return per_user_metrics
@@ -282,6 +288,35 @@ class ORANEnvironment:
 
         reward = round(total_throughput - BETA * total_energy, 2)
 
+        user_throughputs = [
+            metrics["throughput"]
+            for metrics in per_user_metrics.values()
+        ]
+        squared_throughput_sum = sum(
+            throughput ** 2 for throughput in user_throughputs
+        )
+
+        # Jain's fairness index. When no UE receives service, fairness is set
+        # to 0.0 because the usual formula is undefined for an all-zero vector.
+        fairness = (
+            round(
+                (sum(user_throughputs) ** 2)
+                / (len(user_throughputs) * squared_throughput_sum),
+                4,
+            )
+            if squared_throughput_sum > 0
+            else 0.0
+        )
+
+        average_delay = round(
+            sum(
+                metrics["delay"]
+                for metrics in per_user_metrics.values()
+            )
+            / len(per_user_metrics),
+            4,
+        )
+
         primary_user = max(
             self.users,
             key=lambda user: (self.users[user]["buffer"], user),
@@ -292,6 +327,8 @@ class ORANEnvironment:
             "interference": system_interference,
             "energy": total_energy,
             "reward": reward,
+            "avg_delay": average_delay,
+            "fairness": fairness,
             "sinr": system_sinr,
             "allocation": dict(allocation),
             "per_rbg_metrics": per_rbg_metrics,

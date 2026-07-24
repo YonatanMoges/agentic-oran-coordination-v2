@@ -15,6 +15,8 @@ METRICS = [
     "avg_interference",
     "avg_energy",
     "avg_reward",
+    "avg_delay",
+    "avg_fairness",
 ]
 
 
