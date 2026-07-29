@@ -29,6 +29,14 @@ ENERGY_WEIGHT = 0.8
 # Version 2.4: controlled scenario parameters.
 # All scenarios reuse the same environment logic and alter only initial
 # conditions and state-transition parameters.
+
+
+
+# Version 2.6: optional QoS-aware utility terms.
+# Defaults preserve the original utility formulation.
+DELAY_WEIGHT = 0.0
+FAIRNESS_WEIGHT = 0.0
+
 BASE_USERS = {
     "UE1": {"channel_quality": 18, "buffer": 40, "arrival_rate": 5},
     "UE2": {"channel_quality": 10, "buffer": 70, "arrival_rate": 8},

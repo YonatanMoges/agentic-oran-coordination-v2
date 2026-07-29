@@ -53,9 +53,25 @@ class Tee:
 
 
 def set_utility_weights(settings):
-    coordination.THROUGHPUT_WEIGHT = settings["throughput_weight"]
-    coordination.INTERFERENCE_WEIGHT = settings["interference_weight"]
-    coordination.ENERGY_WEIGHT = settings["energy_weight"]
+    coordination.THROUGHPUT_WEIGHT = settings[
+        "throughput_weight"
+    ]
+    coordination.INTERFERENCE_WEIGHT = settings[
+        "interference_weight"
+    ]
+    coordination.ENERGY_WEIGHT = settings[
+        "energy_weight"
+    ]
+
+    # Experiment 2 preserves the original three-objective utility.
+    coordination.DELAY_WEIGHT = settings.get(
+        "delay_weight",
+        0.0,
+    )
+    coordination.FAIRNESS_WEIGHT = settings.get(
+        "fairness_weight",
+        0.0,
+    )
 
 
 def summarize_for_csv(results, coordination_logs, label, settings):
@@ -79,13 +95,25 @@ def summarize_for_csv(results, coordination_logs, label, settings):
         "throughput_weight": settings["throughput_weight"],
         "interference_weight": settings["interference_weight"],
         "energy_weight": settings["energy_weight"],
+        "delay_weight": settings.get("delay_weight", 0.0),
+        "fairness_weight": settings.get("fairness_weight", 0.0),
         "avg_throughput": round(avg_throughput, 2),
         "avg_interference": round(avg_interference, 2),
         "avg_energy": round(avg_energy, 2),
         "avg_reward": round(avg_reward, 2),
+        "avg_delay": round(
+            sum(result["avg_delay"] for result in results)
+            / len(results),
+            4,
+        ),
+        "avg_fairness": round(
+            sum(result["fairness"] for result in results)
+            / len(results),
+            4,
+        ),
         "conflicts_detected": conflicts,
         "negotiations_triggered": negotiations,
-        "actions_changed": actions_changed
+        "actions_changed": actions_changed,
     }
 
 
@@ -96,13 +124,17 @@ def save_summary_csv(rows, filename):
         "throughput_weight",
         "interference_weight",
         "energy_weight",
+        "delay_weight",
+        "fairness_weight",
         "avg_throughput",
         "avg_interference",
         "avg_energy",
         "avg_reward",
+        "avg_delay",
+        "avg_fairness",
         "conflicts_detected",
         "negotiations_triggered",
-        "actions_changed"
+        "actions_changed",
     ]
 
     with open(filename, "w", newline="", encoding="utf-8") as file:
