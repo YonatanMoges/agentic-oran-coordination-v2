@@ -42,6 +42,77 @@ class ORANEnvironment:
         self.users = self.initialize_users()
         self.rbgs = self.initialize_rbgs()
 
+    def transition_scenario(self, new_scenario):
+        """
+        Transition an existing persistent environment to a new scenario.
+
+        The environment is not reset. Current UE state is preserved and
+        rescaled according to the relative change between the old and new
+        scenario parameters.
+
+        This supports non-stationary experiments in which network
+        conditions change during one continuous simulation.
+        """
+
+        if new_scenario not in SCENARIOS:
+            raise ValueError(
+                f"Unknown scenario: {new_scenario}. "
+                f"Available scenarios: {sorted(SCENARIOS)}"
+            )
+
+        if new_scenario == self.scenario:
+            return
+
+        old_config = self.scenario_config
+        new_config = dict(SCENARIOS[new_scenario])
+
+        channel_ratio = (
+            new_config["channel_multiplier"]
+            / old_config["channel_multiplier"]
+        )
+
+        buffer_ratio = (
+            new_config["buffer_multiplier"]
+            / old_config["buffer_multiplier"]
+        )
+
+        arrival_ratio = (
+            new_config["arrival_multiplier"]
+            / old_config["arrival_multiplier"]
+        )
+
+        for user in self.users:
+            current = self.users[user]
+
+            current["channel_quality"] = max(
+                1,
+                round(
+                    current["channel_quality"]
+                    * channel_ratio
+                ),
+            )
+
+            current["buffer"] = max(
+                0,
+                round(
+                    current["buffer"]
+                    * buffer_ratio,
+                    2,
+                ),
+            )
+
+            current["arrival_rate"] = max(
+                0,
+                round(
+                    current["arrival_rate"]
+                    * arrival_ratio,
+                    2,
+                ),
+            )
+
+        self.scenario = new_scenario
+        self.scenario_config = new_config
+
     def _make_user(self, channel_quality, buffer, arrival_rate, previous_throughput=0.0):
         """Return the standard persistent per-UE state structure."""
         return {

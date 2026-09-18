@@ -1,6 +1,6 @@
 # agents.py
 
-from config import RBGS, USERS
+from config import RBGS
 
 
 def allocate_rbgs_by_buffer(users, rbgs):
@@ -94,15 +94,21 @@ class ResourceAgent:
         rbgs = state.get("rbgs", RBGS)
 
         if users:
-            proposal = allocate_rbgs_by_buffer(users, rbgs)
+            proposal = allocate_rbgs_by_buffer(
+                users,
+                rbgs,
+            )
             reason = (
                 "Allocated RBGs by buffer demand with at least one RBG "
                 "for each active UE when possible"
             )
             priority = 0.8
+
         else:
-            fallback_user = USERS[0]
-            proposal = {rbg: fallback_user for rbg in rbgs}
+            proposal = {
+                rbg: "UE1"
+                for rbg in rbgs
+            }
             reason = "Fallback balanced resource allocation"
             priority = 0.5
 

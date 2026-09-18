@@ -1,0 +1,2 @@
+seeds,total_supervisor_reviews,valid_llm_responses,valid_response_rate,llm_fallbacks,fallback_rate,safety_rejections,safety_rejection_rate,total_api_attempts,transient_retries,mean_latency_seconds,std_latency_seconds,median_latency_seconds,min_latency_seconds,max_latency_seconds,mean_policy_switches_per_seed,std_policy_switches_per_seed
+10,50,50,1.0,2,0.04,2,0.04,50,0,5.969628255179946,2.8380787582916858,5.169030496000289,3.857336239999768,21.42913717500005,2.2,0.9189365834726815

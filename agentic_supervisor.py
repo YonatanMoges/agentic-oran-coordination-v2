@@ -522,3 +522,78 @@ def create_decision_record(
             context["operator_intent"]
         ),
     }
+def validate_decision_against_context(
+    decision,
+    context,
+):
+    """
+    Check whether a structurally valid supervisor decision
+    is semantically safe for the current network context.
+
+    Returns:
+        (is_safe, reason)
+    """
+
+    selected_policy = decision[
+        "selected_policy"
+    ]
+
+    kpis = context[
+        "recent_kpis"
+    ]
+
+    intent = context[
+        "operator_intent"
+    ]
+
+    max_interference = intent.get(
+        "max_interference"
+    )
+
+    max_energy = intent.get(
+        "max_energy"
+    )
+
+    interference = kpis[
+        "interference"
+    ]
+
+    energy = kpis[
+        "energy"
+    ]
+
+    # Strong delay-aware control may accept additional
+    # interference/energy and should therefore be blocked
+    # when safety headroom is already exhausted.
+    if selected_policy == "strong_delay_aware":
+
+        if (
+            max_interference is not None
+            and interference >= max_interference
+        ):
+            return (
+                False,
+                (
+                    "strong_delay_aware rejected because "
+                    "interference is already at or above "
+                    "the operator safety limit."
+                ),
+            )
+
+        if (
+            max_energy is not None
+            and energy >= max_energy
+        ):
+            return (
+                False,
+                (
+                    "strong_delay_aware rejected because "
+                    "energy is already at or above "
+                    "the operator safety limit."
+                ),
+            )
+
+    return (
+        True,
+        "Decision is semantically safe.",
+    )

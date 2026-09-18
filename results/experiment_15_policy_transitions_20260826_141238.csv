@@ -1,0 +1,7 @@
+current_policy,selected_policy,count
+original,original,15
+moderate_delay_aware,moderate_delay_aware,13
+moderate_delay_aware,original,12
+original,moderate_delay_aware,8
+moderate_delay_aware,strong_delay_aware,1
+strong_delay_aware,moderate_delay_aware,1
