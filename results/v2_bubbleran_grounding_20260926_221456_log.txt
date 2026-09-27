@@ -1,0 +1,39 @@
+=== V2 BUBBLERAN EMPIRICAL GROUNDING ===
+Timestamp: 20260926_221456
+
+Dataset:
+BubbleRAN RAN KPI & Configuration Dataset
+5G NR n78 laboratory measurements
+
+Purpose:
+Empirically examine measured downlink performance
+across transmit-gain and DL-PRB configuration datasets.
+
+Important methodological limitation:
+This experiment does NOT validate the V2 conflict detector.
+The recorded dataset does not provide matched
+T0 / TP / TR / TJ counterfactual outcomes from the same state.
+
+=== TX GAIN SWEEP ===
+tx_gain     50 | rows=1791 | active= 99.89% | median=   45.20 Mbps | mean=   44.20 Mbps | P25=   43.80 | P75=   45.80 | DL NACK share=  1.72%
+tx_gain     60 | rows=1716 | active= 99.88% | median=  103.00 Mbps | mean=   99.30 Mbps | P25=   99.20 | P75=  103.00 | DL NACK share=  1.01%
+tx_gain     70 | rows=1571 | active= 99.87% | median=  194.00 Mbps | mean=  189.10 Mbps | P25=  192.00 | P75=  195.00 | DL NACK share=  1.05%
+tx_gain     80 | rows=1762 | active= 99.89% | median=  226.00 Mbps | mean=  220.00 Mbps | P25=  225.00 | P75=  226.00 | DL NACK share=  1.12%
+tx_gain     90 | rows=1672 | active= 99.88% | median=  219.00 Mbps | mean=  216.90 Mbps | P25=  218.00 | P75=  220.00 | DL NACK share= 10.56%
+
+=== DL PRB SWEEP ===
+prb         25 | rows=1880 | active= 99.63% | median=   43.80 Mbps | mean=   42.20 Mbps | P25=   43.80 | P75=   43.80 | DL NACK share=  0.00%
+prb         51 | rows=2754 | active= 99.89% | median=  110.00 Mbps | mean=  108.24 Mbps | P25=  106.00 | P75=  113.00 | DL NACK share=  7.66%
+prb         52 | rows=1878 | active= 99.57% | median=  103.00 Mbps | mean=   99.35 Mbps | P25=  103.00 | P75=  103.00 | DL NACK share=  0.00%
+prb         78 | rows=1499 | active= 99.87% | median=  163.00 Mbps | mean=  159.50 Mbps | P25=  158.00 | P75=  166.00 | DL NACK share= 10.70%
+prb        106 | rows=1802 | active= 99.94% | median=  303.00 Mbps | mean=  293.01 Mbps | P25=  289.00 | P75=  304.00 | DL NACK share=  0.27%
+prb        133 | rows=1860 | active= 99.95% | median=  101.00 Mbps | mean=  100.75 Mbps | P25=   97.05 | P75=  105.00 | DL NACK share=  0.55%
+
+=== SUMMARY ===
+Highest median TX-gain dataset: 80 -> 226.00 Mbps
+Highest median PRB dataset: 106 PRBs -> 303.00 Mbps
+
+Interpretation:
+The real 5G measurements show substantial changes in DL performance across transmit-gain and DL-PRB configuration datasets.
+The relationships are not assumed to be monotonic, and these observational/configuration sweeps are not used as matched counterfactual conflict experiments.
+They provide empirical grounding for the radio-control dimensions used in the V2 simulator.

@@ -1,0 +1,163 @@
+
+================================================
+V2 GEMINI NON-RT SUPERVISOR EXPERIMENT
+================================================
+
+Gemini model: gemini-3.5-flash
+
+Gemini is restricted to selecting a validated coordination policy.
+It does not directly select power levels, RBGs, or UE assignments.
+
+
+================================================
+CONDITION 1: ENERGY_INTERFERENCE_PRESSURE
+================================================
+
+Current policy: balanced
+
+Operator intent:
+  priority: balanced
+  max_interference: 2.0
+  max_energy: 4.5
+  max_delay: 10.0
+
+Recent KPIs:
+  throughput: 9.0
+  interference: 2.1
+  energy: 4.7
+  delay: 5.0
+  fairness: 0.9
+
+KPI trends:
+  throughput: stable
+  interference: rising
+  energy: rising
+  delay: stable
+  fairness: stable
+
+Calling Gemini...
+
+GEMINI DECISION
+Selected policy: energy_aware
+Throughput weight: 0.60
+Energy weight: 0.40
+Diagnosis: Both interference (2.1) and energy consumption (4.7) exceed the operator limits of 2.0 and 4.5 respectively, with both metrics showing a rising trend.
+Reason: Transitioning to energy_aware policy is necessary because interference and energy limits are safety concerns that are currently being violated. This policy places greater emphasis on reducing transmit-power cost to bring these metrics back within safe bounds.
+Confidence: 0.95
+Review after steps: 5
+
+API METADATA
+Latency: 18.1183 s
+API attempts: 1
+Final API status: success
+Valid response: True
+Safety rejected: False
+Used fallback: False
+
+
+================================================
+CONDITION 2: STABLE_BALANCED
+================================================
+
+Current policy: balanced
+
+Operator intent:
+  priority: balanced
+  max_interference: 3.0
+  max_energy: 6.0
+  max_delay: 10.0
+
+Recent KPIs:
+  throughput: 9.3
+  interference: 1.5
+  energy: 4.0
+  delay: 5.0
+  fairness: 0.92
+
+KPI trends:
+  throughput: stable
+  interference: stable
+  energy: stable
+  delay: stable
+  fairness: stable
+
+Calling Gemini...
+
+GEMINI DECISION
+Selected policy: balanced
+Throughput weight: 0.70
+Energy weight: 0.30
+Diagnosis: All KPIs are stable and well within the operator's defined limits. The network is operating optimally under the current balanced policy.
+Reason: The current policy is 'balanced', which aligns with the operator's priority. Since all KPIs (throughput, interference, energy, and delay) are stable and well within safety thresholds, there is no justification for switching policies.
+Confidence: 0.95
+Review after steps: 10
+
+API METADATA
+Latency: 22.3112 s
+API attempts: 2
+Final API status: success
+Valid response: True
+Safety rejected: False
+Used fallback: False
+
+
+================================================
+CONDITION 3: THROUGHPUT_PRESSURE
+================================================
+
+Current policy: balanced
+
+Operator intent:
+  priority: throughput
+  max_interference: 3.0
+  max_energy: 6.0
+  max_delay: 10.0
+
+Recent KPIs:
+  throughput: 8.2
+  interference: 1.4
+  energy: 4.0
+  delay: 6.0
+  fairness: 0.9
+
+KPI trends:
+  throughput: falling
+  interference: stable
+  energy: stable
+  delay: rising
+  fairness: stable
+
+Calling Gemini...
+
+GEMINI DECISION
+Selected policy: throughput_focused
+Throughput weight: 0.90
+Energy weight: 0.10
+Diagnosis: Throughput is falling and delay is rising, while interference and energy remain stable with significant headroom below operator limits.
+Reason: The operator's priority is throughput. Since throughput is falling and delay is rising, and we have sufficient headroom in both energy (4.0 vs 6.0 limit) and interference (1.4 vs 3.0 limit), switching to throughput_focused is appropriate to arrest the decline.
+Confidence: 0.95
+Review after steps: 10
+
+API METADATA
+Latency: 20.7664 s
+API attempts: 1
+Final API status: success
+Valid response: True
+Safety rejected: False
+Used fallback: False
+
+
+================================================
+GEMINI SUPERVISOR SUMMARY
+================================================
+ENERGY_INTERFERENCE_PRESSURE   -> energy_aware         | w_T=0.60, w_E=0.40 | latency=18.12s | fallback=False
+STABLE_BALANCED                -> balanced             | w_T=0.70, w_E=0.30 | latency=22.31s | fallback=False
+THROUGHPUT_PRESSURE            -> throughput_focused   | w_T=0.90, w_E=0.10 | latency=20.77s | fallback=False
+
+Valid Gemini decisions without fallback: 3/3
+
+CSV saved:
+results/v2_gemini_supervisor_20260926_030147.csv
+
+Latest CSV:
+results/v2_gemini_supervisor_latest.csv

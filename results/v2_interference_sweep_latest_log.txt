@@ -1,0 +1,409 @@
+
+====================================================
+V2 INTERFERENCE-STRENGTH SWEEP
+====================================================
+
+Cross-cell interference factors: [0.5, 0.75, 1.0, 1.25, 1.5]
+
+1.00 represents the original V2 channel model.
+
+
+####################################################
+INTERFERENCE FACTOR: 0.50
+####################################################
+
+--- CASE: SAFE_JOINT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      11.7544
+TP  (power only):    12.0888
+TR  (resource only): 11.7544
+TJ  (joint):         12.9633
+Both proposals are individually acceptable and no harmful interaction was detected. Joint proposal accepted.
+T0=11.7544 | TP=12.0888 | TR=11.7544 | TJ=12.9633
+Classification: safe_joint
+Baseline throughput: 12.9633
+Proposed throughput: 12.9633
+Throughput difference: +0.0000 (+0.00%)
+Baseline power: 5.0000
+Proposed power: 5.0000
+Conflict severity: 0.00%
+Coordinator changed action: False
+
+--- CASE: INDIVIDUAL_PROPOSAL_ISSUE ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      11.7544
+TP  (power only):    11.1498
+TR  (resource only): 11.7544
+TJ  (joint):         9.8059
+Individual proposal issue detected.
+At least one proposal reduces throughput when evaluated independently.
+
+Candidate evaluations:
+original       | T=11.7544 | E=4.0000 | U=0.4000 | Feasible=True
+power_only     | T=11.1498 | E=3.0000 | U=0.4390 | Feasible=False
+resource_only  | T=11.7544 | E=4.0000 | U=0.4000 | Feasible=True
+joint          | T=9.8059 | E=3.0000 | U=0.3590 | Feasible=False
+
+Selected candidate: original
+T0=11.7544 | TP=11.1498 | TR=11.7544 | TJ=9.8059
+Classification: individual_proposal_issue
+Baseline throughput: 9.8059
+Proposed throughput: 11.7544
+Throughput difference: +1.9485 (+19.87%)
+Baseline power: 3.0000
+Proposed power: 4.0000
+Conflict severity: 0.00%
+Coordinator changed action: True
+
+--- CASE: INDIRECT_CONFLICT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      11.7544
+TP  (power only):    12.0888
+TR  (resource only): 11.7544
+TJ  (joint):         11.2143
+Indirect conflict detected.
+Conflict severity: 4.59%
+
+Candidate evaluations:
+original       | T=11.7544 | E=4.0000 | U=0.4406 | Feasible=True
+power_only     | T=12.0888 | E=5.0000 | U=0.4000 | Feasible=True
+resource_only  | T=11.7544 | E=4.0000 | U=0.4406 | Feasible=True
+joint          | T=11.2143 | E=5.0000 | U=0.3494 | Feasible=False
+
+Selected candidate: original
+T0=11.7544 | TP=12.0888 | TR=11.7544 | TJ=11.2143
+Classification: indirect_conflict
+Baseline throughput: 11.2143
+Proposed throughput: 11.7544
+Throughput difference: +0.5401 (+4.82%)
+Baseline power: 5.0000
+Proposed power: 4.0000
+Conflict severity: 4.59%
+Coordinator changed action: True
+
+
+####################################################
+INTERFERENCE FACTOR: 0.75
+####################################################
+
+--- CASE: SAFE_JOINT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      10.3399
+TP  (power only):    10.6009
+TR  (resource only): 10.3399
+TJ  (joint):         11.4754
+Both proposals are individually acceptable and no harmful interaction was detected. Joint proposal accepted.
+T0=10.3399 | TP=10.6009 | TR=10.3399 | TJ=11.4754
+Classification: safe_joint
+Baseline throughput: 11.4754
+Proposed throughput: 11.4754
+Throughput difference: +0.0000 (+0.00%)
+Baseline power: 5.0000
+Proposed power: 5.0000
+Conflict severity: 0.00%
+Coordinator changed action: False
+
+--- CASE: INDIVIDUAL_PROPOSAL_ISSUE ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      10.3399
+TP  (power only):    9.9546
+TR  (resource only): 10.3399
+TJ  (joint):         8.592
+Individual proposal issue detected.
+At least one proposal reduces throughput when evaluated independently.
+
+Candidate evaluations:
+original       | T=10.3399 | E=4.0000 | U=0.4000 | Feasible=True
+power_only     | T=9.9546 | E=3.0000 | U=0.4489 | Feasible=False
+resource_only  | T=10.3399 | E=4.0000 | U=0.4000 | Feasible=True
+joint          | T=8.5920 | E=3.0000 | U=0.3567 | Feasible=False
+
+Selected candidate: original
+T0=10.3399 | TP=9.9546 | TR=10.3399 | TJ=8.5920
+Classification: individual_proposal_issue
+Baseline throughput: 8.5920
+Proposed throughput: 10.3399
+Throughput difference: +1.7479 (+20.34%)
+Baseline power: 3.0000
+Proposed power: 4.0000
+Conflict severity: 0.00%
+Coordinator changed action: True
+
+--- CASE: INDIRECT_CONFLICT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      10.3399
+TP  (power only):    10.6009
+TR  (resource only): 10.3399
+TJ  (joint):         9.7264
+Indirect conflict detected.
+Conflict severity: 5.93%
+
+Candidate evaluations:
+original       | T=10.3399 | E=4.0000 | U=0.4428 | Feasible=True
+power_only     | T=10.6009 | E=5.0000 | U=0.4000 | Feasible=True
+resource_only  | T=10.3399 | E=4.0000 | U=0.4428 | Feasible=True
+joint          | T=9.7264 | E=5.0000 | U=0.3423 | Feasible=False
+
+Selected candidate: original
+T0=10.3399 | TP=10.6009 | TR=10.3399 | TJ=9.7264
+Classification: indirect_conflict
+Baseline throughput: 9.7264
+Proposed throughput: 10.3399
+Throughput difference: +0.6135 (+6.31%)
+Baseline power: 5.0000
+Proposed power: 4.0000
+Conflict severity: 5.93%
+Coordinator changed action: True
+
+
+####################################################
+INTERFERENCE FACTOR: 1.00
+####################################################
+
+--- CASE: SAFE_JOINT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      9.2877
+TP  (power only):    9.5098
+TR  (resource only): 9.2877
+TJ  (joint):         10.3696
+Both proposals are individually acceptable and no harmful interaction was detected. Joint proposal accepted.
+T0=9.2877 | TP=9.5098 | TR=9.2877 | TJ=10.3696
+Classification: safe_joint
+Baseline throughput: 10.3696
+Proposed throughput: 10.3696
+Throughput difference: +0.0000 (+0.00%)
+Baseline power: 5.0000
+Proposed power: 5.0000
+Conflict severity: 0.00%
+Coordinator changed action: False
+
+--- CASE: INDIVIDUAL_PROPOSAL_ISSUE ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      9.2877
+TP  (power only):    9.0471
+TR  (resource only): 9.2877
+TJ  (joint):         7.6935
+Individual proposal issue detected.
+At least one proposal reduces throughput when evaluated independently.
+
+Candidate evaluations:
+original       | T=9.2877 | E=4.0000 | U=0.4000 | Feasible=True
+power_only     | T=9.0471 | E=3.0000 | U=0.4569 | Feasible=False
+resource_only  | T=9.2877 | E=4.0000 | U=0.4000 | Feasible=True
+joint          | T=7.6935 | E=3.0000 | U=0.3548 | Feasible=False
+
+Selected candidate: original
+T0=9.2877 | TP=9.0471 | TR=9.2877 | TJ=7.6935
+Classification: individual_proposal_issue
+Baseline throughput: 7.6935
+Proposed throughput: 9.2877
+Throughput difference: +1.5942 (+20.72%)
+Baseline power: 3.0000
+Proposed power: 4.0000
+Conflict severity: 0.00%
+Coordinator changed action: True
+
+--- CASE: INDIRECT_CONFLICT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      9.2877
+TP  (power only):    9.5098
+TR  (resource only): 9.2877
+TJ  (joint):         8.65
+Indirect conflict detected.
+Conflict severity: 6.87%
+
+Candidate evaluations:
+original       | T=9.2877 | E=4.0000 | U=0.4437 | Feasible=True
+power_only     | T=9.5098 | E=5.0000 | U=0.4000 | Feasible=True
+resource_only  | T=9.2877 | E=4.0000 | U=0.4437 | Feasible=True
+joint          | T=8.6500 | E=5.0000 | U=0.3367 | Feasible=False
+
+Selected candidate: original
+T0=9.2877 | TP=9.5098 | TR=9.2877 | TJ=8.6500
+Classification: indirect_conflict
+Baseline throughput: 8.6500
+Proposed throughput: 9.2877
+Throughput difference: +0.6377 (+7.37%)
+Baseline power: 5.0000
+Proposed power: 4.0000
+Conflict severity: 6.87%
+Coordinator changed action: True
+
+
+####################################################
+INTERFERENCE FACTOR: 1.25
+####################################################
+
+--- CASE: SAFE_JOINT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      8.4619
+TP  (power only):    8.6608
+TR  (resource only): 8.4619
+TJ  (joint):         9.5003
+Both proposals are individually acceptable and no harmful interaction was detected. Joint proposal accepted.
+T0=8.4619 | TP=8.6608 | TR=8.4619 | TJ=9.5003
+Classification: safe_joint
+Baseline throughput: 9.5003
+Proposed throughput: 9.5003
+Throughput difference: +0.0000 (+0.00%)
+Baseline power: 5.0000
+Proposed power: 5.0000
+Conflict severity: 0.00%
+Coordinator changed action: False
+
+--- CASE: INDIVIDUAL_PROPOSAL_ISSUE ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      8.4619
+TP  (power only):    8.3245
+TR  (resource only): 8.4619
+TJ  (joint):         6.9923
+Individual proposal issue detected.
+At least one proposal reduces throughput when evaluated independently.
+
+Candidate evaluations:
+original       | T=8.4619 | E=4.0000 | U=0.4000 | Feasible=True
+power_only     | T=8.3245 | E=3.0000 | U=0.4636 | Feasible=False
+resource_only  | T=8.4619 | E=4.0000 | U=0.4000 | Feasible=True
+joint          | T=6.9923 | E=3.0000 | U=0.3534 | Feasible=False
+
+Selected candidate: original
+T0=8.4619 | TP=8.3245 | TR=8.4619 | TJ=6.9923
+Classification: individual_proposal_issue
+Baseline throughput: 6.9923
+Proposed throughput: 8.4619
+Throughput difference: +1.4696 (+21.02%)
+Baseline power: 3.0000
+Proposed power: 4.0000
+Conflict severity: 0.00%
+Coordinator changed action: True
+
+--- CASE: INDIRECT_CONFLICT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      8.4619
+TP  (power only):    8.6608
+TR  (resource only): 8.4619
+TJ  (joint):         7.8212
+Indirect conflict detected.
+Conflict severity: 7.57%
+
+Candidate evaluations:
+original       | T=8.4619 | E=4.0000 | U=0.4439 | Feasible=True
+power_only     | T=8.6608 | E=5.0000 | U=0.4000 | Feasible=True
+resource_only  | T=8.4619 | E=4.0000 | U=0.4439 | Feasible=True
+joint          | T=7.8212 | E=5.0000 | U=0.3321 | Feasible=False
+
+Selected candidate: original
+T0=8.4619 | TP=8.6608 | TR=8.4619 | TJ=7.8212
+Classification: indirect_conflict
+Baseline throughput: 7.8212
+Proposed throughput: 8.4619
+Throughput difference: +0.6407 (+8.19%)
+Baseline power: 5.0000
+Proposed power: 4.0000
+Conflict severity: 7.57%
+Coordinator changed action: True
+
+
+####################################################
+INTERFERENCE FACTOR: 1.50
+####################################################
+
+--- CASE: SAFE_JOINT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      7.7901
+TP  (power only):    7.9741
+TR  (resource only): 7.7901
+TJ  (joint):         8.7913
+Both proposals are individually acceptable and no harmful interaction was detected. Joint proposal accepted.
+T0=7.7901 | TP=7.9741 | TR=7.7901 | TJ=8.7913
+Classification: safe_joint
+Baseline throughput: 8.7913
+Proposed throughput: 8.7913
+Throughput difference: +0.0000 (+0.00%)
+Baseline power: 5.0000
+Proposed power: 5.0000
+Conflict severity: 0.00%
+Coordinator changed action: False
+
+--- CASE: INDIVIDUAL_PROPOSAL_ISSUE ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      7.7901
+TP  (power only):    7.7301
+TR  (resource only): 7.7901
+TJ  (joint):         6.4253
+Individual proposal issue detected.
+At least one proposal reduces throughput when evaluated independently.
+
+Candidate evaluations:
+original       | T=7.7901 | E=4.0000 | U=0.4000 | Feasible=True
+power_only     | T=7.7301 | E=3.0000 | U=0.4696 | Feasible=False
+resource_only  | T=7.7901 | E=4.0000 | U=0.4000 | Feasible=True
+joint          | T=6.4253 | E=3.0000 | U=0.3524 | Feasible=False
+
+Selected candidate: original
+T0=7.7901 | TP=7.7301 | TR=7.7901 | TJ=6.4253
+Classification: individual_proposal_issue
+Baseline throughput: 6.4253
+Proposed throughput: 7.7901
+Throughput difference: +1.3648 (+21.24%)
+Baseline power: 3.0000
+Proposed power: 4.0000
+Conflict severity: 0.00%
+Coordinator changed action: True
+
+--- CASE: INDIRECT_CONFLICT ---
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      7.7901
+TP  (power only):    7.9741
+TR  (resource only): 7.7901
+TJ  (joint):         7.157
+Indirect conflict detected.
+Conflict severity: 8.13%
+
+Candidate evaluations:
+original       | T=7.7901 | E=4.0000 | U=0.4438 | Feasible=True
+power_only     | T=7.9741 | E=5.0000 | U=0.4000 | Feasible=True
+resource_only  | T=7.7901 | E=4.0000 | U=0.4438 | Feasible=True
+joint          | T=7.1570 | E=5.0000 | U=0.3283 | Feasible=False
+
+Selected candidate: original
+T0=7.7901 | TP=7.9741 | TR=7.7901 | TJ=7.1570
+Classification: indirect_conflict
+Baseline throughput: 7.1570
+Proposed throughput: 7.7901
+Throughput difference: +0.6331 (+8.85%)
+Baseline power: 5.0000
+Proposed power: 4.0000
+Conflict severity: 8.13%
+Coordinator changed action: True
+
+
+====================================================
+EXPERIMENT SUMMARY
+====================================================
+Total controlled conditions: 15
+Safe joint: 5
+Individual proposal issues: 5
+Indirect conflicts: 5
+Coordinator interventions: 10
+
+CSV saved to:
+results/v2_interference_sweep_20260926_023252.csv
+
+Latest CSV:
+results/v2_interference_sweep_latest.csv

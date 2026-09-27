@@ -1,34 +1,62 @@
 # agentic_supervisor.py
+#
+# V2 Non-RT supervisory policy layer.
+#
+# The supervisor does NOT directly control:
+#   - BS transmit power
+#   - RBG allocation
+#   - UE assignment
+#
+# It selects one validated coordination policy.
+#
+# The selected policy supplies throughput/power preference
+# weights to the Near-RT V2 coordination engine.
+#
+# Conflict detection and throughput feasibility remain
+# inside coordination.py and cannot be bypassed by the
+# supervisor.
+
 
 from copy import deepcopy
 
 
+# ============================================================
+# VALIDATED V2 POLICIES
+# ============================================================
+
 AVAILABLE_POLICIES = {
-    "original": {
-        "throughput_weight": 1.0,
-        "interference_weight": 1.0,
-        "energy_weight": 0.8,
-        "delay_weight": 0.0,
-        "fairness_weight": 0.0,
+
+    "energy_aware": {
+        "throughput_weight": 0.60,
+        "energy_weight": 0.40,
+        "description": (
+            "Favors lower transmit-power cost while preserving "
+            "the coordinator's throughput-feasibility constraint."
+        ),
     },
-    "moderate_delay_aware": {
-        "throughput_weight": 1.0,
-        "interference_weight": 1.0,
-        "energy_weight": 0.8,
-        "delay_weight": 1.0,
-        "fairness_weight": 0.0,
+
+    "balanced": {
+        "throughput_weight": 0.70,
+        "energy_weight": 0.30,
+        "description": (
+            "Default balanced V2 trade-off between throughput "
+            "and transmit-power cost."
+        ),
     },
-    "strong_delay_aware": {
-        "throughput_weight": 1.0,
-        "interference_weight": 1.0,
-        "energy_weight": 0.8,
-        "delay_weight": 2.0,
-        "fairness_weight": 0.0,
+
+    "throughput_focused": {
+        "throughput_weight": 0.90,
+        "energy_weight": 0.10,
+        "description": (
+            "Places stronger preference on throughput and may "
+            "accept a higher-power feasible candidate."
+        ),
     },
 }
 
 
-DEFAULT_POLICY = "moderate_delay_aware"
+DEFAULT_POLICY = "balanced"
+
 
 VALID_TRENDS = {
     "rising",
@@ -40,9 +68,13 @@ VALID_TRENDS = {
 
 class SupervisorValidationError(ValueError):
     """
-    Raised when the supervisor receives an invalid context.
+    Raised when the supervisor receives invalid context.
     """
 
+
+# ============================================================
+# CONTEXT
+# ============================================================
 
 def build_supervisor_context(
     operator_intent,
@@ -52,32 +84,46 @@ def build_supervisor_context(
     available_policies=None,
 ):
     """
-    Build and validate the context provided to the supervisor.
-
-    The same context structure can later be serialized and sent
-    to an LLM without changing the surrounding architecture.
+    Build the bounded context supplied to either the
+    deterministic supervisor or Gemini.
     """
 
     context = {
-        "operator_intent": deepcopy(operator_intent),
-        "recent_kpis": deepcopy(recent_kpis),
-        "trends": deepcopy(trends),
-        "current_policy": current_policy,
+        "operator_intent": deepcopy(
+            operator_intent
+        ),
+
+        "recent_kpis": deepcopy(
+            recent_kpis
+        ),
+
+        "trends": deepcopy(
+            trends
+        ),
+
+        "current_policy": (
+            current_policy
+        ),
+
         "available_policies": (
             list(available_policies)
             if available_policies is not None
-            else list(AVAILABLE_POLICIES.keys())
+            else list(
+                AVAILABLE_POLICIES.keys()
+            )
         ),
     }
 
-    validate_context(context)
+    validate_context(
+        context
+    )
 
     return context
 
 
 def validate_context(context):
     """
-    Validate supervisor input before making a policy decision.
+    Validate supervisory input before a policy decision.
     """
 
     required_sections = {
@@ -88,13 +134,17 @@ def validate_context(context):
         "available_policies",
     }
 
-    missing_sections = required_sections - set(context)
+    missing_sections = (
+        required_sections
+        - set(context)
+    )
 
     if missing_sections:
         raise SupervisorValidationError(
             "Supervisor context is missing sections: "
             f"{sorted(missing_sections)}"
         )
+
 
     required_kpis = {
         "throughput",
@@ -106,7 +156,9 @@ def validate_context(context):
 
     missing_kpis = (
         required_kpis
-        - set(context["recent_kpis"])
+        - set(
+            context["recent_kpis"]
+        )
     )
 
     if missing_kpis:
@@ -115,13 +167,21 @@ def validate_context(context):
             f"{sorted(missing_kpis)}"
         )
 
-    for name in required_kpis:
-        value = context["recent_kpis"][name]
 
-        if not isinstance(value, (int, float)):
+    for name in required_kpis:
+
+        value = (
+            context["recent_kpis"][name]
+        )
+
+        if not isinstance(
+            value,
+            (int, float),
+        ):
             raise SupervisorValidationError(
                 f"KPI '{name}' must be numeric."
             )
+
 
     if not isinstance(
         context["available_policies"],
@@ -131,14 +191,24 @@ def validate_context(context):
             "'available_policies' must be a list."
         )
 
-    if not context["available_policies"]:
+
+    if not context[
+        "available_policies"
+    ]:
         raise SupervisorValidationError(
             "'available_policies' cannot be empty."
         )
 
+
     unknown_policies = (
-        set(context["available_policies"])
-        - set(AVAILABLE_POLICIES)
+        set(
+            context[
+                "available_policies"
+            ]
+        )
+        - set(
+            AVAILABLE_POLICIES
+        )
     )
 
     if unknown_policies:
@@ -147,44 +217,67 @@ def validate_context(context):
             f"{sorted(unknown_policies)}"
         )
 
+
     if (
         context["current_policy"]
-        not in context["available_policies"]
+        not in context[
+            "available_policies"
+        ]
     ):
         raise SupervisorValidationError(
             "Current policy must be included in "
             "'available_policies'."
         )
 
-    for metric, trend in context["trends"].items():
+
+    for metric, trend in (
+        context["trends"].items()
+    ):
+
         if trend not in VALID_TRENDS:
             raise SupervisorValidationError(
-                f"Invalid trend '{trend}' for '{metric}'."
+                f"Invalid trend '{trend}' "
+                f"for '{metric}'."
             )
 
-    intent = context["operator_intent"]
+
+    intent = (
+        context["operator_intent"]
+    )
 
     for optional_limit in (
         "max_interference",
         "max_energy",
         "max_delay",
     ):
-        if optional_limit in intent:
-            value = intent[optional_limit]
 
-            if not isinstance(value, (int, float)):
+        if optional_limit in intent:
+
+            value = intent[
+                optional_limit
+            ]
+
+            if not isinstance(
+                value,
+                (int, float),
+            ):
                 raise SupervisorValidationError(
-                    f"Intent value '{optional_limit}' "
+                    f"Intent value "
+                    f"'{optional_limit}' "
                     "must be numeric."
                 )
 
+
+# ============================================================
+# DECISION VALIDATION
+# ============================================================
 
 def validate_supervisor_decision(
     decision,
     available_policies,
 ):
     """
-    Validate a deterministic or future LLM supervisor response.
+    Validate a deterministic or Gemini supervisor response.
     """
 
     required_fields = {
@@ -195,11 +288,18 @@ def validate_supervisor_decision(
         "review_after_steps",
     }
 
-    if not isinstance(decision, dict):
+    if not isinstance(
+        decision,
+        dict,
+    ):
         return False
 
-    if not required_fields.issubset(decision):
+
+    if not required_fields.issubset(
+        decision
+    ):
         return False
+
 
     if (
         decision["selected_policy"]
@@ -207,220 +307,387 @@ def validate_supervisor_decision(
     ):
         return False
 
-    confidence = decision["confidence"]
+
+    confidence = (
+        decision["confidence"]
+    )
 
     if (
-        not isinstance(confidence, (int, float))
+        not isinstance(
+            confidence,
+            (int, float),
+        )
         or confidence < 0.0
         or confidence > 1.0
     ):
         return False
 
-    review_after_steps = decision[
-        "review_after_steps"
-    ]
+
+    review_after_steps = (
+        decision[
+            "review_after_steps"
+        ]
+    )
 
     if (
-        not isinstance(review_after_steps, int)
+        not isinstance(
+            review_after_steps,
+            int,
+        )
         or review_after_steps <= 0
     ):
         return False
 
-    if not isinstance(decision["diagnosis"], str):
+
+    if not isinstance(
+        decision["diagnosis"],
+        str,
+    ):
         return False
 
-    if not isinstance(decision["reason"], str):
+
+    if not isinstance(
+        decision["reason"],
+        str,
+    ):
         return False
+
 
     return True
 
+
+# ============================================================
+# SAFE FALLBACK
+# ============================================================
 
 def create_fallback_decision(
     reason,
     available_policies,
 ):
     """
-    Return a safe deterministic fallback decision.
+    Return a deterministic bounded fallback.
+
+    The balanced V2 policy is the default fallback.
     """
 
-    fallback_policy = DEFAULT_POLICY
+    fallback_policy = (
+        DEFAULT_POLICY
+    )
 
-    if fallback_policy not in available_policies:
-        fallback_policy = available_policies[0]
+    if (
+        fallback_policy
+        not in available_policies
+    ):
+        fallback_policy = (
+            available_policies[0]
+        )
+
 
     return {
         "diagnosis": (
-            "Supervisor output was invalid or unavailable."
+            "Supervisor output was invalid "
+            "or unavailable."
         ),
-        "selected_policy": fallback_policy,
+
+        "selected_policy": (
+            fallback_policy
+        ),
+
         "reason": reason,
+
         "confidence": 0.50,
+
         "review_after_steps": 10,
+
         "used_fallback": True,
     }
 
 
+# ============================================================
+# DETERMINISTIC REFERENCE SUPERVISOR
+# ============================================================
+
 def select_policy(context):
     """
-    Deterministic supervisory policy selector.
+    Deterministic reference supervisor.
 
-    This is a mock implementation of the future Non-RT
-    agentic supervisor. It uses KPI values, KPI trends,
-    operator limits, and the current policy to choose among
-    validated coordination policies.
+    This is NOT the proposed Gemini supervisor.
 
-    Decision order:
-    1. Protect hard interference and energy constraints.
-    2. Respond to severe or rising delay.
-    3. Preserve the current policy under stable conditions.
+    It provides a transparent fallback/reference policy
+    selector using the same bounded policy set.
+
+    General behavior:
+
+      1. Energy/interference pressure
+            -> energy_aware
+
+      2. Explicit throughput priority or worsening service
+         with available power/interference headroom
+            -> throughput_focused
+
+      3. Otherwise
+            -> balanced / retain suitable current policy
     """
 
-    validate_context(context)
-
-    kpis = context["recent_kpis"]
-    trends = context["trends"]
-    intent = context["operator_intent"]
-    current_policy = context["current_policy"]
-    available = context["available_policies"]
-
-    interference = kpis["interference"]
-    energy = kpis["energy"]
-    delay = kpis["delay"]
-
-    interference_trend = trends.get(
-        "interference",
-        "unknown",
+    validate_context(
+        context
     )
 
-    energy_trend = trends.get(
-        "energy",
-        "unknown",
+
+    kpis = (
+        context["recent_kpis"]
     )
 
-    delay_trend = trends.get(
-        "delay",
-        "unknown",
+    trends = (
+        context["trends"]
     )
 
-    max_interference = intent.get(
-        "max_interference",
-        float("inf"),
+    intent = (
+        context["operator_intent"]
     )
 
-    max_energy = intent.get(
-        "max_energy",
-        float("inf"),
+    current_policy = (
+        context["current_policy"]
     )
 
-    max_delay = intent.get(
-        "max_delay",
-        float("inf"),
+    available = (
+        context["available_policies"]
     )
 
-    priority = intent.get(
-        "priority",
-        "balanced_qos",
+
+    throughput = (
+        kpis["throughput"]
     )
 
-    # Safety-first rule:
-    # If interference or energy exceeds the operator limit,
-    # choose the original energy-aware policy.
+    interference = (
+        kpis["interference"]
+    )
+
+    energy = (
+        kpis["energy"]
+    )
+
+
+    throughput_trend = (
+        trends.get(
+            "throughput",
+            "unknown",
+        )
+    )
+
+    interference_trend = (
+        trends.get(
+            "interference",
+            "unknown",
+        )
+    )
+
+    energy_trend = (
+        trends.get(
+            "energy",
+            "unknown",
+        )
+    )
+
+
+    max_interference = (
+        intent.get(
+            "max_interference"
+        )
+    )
+
+    max_energy = (
+        intent.get(
+            "max_energy"
+        )
+    )
+
+    priority = (
+        intent.get(
+            "priority",
+            "balanced",
+        )
+    )
+
+
+    interference_pressure = (
+        max_interference is not None
+        and (
+            interference
+            >= max_interference
+            or (
+                interference_trend
+                == "rising"
+                and interference
+                >= 0.90
+                * max_interference
+            )
+        )
+    )
+
+
+    energy_pressure = (
+        max_energy is not None
+        and (
+            energy
+            >= max_energy
+            or (
+                energy_trend
+                == "rising"
+                and energy
+                >= 0.90
+                * max_energy
+            )
+        )
+    )
+
+
+    has_interference_headroom = (
+        max_interference is None
+        or interference
+        < 0.80
+        * max_interference
+    )
+
+
+    has_energy_headroom = (
+        max_energy is None
+        or energy
+        < 0.80
+        * max_energy
+    )
+
+
+    throughput_priority = (
+        priority in {
+            "throughput",
+            "throughput_focused",
+            "performance",
+            "high_throughput",
+        }
+    )
+
+
+    # --------------------------------------------------------
+    # 1. Protect energy/interference headroom.
+    # --------------------------------------------------------
+
     if (
-        interference > max_interference
-        or energy > max_energy
-        or interference_trend == "rising"
-        and interference >= 0.9 * max_interference
-        or energy_trend == "rising"
-        and energy >= 0.9 * max_energy
+        energy_pressure
+        or interference_pressure
     ):
-        decision = {
-            "diagnosis": (
-                "Energy or interference is at or above "
-                "the acceptable operating limit."
-            ),
-            "selected_policy": "original",
-            "reason": (
-                "The original policy places the strongest "
-                "emphasis on reducing interference and energy."
-            ),
-            "confidence": 0.92,
-            "review_after_steps": 10,
-            "used_fallback": False,
-        }
 
-    # Severe delay:
-    # Use strong delay awareness only when sufficient energy
-    # and interference headroom remain.
+        selected_policy = (
+            "energy_aware"
+        )
+
+        diagnosis = (
+            "Energy or interference is at or near "
+            "the configured operating limit."
+        )
+
+        reason = (
+            "The energy-aware policy places more "
+            "weight on transmit-power cost while the "
+            "Near-RT coordinator continues enforcing "
+            "throughput feasibility."
+        )
+
+        confidence = 0.92
+
+        review_after_steps = 10
+
+
+    # --------------------------------------------------------
+    # 2. Favor throughput when requested or deteriorating,
+    #    but only when operating headroom remains.
+    # --------------------------------------------------------
+
     elif (
-        delay > max_delay
-        and delay_trend == "rising"
-        and interference < 0.75 * max_interference
-        and energy < 0.75 * max_energy
+        (
+            throughput_priority
+            or throughput_trend
+            == "falling"
+        )
+        and has_interference_headroom
+        and has_energy_headroom
     ):
-        decision = {
-            "diagnosis": (
-                "Delay exceeds the operator target and "
-                "continues to rise, while resource headroom "
-                "is still available."
-            ),
-            "selected_policy": (
-                "strong_delay_aware"
-            ),
-            "reason": (
-                "Stronger delay weighting can retain higher "
-                "power actions and increase the service rate."
-            ),
-            "confidence": 0.88,
-            "review_after_steps": 10,
-            "used_fallback": False,
-        }
 
-    # Moderate delay pressure:
-    elif (
-        delay_trend == "rising"
-        or delay > 0.8 * max_delay
-        or priority in {
-            "latency",
-            "delay",
-            "low_latency",
-        }
-    ):
-        decision = {
-            "diagnosis": (
-                "Delay is elevated or trending upward, "
-                "but the network is not in a severe "
-                "constraint violation."
-            ),
-            "selected_policy": (
-                "moderate_delay_aware"
-            ),
-            "reason": (
-                "The moderate policy improves delay while "
-                "limiting the additional energy and "
-                "interference cost."
-            ),
-            "confidence": 0.84,
-            "review_after_steps": 20,
-            "used_fallback": False,
-        }
+        selected_policy = (
+            "throughput_focused"
+        )
 
-    # Stable network:
-    # Avoid unnecessary switching.
+        diagnosis = (
+            "Throughput is prioritized or showing "
+            "deterioration while energy and "
+            "interference headroom remain."
+        )
+
+        reason = (
+            "The throughput-focused policy gives "
+            "greater preference to higher-throughput "
+            "feasible candidates."
+        )
+
+        confidence = 0.87
+
+        review_after_steps = 10
+
+
+    # --------------------------------------------------------
+    # 3. Stable/balanced operation.
+    # --------------------------------------------------------
+
     else:
-        decision = {
-            "diagnosis": (
-                "Network KPIs are stable and no urgent "
-                "constraint violation is present."
-            ),
-            "selected_policy": current_policy,
-            "reason": (
-                "The current policy is retained to avoid "
-                "unnecessary policy switching."
-            ),
-            "confidence": 0.78,
-            "review_after_steps": 20,
-            "used_fallback": False,
-        }
+
+        if (
+            current_policy
+            in available
+            and current_policy
+            == "balanced"
+        ):
+            selected_policy = (
+                current_policy
+            )
+        else:
+            selected_policy = (
+                "balanced"
+            )
+
+        diagnosis = (
+            "No strong energy, interference, or "
+            "throughput pressure requires a more "
+            "specialized policy."
+        )
+
+        reason = (
+            "The balanced V2 policy provides the "
+            "default throughput-power trade-off."
+        )
+
+        confidence = 0.80
+
+        review_after_steps = 20
+
+
+    decision = {
+        "diagnosis": diagnosis,
+
+        "selected_policy": (
+            selected_policy
+        ),
+
+        "reason": reason,
+
+        "confidence": confidence,
+
+        "review_after_steps": (
+            review_after_steps
+        ),
+
+        "used_fallback": False,
+    }
+
 
     if not validate_supervisor_decision(
         decision,
@@ -428,58 +695,181 @@ def select_policy(context):
     ):
         return create_fallback_decision(
             reason=(
-                "The selected policy was unavailable or "
-                "the supervisor decision failed validation."
+                "The deterministic supervisor "
+                "decision failed validation."
             ),
             available_policies=available,
         )
 
+
     return decision
+
+
+# ============================================================
+# POLICY SETTINGS
+# ============================================================
+
+def get_policy_settings(
+    policy_name,
+):
+    """
+    Return a copy of the selected V2 policy settings.
+
+    IMPORTANT:
+    This function does NOT modify coordination.py globals.
+    """
+
+    if (
+        policy_name
+        not in AVAILABLE_POLICIES
+    ):
+        raise ValueError(
+            f"Unknown policy: "
+            f"{policy_name}"
+        )
+
+
+    return deepcopy(
+        AVAILABLE_POLICIES[
+            policy_name
+        ]
+    )
 
 
 def apply_policy_to_coordination(
     policy_name,
-    coordination_module,
+    coordination_module=None,
 ):
     """
-    Apply the selected policy to the existing coordination
-    module.
+    Backward-compatible policy application interface.
 
-    Passing the module as an argument avoids importing
-    coordination.py here and reduces circular-import risk.
+    V2 no longer mutates coordination-module globals.
+
+    Instead, return the validated policy settings so the
+    caller can explicitly pass:
+
+        throughput_weight
+        energy_weight
+
+    into proposed_coordination().
+
+    coordination_module is accepted only for compatibility
+    with older experiment code.
     """
 
-    if policy_name not in AVAILABLE_POLICIES:
-        raise ValueError(
-            f"Unknown policy: {policy_name}"
-        )
-
-    settings = AVAILABLE_POLICIES[
+    return get_policy_settings(
         policy_name
-    ]
-
-    coordination_module.THROUGHPUT_WEIGHT = (
-        settings["throughput_weight"]
     )
 
-    coordination_module.INTERFERENCE_WEIGHT = (
-        settings["interference_weight"]
+
+# ============================================================
+# SEMANTIC SAFETY VALIDATION
+# ============================================================
+
+def validate_decision_against_context(
+    decision,
+    context,
+):
+    """
+    Check whether a structurally valid supervisory decision
+    is semantically appropriate for the current context.
+
+    The supervisor cannot bypass the Near-RT throughput
+    feasibility constraint.
+
+    This layer additionally prevents a throughput-focused
+    preference from being activated when energy or
+    interference headroom is already exhausted.
+    """
+
+    selected_policy = (
+        decision[
+            "selected_policy"
+        ]
     )
 
-    coordination_module.ENERGY_WEIGHT = (
-        settings["energy_weight"]
+    kpis = (
+        context[
+            "recent_kpis"
+        ]
     )
 
-    coordination_module.DELAY_WEIGHT = (
-        settings["delay_weight"]
+    intent = (
+        context[
+            "operator_intent"
+        ]
     )
 
-    coordination_module.FAIRNESS_WEIGHT = (
-        settings["fairness_weight"]
+
+    max_interference = (
+        intent.get(
+            "max_interference"
+        )
     )
 
-    return deepcopy(settings)
+    max_energy = (
+        intent.get(
+            "max_energy"
+        )
+    )
 
+
+    interference = (
+        kpis["interference"]
+    )
+
+    energy = (
+        kpis["energy"]
+    )
+
+
+    if (
+        selected_policy
+        == "throughput_focused"
+    ):
+
+        if (
+            max_interference
+            is not None
+            and interference
+            >= max_interference
+        ):
+            return (
+                False,
+                (
+                    "throughput_focused rejected "
+                    "because interference is already "
+                    "at or above the operator limit."
+                ),
+            )
+
+
+        if (
+            max_energy
+            is not None
+            and energy
+            >= max_energy
+        ):
+            return (
+                False,
+                (
+                    "throughput_focused rejected "
+                    "because transmit-power cost is "
+                    "already at or above the "
+                    "operator limit."
+                ),
+            )
+
+
+    return (
+        True,
+        "Decision is semantically safe.",
+    )
+
+
+# ============================================================
+# AUDIT RECORD
+# ============================================================
 
 def create_decision_record(
     step,
@@ -490,110 +880,91 @@ def create_decision_record(
     Create an auditable record of one supervisory decision.
     """
 
+    selected_policy = (
+        decision[
+            "selected_policy"
+        ]
+    )
+
+    settings = (
+        get_policy_settings(
+            selected_policy
+        )
+    )
+
+
     return {
         "step": step,
-        "current_policy": context[
-            "current_policy"
-        ],
-        "selected_policy": decision[
-            "selected_policy"
-        ],
+
+        "current_policy": (
+            context[
+                "current_policy"
+            ]
+        ),
+
+        "selected_policy": (
+            selected_policy
+        ),
+
         "policy_changed": (
-            context["current_policy"]
-            != decision["selected_policy"]
+            context[
+                "current_policy"
+            ]
+            != selected_policy
         ),
-        "diagnosis": decision["diagnosis"],
-        "reason": decision["reason"],
-        "confidence": decision["confidence"],
-        "review_after_steps": decision[
-            "review_after_steps"
-        ],
-        "used_fallback": decision.get(
-            "used_fallback",
-            False,
+
+        "throughput_weight": (
+            settings[
+                "throughput_weight"
+            ]
         ),
+
+        "energy_weight": (
+            settings[
+                "energy_weight"
+            ]
+        ),
+
+        "diagnosis": (
+            decision["diagnosis"]
+        ),
+
+        "reason": (
+            decision["reason"]
+        ),
+
+        "confidence": (
+            decision["confidence"]
+        ),
+
+        "review_after_steps": (
+            decision[
+                "review_after_steps"
+            ]
+        ),
+
+        "used_fallback": (
+            decision.get(
+                "used_fallback",
+                False,
+            )
+        ),
+
         "recent_kpis": deepcopy(
-            context["recent_kpis"]
+            context[
+                "recent_kpis"
+            ]
         ),
+
         "trends": deepcopy(
-            context["trends"]
+            context[
+                "trends"
+            ]
         ),
+
         "operator_intent": deepcopy(
-            context["operator_intent"]
+            context[
+                "operator_intent"
+            ]
         ),
     }
-def validate_decision_against_context(
-    decision,
-    context,
-):
-    """
-    Check whether a structurally valid supervisor decision
-    is semantically safe for the current network context.
-
-    Returns:
-        (is_safe, reason)
-    """
-
-    selected_policy = decision[
-        "selected_policy"
-    ]
-
-    kpis = context[
-        "recent_kpis"
-    ]
-
-    intent = context[
-        "operator_intent"
-    ]
-
-    max_interference = intent.get(
-        "max_interference"
-    )
-
-    max_energy = intent.get(
-        "max_energy"
-    )
-
-    interference = kpis[
-        "interference"
-    ]
-
-    energy = kpis[
-        "energy"
-    ]
-
-    # Strong delay-aware control may accept additional
-    # interference/energy and should therefore be blocked
-    # when safety headroom is already exhausted.
-    if selected_policy == "strong_delay_aware":
-
-        if (
-            max_interference is not None
-            and interference >= max_interference
-        ):
-            return (
-                False,
-                (
-                    "strong_delay_aware rejected because "
-                    "interference is already at or above "
-                    "the operator safety limit."
-                ),
-            )
-
-        if (
-            max_energy is not None
-            and energy >= max_energy
-        ):
-            return (
-                False,
-                (
-                    "strong_delay_aware rejected because "
-                    "energy is already at or above "
-                    "the operator safety limit."
-                ),
-            )
-
-    return (
-        True,
-        "Decision is semantically safe.",
-    )

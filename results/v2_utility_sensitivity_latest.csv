@@ -1,0 +1,7 @@
+throughput_weight,power_weight,T0_original,TP_power_only,TR_resource_only,TJ_joint,utility_original,utility_power_only,utility_resource_only,utility_joint,joint_feasible,selected_candidate,selected_throughput,selected_power_cost,selected_power,selected_allocation
+0.5,0.5,9.2877,9.5098,9.2877,8.65,0.088323,0.0,0.088323,-0.045206,False,original,9.2877,4.0,"{'BS1': 2.0, 'BS2': 2.0}","{'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}"
+0.6,0.4,9.2877,9.5098,9.2877,8.65,0.265987,0.2,0.265987,0.145753,False,original,9.2877,4.0,"{'BS1': 2.0, 'BS2': 2.0}","{'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}"
+0.7,0.3,9.2877,9.5098,9.2877,8.65,0.443652,0.4,0.443652,0.336712,False,original,9.2877,4.0,"{'BS1': 2.0, 'BS2': 2.0}","{'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}"
+0.8,0.2,9.2877,9.5098,9.2877,8.65,0.621316,0.6,0.621316,0.52767,False,original,9.2877,4.0,"{'BS1': 2.0, 'BS2': 2.0}","{'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}"
+0.9,0.1,9.2877,9.5098,9.2877,8.65,0.798981,0.8,0.798981,0.718629,False,power_only,9.5098,5.0,"{'BS1': 2.0, 'BS2': 3.0}","{'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}"
+1.0,0.0,9.2877,9.5098,9.2877,8.65,0.976645,1.0,0.976645,0.909588,False,power_only,9.5098,5.0,"{'BS1': 2.0, 'BS2': 3.0}","{'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}"

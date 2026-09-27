@@ -1,0 +1,87 @@
+V2 STRICT INDIRECT-CONFLICT EXPERIMENT
+======================================
+
+Purpose
+-------
+Test whether independently beneficial Power-Agent and
+Resource-Agent proposals can become harmful when executed
+jointly, and whether the proposed coordinator can detect
+and resolve that interaction before execution.
+
+Strict conflict condition
+-------------------------
+TP > T0
+TR > T0
+TJ < min(TP, TR)
+
+Conditions tested
+-----------------
+Cross-cell interference factors:
+0.5, 0.75, 1.0, 1.25, 1.5
+
+Strict conflicts detected:
+5/5
+
+Normal interference condition (factor = 1.0)
+---------------------------------------------
+T0 = 8.6439
+TP = 8.8548
+TR = 8.9658
+TJ = 7.4831
+
+Conflict severity =
+15.49%
+
+Uncoordinated baseline throughput =
+7.4831
+
+Proposed coordinated throughput =
+8.9658
+
+Throughput improvement relative to
+uncoordinated execution =
+19.81%
+
+Baseline normalized transmit-power cost =
+5.00
+
+Proposed normalized transmit-power cost =
+4.00
+
+Across tested interference settings
+-----------------------------------
+Conflict severity:
+12.36% to 17.60%
+
+Coordination throughput improvement:
+14.18% to 23.50%
+
+Mean conflict severity across the five
+tested deterministic interference settings:
+15.24%
+
+Mean throughput improvement across the five
+tested deterministic interference settings:
+19.33%
+
+Interpretation
+--------------
+Both independently generated actions improve throughput
+when evaluated separately. Their joint execution nevertheless
+reduces throughput because the transmit-power change increases
+cross-cell interference toward users prioritized by the
+resource-allocation action.
+
+The proposed coordinator detects this indirect interaction
+before execution and selects the resource-only candidate.
+
+At every tested interference setting, the selected action
+also uses a normalized transmit-power cost of 4 rather than
+the uncoordinated joint action's cost of 5.
+
+Important reporting note
+------------------------
+The averages above are arithmetic means across five
+deterministic interference conditions. They are NOT means
+across repeated stochastic trials and should not be reported
+with confidence intervals or statistical significance claims.

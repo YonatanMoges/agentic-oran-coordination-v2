@@ -1,33 +1,110 @@
 # environment.py
+#
+# V2: literature-backed multi-cell radio environment.
+#
+# Core model:
+#   SINR_i = (P_serving * h_i,serving) /
+#            (noise + sum(P_other * h_i,other))
+#
+#   Throughput_i = (# allocated RBGs) * bandwidth_per_rbg *
+#                  log2(1 + SINR_i)
+#
+# The structure follows standard multi-cell wireless modeling and the
+# power-control + resource-allocation interaction used in O-RAN conflict work.
+#
+# IMPORTANT:
+# - This first V2 implementation uses normalized linear power/channel units so
+#   we can verify the mathematics by hand.
+# - It removes the old INTERFERENCE_COEFF and INTERFERENCE_THRESHOLD logic.
+# - Conflict detection will be implemented later in coordination.py.
+# - The public evaluate_action(...) interface is kept flexible so later code
+#   can migrate gradually.
 
 import math
 import random
 
 from config import (
-    BANDWIDTH_PER_RBG,
     BETA,
-    INTERFERENCE_COEFF,
-    NOISE,
     RBGS,
-    TRANSMIT_POWER,
-    BASE_USERS,
     SCENARIOS,
+    TRANSMIT_POWER,
 )
+
+
+# ---------------------------------------------------------------------------
+# V2 topology
+# ---------------------------------------------------------------------------
+
+BASE_STATIONS = ["BS1", "BS2"]
+
+# Two users per base station.
+SERVING_BS = {
+    "UE1": "BS1",
+    "UE2": "BS1",
+    "UE3": "BS2",
+    "UE4": "BS2",
+}
+
+# Normalized channel gains.
+#
+# A user's own base station has the strongest gain.
+# The neighboring base station reaches that user more weakly and therefore
+# acts as interference.
+#
+# UE1 and UE3 are intentionally symmetric so the hand-worked example gives:
+#   P_BS1 = 2, P_BS2 = 2 -> SINR = 4
+CHANNEL_GAINS = {
+    "UE1": {"BS1": 1.00, "BS2": 0.20},
+    "UE2": {"BS1": 0.90, "BS2": 0.25},
+    "UE3": {"BS1": 0.20, "BS2": 1.00},
+    "UE4": {"BS1": 0.25, "BS2": 0.90},
+}
+
+# Small normalized noise term used for the first hand-verifiable model.
+NOISE_POWER = 0.10
+
+# Keep this at 1.0 initially so throughput is in "normalized throughput units"
+# and the hand calculation is easy to verify.
+#
+# Later, after the mechanism is validated, this can be replaced by a
+# literature-backed physical RBG bandwidth.
+BANDWIDTH_PER_RBG_V2 = 1.0
+
+# Persistent traffic state used only to let the existing agents/environment
+# structure continue working while V2 is developed.
+BASE_USERS_V2 = {
+    "UE1": {"buffer": 40.0, "arrival_rate": 5.0},
+    "UE2": {"buffer": 30.0, "arrival_rate": 4.0},
+    "UE3": {"buffer": 40.0, "arrival_rate": 5.0},
+    "UE4": {"buffer": 30.0, "arrival_rate": 4.0},
+}
 
 
 class ORANEnvironment:
     """
-    Simplified O-RAN environment with scenario-based initialization,
-    persistent users, channel quality, buffer demand, interference coupling,
-    and KPI computation.
+    V2 multi-cell O-RAN environment.
 
-    Version 2.3:
-    - Per-RBG signal, interference, SINR, throughput, and energy calculations.
-    - Global power maps to explicit transmit-power values on every active RBG.
-    - System interference (top-level ``interference`` field) is the average
-      per-RBG experienced interference coupling term across active RBGs.
-      Noise is excluded from this metric because it is a constant baseline.
-    - Total energy is the sum of transmit power consumed on all active RBGs.
+    Main change from V1:
+    --------------------
+    Interference is no longer:
+        INTERFERENCE_COEFF * total_active_power
+
+    Instead, each UE receives:
+      1. wanted signal from its serving base station;
+      2. interference from the other base station(s);
+      3. background noise.
+
+    Resource allocation and power therefore meet naturally in throughput:
+
+        SINR_i =
+            wanted_received_power /
+            (noise + received_interference_power)
+
+        throughput_i =
+            allocated_RBGs * bandwidth_per_RBG * log2(1 + SINR_i)
+
+    This lets PowerAgent and ResourceAgent affect the same KPI through
+    different control parameters.
     """
 
     def __init__(self, scenario="normal"):
@@ -39,21 +116,52 @@ class ORANEnvironment:
 
         self.scenario = scenario
         self.scenario_config = dict(SCENARIOS[scenario])
+
+        self.base_stations = list(BASE_STATIONS)
+        self.serving_bs = dict(SERVING_BS)
+
+        self.rbgs = list(RBGS)
         self.users = self.initialize_users()
-        self.rbgs = self.initialize_rbgs()
+
+        # Channel gains are copied so future experiments can vary them
+        # without changing the module-level defaults.
+        self.channel_gains = {
+            ue: dict(gains)
+            for ue, gains in CHANNEL_GAINS.items()
+        }
+
+        self.noise_power = NOISE_POWER
+        self.bandwidth_per_rbg = BANDWIDTH_PER_RBG_V2
+
+    # ------------------------------------------------------------------
+    # State initialization / progression
+    # ------------------------------------------------------------------
+
+    def initialize_users(self):
+        cfg = self.scenario_config
+        users = {}
+
+        for ue, base in BASE_USERS_V2.items():
+            users[ue] = {
+                "buffer": max(
+                    0.0,
+                    round(base["buffer"] * cfg["buffer_multiplier"], 2),
+                ),
+                "arrival_rate": max(
+                    0.0,
+                    round(base["arrival_rate"] * cfg["arrival_multiplier"], 2),
+                ),
+                "previous_throughput": 0.0,
+
+                # Retained for compatibility with agent-facing state.
+                # In V2, physical radio quality is represented by
+                # self.channel_gains rather than this scalar.
+                "channel_quality": 10.0,
+            }
+
+        return users
 
     def transition_scenario(self, new_scenario):
-        """
-        Transition an existing persistent environment to a new scenario.
-
-        The environment is not reset. Current UE state is preserved and
-        rescaled according to the relative change between the old and new
-        scenario parameters.
-
-        This supports non-stationary experiments in which network
-        conditions change during one continuous simulation.
-        """
-
         if new_scenario not in SCENARIOS:
             raise ValueError(
                 f"Unknown scenario: {new_scenario}. "
@@ -63,145 +171,64 @@ class ORANEnvironment:
         if new_scenario == self.scenario:
             return
 
-        old_config = self.scenario_config
-        new_config = dict(SCENARIOS[new_scenario])
-
-        channel_ratio = (
-            new_config["channel_multiplier"]
-            / old_config["channel_multiplier"]
-        )
+        old_cfg = self.scenario_config
+        new_cfg = dict(SCENARIOS[new_scenario])
 
         buffer_ratio = (
-            new_config["buffer_multiplier"]
-            / old_config["buffer_multiplier"]
+            new_cfg["buffer_multiplier"]
+            / old_cfg["buffer_multiplier"]
         )
-
         arrival_ratio = (
-            new_config["arrival_multiplier"]
-            / old_config["arrival_multiplier"]
+            new_cfg["arrival_multiplier"]
+            / old_cfg["arrival_multiplier"]
         )
 
-        for user in self.users:
-            current = self.users[user]
-
-            current["channel_quality"] = max(
-                1,
-                round(
-                    current["channel_quality"]
-                    * channel_ratio
-                ),
+        for ue in self.users:
+            self.users[ue]["buffer"] = max(
+                0.0,
+                round(self.users[ue]["buffer"] * buffer_ratio, 2),
+            )
+            self.users[ue]["arrival_rate"] = max(
+                0.0,
+                round(self.users[ue]["arrival_rate"] * arrival_ratio, 2),
             )
 
-            current["buffer"] = max(
-                0,
-                round(
-                    current["buffer"]
-                    * buffer_ratio,
-                    2,
-                ),
-            )
+        # Scenario channel multiplier now scales channel gains rather than
+        # the old abstract channel_quality scalar.
+        channel_ratio = (
+            new_cfg["channel_multiplier"]
+            / old_cfg["channel_multiplier"]
+        )
 
-            current["arrival_rate"] = max(
-                0,
-                round(
-                    current["arrival_rate"]
-                    * arrival_ratio,
-                    2,
-                ),
-            )
+        for ue in self.channel_gains:
+            for bs in self.channel_gains[ue]:
+                self.channel_gains[ue][bs] = max(
+                    1e-9,
+                    self.channel_gains[ue][bs] * channel_ratio,
+                )
 
         self.scenario = new_scenario
-        self.scenario_config = new_config
-
-    def _make_user(self, channel_quality, buffer, arrival_rate, previous_throughput=0.0):
-        """Return the standard persistent per-UE state structure."""
-        return {
-            "channel_quality": channel_quality,
-            "buffer": buffer,
-            "arrival_rate": arrival_rate,
-            "previous_throughput": previous_throughput,
-        }
-
-    def initialize_users(self):
-        """Initialize all UEs from the shared base profile and scenario multipliers."""
-        cfg = self.scenario_config
-        users = {}
-
-        for user, base in BASE_USERS.items():
-            channel_quality = max(
-                1,
-                round(base["channel_quality"] * cfg["channel_multiplier"]),
-            )
-            buffer = max(
-                0,
-                round(base["buffer"] * cfg["buffer_multiplier"], 2),
-            )
-            arrival_rate = max(
-                0,
-                round(base["arrival_rate"] * cfg["arrival_multiplier"], 2),
-            )
-
-            users[user] = self._make_user(
-                channel_quality=channel_quality,
-                buffer=buffer,
-                arrival_rate=arrival_rate,
-            )
-
-        return users
-
-    def initialize_rbgs(self):
-        """Version 2.1 scaffolding: return the four RBG identifiers."""
-        return list(RBGS)
-
-    def validate_allocation(self, allocation):
-        """
-        Version 2.2: ensure all RBGs are assigned and only known UEs are used.
-        """
-        if not isinstance(allocation, dict):
-            raise ValueError("Allocation must be a dictionary mapping RBGs to UEs.")
-
-        if set(allocation.keys()) != set(self.rbgs):
-            raise ValueError(
-                f"Allocation must include exactly these RBGs: {self.rbgs}. "
-                f"Received: {sorted(allocation.keys())}"
-            )
-
-        for rbg, user in allocation.items():
-            if rbg not in self.rbgs:
-                raise ValueError(f"Unknown RBG in allocation: {rbg}")
-            if user not in self.users:
-                raise ValueError(f"Unknown UE in allocation: {user}")
-
-    def _is_rbg_active(self, user):
-        """Version 2.3: an RBG is active when its allocated UE has queued data."""
-        return self.users[user]["buffer"] > 0
+        self.scenario_config = new_cfg
 
     def update_network_state(self):
         """
-        Advance channel quality and buffer demand for the next time step.
-        Version 2.2: traffic arrivals are applied here, after apply_action().
+        Advance traffic demand.
+
+        For this first V2 radio-model validation, channel gains are kept fixed.
+        We want to verify the power/resource interaction before adding channel
+        mobility or fading.
         """
-        channel_variation = self.scenario_config["channel_variation"]
         buffer_variation = self.scenario_config["buffer_variation"]
 
-        for user in self.users:
-            self.users[user]["channel_quality"] += random.randint(
-                -channel_variation,
-                channel_variation,
-            )
-            self.users[user]["channel_quality"] = max(
-                1,
-                self.users[user]["channel_quality"],
-            )
-
-            self.users[user]["buffer"] += random.randint(
+        for ue in self.users:
+            self.users[ue]["buffer"] += random.randint(
                 -buffer_variation,
                 buffer_variation,
             )
-            self.users[user]["buffer"] += self.users[user]["arrival_rate"]
-            self.users[user]["buffer"] = max(
-                0,
-                round(self.users[user]["buffer"], 2),
+            self.users[ue]["buffer"] += self.users[ue]["arrival_rate"]
+            self.users[ue]["buffer"] = max(
+                0.0,
+                round(self.users[ue]["buffer"], 2),
             )
 
     def get_state(self):
@@ -209,228 +236,370 @@ class ORANEnvironment:
             "scenario": self.scenario,
             "users": self.users,
             "rbgs": self.rbgs,
+            "base_stations": self.base_stations,
+            "serving_bs": self.serving_bs,
+            "channel_gains": self.channel_gains,
         }
 
-    def power_to_value(self, power):
-        """Version 2.3: map global power level to explicit transmit power."""
-        if power not in TRANSMIT_POWER:
-            raise ValueError(f"Unknown power level: {power}")
-        return TRANSMIT_POWER[power]
+    # ------------------------------------------------------------------
+    # Validation helpers
+    # ------------------------------------------------------------------
 
-    def _compute_per_rbg_metrics(self, allocation, transmit_power):
+    def validate_allocation(self, allocation):
         """
-        Version 2.3: compute physically consistent KPIs for each allocated RBG.
+        Allocation remains a dictionary:
+            RBG -> UE
 
-        Useful signal on an active RBG:
-            transmit_power × allocated UE channel quality
-        Interference coupling on each active RBG:
-            INTERFERENCE_COEFF × total active transmit power
-        Per-RBG throughput (uncapped):
-            BANDWIDTH_PER_RBG × log2(1 + sinr)
-        """
-        active_items = [
-            (rbg, user)
-            for rbg, user in allocation.items()
-            if self._is_rbg_active(user)
-        ]
-        total_active_power = transmit_power * len(active_items)
-        per_rbg_metrics = {}
-
-        for rbg, user in allocation.items():
-            if not self._is_rbg_active(user):
-                per_rbg_metrics[rbg] = {
-                    "user": user,
-                    "active": False,
-                    "signal": 0.0,
-                    "interference": 0.0,
-                    "sinr": 0.0,
-                    "throughput": 0.0,
-                    "energy": 0.0,
-                }
-                continue
-
-            channel_quality = self.users[user]["channel_quality"]
-            signal = transmit_power * channel_quality
-            interference = INTERFERENCE_COEFF * total_active_power
-            sinr = signal / (NOISE + interference)
-            throughput = BANDWIDTH_PER_RBG * math.log2(1 + sinr)
-            energy = transmit_power
-
-            per_rbg_metrics[rbg] = {
-                "user": user,
-                "active": True,
-                "signal": round(signal, 2),
-                "interference": round(interference, 2),
-                "sinr": round(sinr, 2),
-                "throughput": round(throughput, 2),
-                "energy": round(energy, 2),
+        Example:
+            {
+                "RBG1": "UE1",
+                "RBG2": "UE1",
+                "RBG3": "UE3",
+                "RBG4": "UE3",
             }
-
-        return per_rbg_metrics
-
-    def _aggregate_user_metrics(self, allocation, per_rbg_metrics):
         """
-        Version 2.3: sum uncapped per-RBG throughput by UE and cap by buffer.
-        """
-        raw_by_user = {user: 0.0 for user in self.users}
-        sinr_values = {user: [] for user in self.users}
-        rbg_counts = {user: 0 for user in self.users}
-        active_rbg_counts = {user: 0 for user in self.users}
-
-        for rbg, user in allocation.items():
-            rbg_counts[user] += 1
-            metrics = per_rbg_metrics[rbg]
-            if metrics["active"]:
-                active_rbg_counts[user] += 1
-                raw_by_user[user] += metrics["throughput"]
-                sinr_values[user].append(metrics["sinr"])
-
-        per_user_metrics = {}
-        for user in self.users:
-            buffer = self.users[user]["buffer"]
-            raw_throughput = round(raw_by_user[user], 2)
-            served_throughput = round(min(buffer, raw_throughput), 2)
-            avg_sinr = (
-                round(sum(sinr_values[user]) / len(sinr_values[user]), 2)
-                if sinr_values[user]
-                else 0.0
+        if not isinstance(allocation, dict):
+            raise ValueError(
+                "Allocation must be a dictionary mapping RBGs to UEs."
             )
 
-            # Queue-based delay proxy, measured in approximate simulation steps.
-            # A minimum service rate of 1.0 keeps the value finite when a UE
-            # receives no throughput during the current step.
-            delay_proxy = round(buffer / max(served_throughput, 1.0), 4)
+        if set(allocation.keys()) != set(self.rbgs):
+            raise ValueError(
+                f"Allocation must include exactly these RBGs: {self.rbgs}. "
+                f"Received: {sorted(allocation.keys())}"
+            )
 
-            per_user_metrics[user] = {
-                "throughput": served_throughput,
-                "raw_throughput": raw_throughput,
-                "sinr": avg_sinr,
-                "num_rbgs": rbg_counts[user],
-                "active_rbgs": active_rbg_counts[user],
-                "buffer": buffer,
-                "channel_quality": self.users[user]["channel_quality"],
-                "delay": delay_proxy,
+        for rbg, ue in allocation.items():
+            if ue not in self.users:
+                raise ValueError(
+                    f"Unknown UE '{ue}' in allocation for {rbg}."
+                )
+
+    def _power_level_to_linear_value(self, value):
+        """
+        Accept either:
+        - old labels: "low", "medium", "high"
+        - direct numeric normalized power values: 1.0, 2.0, 3.0, ...
+
+        This makes V2 easier to test while keeping some compatibility with
+        the previous codebase.
+        """
+        if isinstance(value, str):
+            if value not in TRANSMIT_POWER:
+                raise ValueError(f"Unknown power level: {value}")
+            return float(TRANSMIT_POWER[value])
+
+        value = float(value)
+        if value <= 0:
+            raise ValueError("Transmit power must be greater than zero.")
+        return value
+
+    def normalize_power_action(self, power):
+        """
+        Convert a power action into:
+            {"BS1": numeric_power, "BS2": numeric_power}
+
+        Supported inputs:
+
+        1. Old single action:
+            "medium"
+
+           applies the same power to both BSs.
+
+        2. New per-BS action:
+            {"BS1": 2.0, "BS2": 3.0}
+
+        3. New per-BS labels:
+            {"BS1": "medium", "BS2": "high"}
+        """
+        if isinstance(power, dict):
+            if set(power.keys()) != set(self.base_stations):
+                raise ValueError(
+                    "Per-BS power action must contain exactly "
+                    f"{self.base_stations}. Received: {sorted(power.keys())}"
+                )
+
+            return {
+                bs: self._power_level_to_linear_value(power[bs])
+                for bs in self.base_stations
             }
 
-        return per_user_metrics
+        shared = self._power_level_to_linear_value(power)
+        return {
+            bs: shared
+            for bs in self.base_stations
+        }
+
+    def _rbg_counts(self, allocation):
+        counts = {
+            ue: 0
+            for ue in self.users
+        }
+
+        for ue in allocation.values():
+            counts[ue] += 1
+
+        return counts
+
+    # ------------------------------------------------------------------
+    # V2 physical model
+    # ------------------------------------------------------------------
+
+    def _compute_ue_radio_metrics(
+        self,
+        ue,
+        power_by_bs,
+        num_rbgs,
+    ):
+        """
+        Compute one UE's radio metrics.
+
+        SINR_i =
+            P_serving * h_i,serving
+            -----------------------------------------
+            noise + sum(P_other * h_i,other)
+
+        Throughput_i =
+            num_RBGs * bandwidth_per_RBG * log2(1 + SINR_i)
+
+        The first V2 version uses normalized linear power/channel units.
+        """
+        serving = self.serving_bs[ue]
+
+        wanted_signal = (
+            power_by_bs[serving]
+            * self.channel_gains[ue][serving]
+        )
+
+        interference_terms = {}
+
+        for bs in self.base_stations:
+            if bs == serving:
+                continue
+
+            interference_terms[bs] = (
+                power_by_bs[bs]
+                * self.channel_gains[ue][bs]
+            )
+
+        total_interference = sum(
+            interference_terms.values()
+        )
+
+        sinr = wanted_signal / (
+            self.noise_power
+            + total_interference
+        )
+
+        raw_throughput = (
+            num_rbgs
+            * self.bandwidth_per_rbg
+            * math.log2(1.0 + sinr)
+        )
+
+        # Keep the existing queue interpretation:
+        # the environment cannot serve more data than is waiting.
+        buffer = self.users[ue]["buffer"]
+        served_throughput = min(
+            buffer,
+            raw_throughput,
+        )
+
+        delay_proxy = (
+            buffer / max(served_throughput, 1.0)
+        )
+
+        return {
+            "serving_bs": serving,
+            "num_rbgs": num_rbgs,
+            "wanted_signal": wanted_signal,
+            "interference": total_interference,
+            "interference_terms": interference_terms,
+            "noise": self.noise_power,
+            "sinr": sinr,
+            "raw_throughput": raw_throughput,
+            "throughput": served_throughput,
+            "buffer": buffer,
+            "delay": delay_proxy,
+        }
 
     def evaluate_action(self, power, allocation):
         """
-        Compute system, per-RBG, and per-UE KPIs for a candidate action.
-        Does not mutate users, buffers, channel quality, or random state.
+        Evaluate a candidate joint power/resource action without mutating state.
+
+        This is the key function the future coordinator will use to compare:
+        - original configuration,
+        - PowerAgent proposal only,
+        - ResourceAgent proposal only,
+        - both proposals together.
         """
         self.validate_allocation(allocation)
 
-        transmit_power = self.power_to_value(power)
-        per_rbg_metrics = self._compute_per_rbg_metrics(allocation, transmit_power)
-        per_user_metrics = self._aggregate_user_metrics(allocation, per_rbg_metrics)
+        power_by_bs = self.normalize_power_action(power)
+        rbg_counts = self._rbg_counts(allocation)
 
-        total_throughput = round(
-            sum(metrics["throughput"] for metrics in per_user_metrics.values()),
-            2,
+        per_user_metrics = {}
+
+        for ue in self.users:
+            per_user_metrics[ue] = (
+                self._compute_ue_radio_metrics(
+                    ue=ue,
+                    power_by_bs=power_by_bs,
+                    num_rbgs=rbg_counts[ue],
+                )
+            )
+
+        total_throughput = sum(
+            metrics["throughput"]
+            for metrics in per_user_metrics.values()
         )
 
-        active_interferences = [
-            metrics["interference"]
-            for metrics in per_rbg_metrics.values()
-            if metrics["active"]
+        # V2 energy model:
+        # total transmit power across the base stations.
+        #
+        # This replaces the old "power per active RBG" accounting.
+        total_energy = sum(
+            power_by_bs.values()
+        )
+
+        # Retained as a descriptive KPI only.
+        # It is NOT used as a conflict threshold anymore.
+        active_ues = [
+            ue
+            for ue, metrics in per_user_metrics.items()
+            if metrics["num_rbgs"] > 0
         ]
-        system_interference = (
-            round(sum(active_interferences) / len(active_interferences), 2)
-            if active_interferences
+
+        average_interference = (
+            sum(
+                per_user_metrics[ue]["interference"]
+                for ue in active_ues
+            )
+            / len(active_ues)
+            if active_ues
             else 0.0
         )
 
-        total_energy = round(
-            sum(metrics["energy"] for metrics in per_rbg_metrics.values()),
-            2,
-        )
-
-        active_sinrs = [
-            metrics["sinr"]
-            for metrics in per_rbg_metrics.values()
-            if metrics["active"]
-        ]
-        system_sinr = (
-            round(sum(active_sinrs) / len(active_sinrs), 2)
-            if active_sinrs
+        average_sinr = (
+            sum(
+                per_user_metrics[ue]["sinr"]
+                for ue in active_ues
+            )
+            / len(active_ues)
+            if active_ues
             else 0.0
         )
-
-        reward = round(total_throughput - BETA * total_energy, 2)
 
         user_throughputs = [
             metrics["throughput"]
             for metrics in per_user_metrics.values()
         ]
-        squared_throughput_sum = sum(
-            throughput ** 2 for throughput in user_throughputs
+
+        squared_sum = sum(
+            value ** 2
+            for value in user_throughputs
         )
 
-        # Jain's fairness index. When no UE receives service, fairness is set
-        # to 0.0 because the usual formula is undefined for an all-zero vector.
         fairness = (
-            round(
-                (sum(user_throughputs) ** 2)
-                / (len(user_throughputs) * squared_throughput_sum),
-                4,
+            (sum(user_throughputs) ** 2)
+            / (
+                len(user_throughputs)
+                * squared_sum
             )
-            if squared_throughput_sum > 0
+            if squared_sum > 0
             else 0.0
         )
 
-        average_delay = round(
+        average_delay = (
             sum(
                 metrics["delay"]
                 for metrics in per_user_metrics.values()
             )
-            / len(per_user_metrics),
-            4,
+            / len(per_user_metrics)
+        )
+
+        # Keep reward only for backward compatibility.
+        # The new coordinator will later use normalized utility instead.
+        reward = (
+            total_throughput
+            - BETA * total_energy
         )
 
         primary_user = max(
             self.users,
-            key=lambda user: (self.users[user]["buffer"], user),
+            key=lambda ue: (
+                self.users[ue]["buffer"],
+                ue,
+            ),
         )
 
         return {
-            "throughput": total_throughput,
-            "interference": system_interference,
-            "energy": total_energy,
-            "reward": reward,
-            "avg_delay": average_delay,
-            "fairness": fairness,
-            "sinr": system_sinr,
+            "throughput": round(total_throughput, 4),
+            "interference": round(average_interference, 4),
+            "energy": round(total_energy, 4),
+            "reward": round(reward, 4),
+            "avg_delay": round(average_delay, 4),
+            "fairness": round(fairness, 4),
+            "sinr": round(average_sinr, 4),
+
+            "power_by_bs": {
+                bs: round(value, 4)
+                for bs, value in power_by_bs.items()
+            },
+
             "allocation": dict(allocation),
-            "per_rbg_metrics": per_rbg_metrics,
-            "per_user_metrics": per_user_metrics,
+
+            "per_user_metrics": {
+                ue: {
+                    key: (
+                        round(value, 4)
+                        if isinstance(value, float)
+                        else value
+                    )
+                    for key, value in metrics.items()
+                }
+                for ue, metrics in per_user_metrics.items()
+            },
+
             "buffer": self.users[primary_user]["buffer"],
-            "channel_quality": self.users[primary_user]["channel_quality"],
+            "channel_quality": self.users[primary_user][
+                "channel_quality"
+            ],
             "scenario": self.scenario,
         }
 
+    # ------------------------------------------------------------------
+    # State mutation
+    # ------------------------------------------------------------------
+
     def apply_action(self, power, allocation, result):
-        """
-        Apply the selected action once to the environment state.
-        Version 2.2: subtract served throughput from each UE's buffer
-        and record previous_throughput before arrivals are added.
-        """
         self.validate_allocation(allocation)
 
-        for user, metrics in result["per_user_metrics"].items():
+        for ue, metrics in result["per_user_metrics"].items():
             served = metrics["throughput"]
-            self.users[user]["previous_throughput"] = served
-            self.users[user]["buffer"] = max(
-                0,
-                round(self.users[user]["buffer"] - served, 2),
+
+            self.users[ue]["previous_throughput"] = served
+
+            self.users[ue]["buffer"] = max(
+                0.0,
+                round(
+                    self.users[ue]["buffer"] - served,
+                    2,
+                ),
             )
 
     def step(self, power, allocation):
-        """
-        Evaluate the selected action, apply it once, then advance state
-        for the next time step.
-        """
-        result = self.evaluate_action(power, allocation)
-        self.apply_action(power, allocation, result)
+        result = self.evaluate_action(
+            power,
+            allocation,
+        )
+
+        self.apply_action(
+            power,
+            allocation,
+            result,
+        )
+
         self.update_network_state()
+
         return result

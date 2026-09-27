@@ -1,0 +1,219 @@
+
+================================================
+V2 STRICT INDIRECT-CONFLICT SWEEP
+================================================
+
+Required condition:
+TP > T0
+TR > T0
+TJ < min(TP, TR)
+
+
+-----------------------------------------------
+INTERFERENCE FACTOR: 0.50
+-----------------------------------------------
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      11.115
+TP  (power only):    11.4276
+TR  (resource only): 11.4347
+TJ  (joint):         10.0148
+Indirect conflict detected.
+Conflict severity: 12.36%
+
+Candidate evaluations:
+original       | T=11.1150 | E=4.0000 | U=0.4404 | Feasible=True
+power_only     | T=11.4276 | E=5.0000 | U=0.3996 | Feasible=True
+resource_only  | T=11.4347 | E=4.0000 | U=0.4600 | Feasible=True
+joint          | T=10.0148 | E=5.0000 | U=0.3131 | Feasible=False
+
+Selected candidate: resource_only
+T0 = 11.1150
+TP = 11.4276
+TR = 11.4347
+TJ = 10.0148
+
+Power individually improves: True
+Resource individually improves: True
+Joint action harmful: True
+Strict indirect conflict: True
+Coordinator classification: indirect_conflict
+Conflict severity: 12.36%
+Baseline throughput: 10.0148
+Proposed throughput: 11.4347
+Proposed improvement: +14.18%
+Baseline power: 5.0000
+Proposed power: 4.0000
+Selected power: {'BS1': 2.0, 'BS2': 2.0}
+Selected allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE1', 'RBG4': 'UE2'}
+
+
+-----------------------------------------------
+INTERFERENCE FACTOR: 0.75
+-----------------------------------------------
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      9.6897
+TP  (power only):    9.9353
+TR  (resource only): 10.0148
+TJ  (joint):         8.5331
+Indirect conflict detected.
+Conflict severity: 14.11%
+
+Candidate evaluations:
+original       | T=9.6897 | E=4.0000 | U=0.4373 | Feasible=True
+power_only     | T=9.9353 | E=5.0000 | U=0.3944 | Feasible=True
+resource_only  | T=10.0148 | E=4.0000 | U=0.4600 | Feasible=True
+joint          | T=8.5331 | E=5.0000 | U=0.2964 | Feasible=False
+
+Selected candidate: resource_only
+T0 = 9.6897
+TP = 9.9353
+TR = 10.0148
+TJ = 8.5331
+
+Power individually improves: True
+Resource individually improves: True
+Joint action harmful: True
+Strict indirect conflict: True
+Coordinator classification: indirect_conflict
+Conflict severity: 14.11%
+Baseline throughput: 8.5331
+Proposed throughput: 10.0148
+Proposed improvement: +17.36%
+Baseline power: 5.0000
+Proposed power: 4.0000
+Selected power: {'BS1': 2.0, 'BS2': 2.0}
+Selected allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE1', 'RBG4': 'UE2'}
+
+
+-----------------------------------------------
+INTERFERENCE FACTOR: 1.00
+-----------------------------------------------
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      8.6439
+TP  (power only):    8.8548
+TR  (resource only): 8.9658
+TJ  (joint):         7.4831
+Indirect conflict detected.
+Conflict severity: 15.49%
+
+Candidate evaluations:
+original       | T=8.6439 | E=4.0000 | U=0.4349 | Feasible=True
+power_only     | T=8.8548 | E=5.0000 | U=0.3913 | Feasible=True
+resource_only  | T=8.9658 | E=4.0000 | U=0.4600 | Feasible=True
+joint          | T=7.4831 | E=5.0000 | U=0.2842 | Feasible=False
+
+Selected candidate: resource_only
+T0 = 8.6439
+TP = 8.8548
+TR = 8.9658
+TJ = 7.4831
+
+Power individually improves: True
+Resource individually improves: True
+Joint action harmful: True
+Strict indirect conflict: True
+Coordinator classification: indirect_conflict
+Conflict severity: 15.49%
+Baseline throughput: 7.4831
+Proposed throughput: 8.9658
+Proposed improvement: +19.81%
+Baseline power: 5.0000
+Proposed power: 4.0000
+Selected power: {'BS1': 2.0, 'BS2': 2.0}
+Selected allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE1', 'RBG4': 'UE2'}
+
+
+-----------------------------------------------
+INTERFERENCE FACTOR: 1.25
+-----------------------------------------------
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      7.8314
+TP  (power only):    8.0219
+TR  (resource only): 8.1467
+TJ  (joint):         6.6878
+Indirect conflict detected.
+Conflict severity: 16.63%
+
+Candidate evaluations:
+original       | T=7.8314 | E=4.0000 | U=0.4329 | Feasible=True
+power_only     | T=8.0219 | E=5.0000 | U=0.3893 | Feasible=True
+resource_only  | T=8.1467 | E=4.0000 | U=0.4600 | Feasible=True
+joint          | T=6.6878 | E=5.0000 | U=0.2746 | Feasible=False
+
+Selected candidate: resource_only
+T0 = 7.8314
+TP = 8.0219
+TR = 8.1467
+TJ = 6.6878
+
+Power individually improves: True
+Resource individually improves: True
+Joint action harmful: True
+Strict indirect conflict: True
+Coordinator classification: indirect_conflict
+Conflict severity: 16.63%
+Baseline throughput: 6.6878
+Proposed throughput: 8.1467
+Proposed improvement: +21.81%
+Baseline power: 5.0000
+Proposed power: 4.0000
+Selected power: {'BS1': 2.0, 'BS2': 2.0}
+Selected allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE1', 'RBG4': 'UE2'}
+
+
+-----------------------------------------------
+INTERFERENCE FACTOR: 1.50
+-----------------------------------------------
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      7.176
+TP  (power only):    7.3535
+TR  (resource only): 7.4831
+TJ  (joint):         6.059
+Indirect conflict detected.
+Conflict severity: 17.60%
+
+Candidate evaluations:
+original       | T=7.1760 | E=4.0000 | U=0.4313 | Feasible=True
+power_only     | T=7.3535 | E=5.0000 | U=0.3879 | Feasible=True
+resource_only  | T=7.4831 | E=4.0000 | U=0.4600 | Feasible=True
+joint          | T=6.0590 | E=5.0000 | U=0.2668 | Feasible=False
+
+Selected candidate: resource_only
+T0 = 7.1760
+TP = 7.3535
+TR = 7.4831
+TJ = 6.0590
+
+Power individually improves: True
+Resource individually improves: True
+Joint action harmful: True
+Strict indirect conflict: True
+Coordinator classification: indirect_conflict
+Conflict severity: 17.60%
+Baseline throughput: 6.0590
+Proposed throughput: 7.4831
+Proposed improvement: +23.50%
+Baseline power: 5.0000
+Proposed power: 4.0000
+Selected power: {'BS1': 2.0, 'BS2': 2.0}
+Selected allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE1', 'RBG4': 'UE2'}
+
+
+================================================
+STRICT-CONFLICT SWEEP SUMMARY
+================================================
+Conditions tested: 5
+Strict indirect conflicts: 5/5
+Average conflict severity: 15.24%
+Average proposed throughput improvement over uncoordinated baseline: 19.33%
+
+CSV saved:
+results/v2_strict_conflict_sweep_20260926_023539.csv
+
+Latest CSV:
+results/v2_strict_conflict_sweep_latest.csv

@@ -1,0 +1,117 @@
+
+================================================
+V2 UTILITY-WEIGHT SENSITIVITY ANALYSIS
+================================================
+
+Candidate counterfactuals:
+original        | T=9.2877 | E=4.0000
+power_only      | T=9.5098 | E=5.0000
+resource_only   | T=9.2877 | E=4.0000
+joint           | T=8.6500 | E=5.0000
+
+Original throughput constraint: T >= 9.2877
+Throughput normalization maximum: 9.5098
+Power normalization maximum: 5.0000
+
+
+-----------------------------------------------
+WEIGHTS: w_T=0.50, w_E=0.50
+-----------------------------------------------
+original        | T=9.2877 | E=4.0000 | U=0.0883 | Feasible=True
+power_only      | T=9.5098 | E=5.0000 | U=0.0000 | Feasible=True
+resource_only   | T=9.2877 | E=4.0000 | U=0.0883 | Feasible=True
+joint           | T=8.6500 | E=5.0000 | U=-0.0452 | Feasible=False
+
+Selected candidate: original
+Selected throughput: 9.2877
+Selected power cost: 4.0000
+
+
+-----------------------------------------------
+WEIGHTS: w_T=0.60, w_E=0.40
+-----------------------------------------------
+original        | T=9.2877 | E=4.0000 | U=0.2660 | Feasible=True
+power_only      | T=9.5098 | E=5.0000 | U=0.2000 | Feasible=True
+resource_only   | T=9.2877 | E=4.0000 | U=0.2660 | Feasible=True
+joint           | T=8.6500 | E=5.0000 | U=0.1458 | Feasible=False
+
+Selected candidate: original
+Selected throughput: 9.2877
+Selected power cost: 4.0000
+
+
+-----------------------------------------------
+WEIGHTS: w_T=0.70, w_E=0.30
+-----------------------------------------------
+original        | T=9.2877 | E=4.0000 | U=0.4437 | Feasible=True
+power_only      | T=9.5098 | E=5.0000 | U=0.4000 | Feasible=True
+resource_only   | T=9.2877 | E=4.0000 | U=0.4437 | Feasible=True
+joint           | T=8.6500 | E=5.0000 | U=0.3367 | Feasible=False
+
+Selected candidate: original
+Selected throughput: 9.2877
+Selected power cost: 4.0000
+
+
+-----------------------------------------------
+WEIGHTS: w_T=0.80, w_E=0.20
+-----------------------------------------------
+original        | T=9.2877 | E=4.0000 | U=0.6213 | Feasible=True
+power_only      | T=9.5098 | E=5.0000 | U=0.6000 | Feasible=True
+resource_only   | T=9.2877 | E=4.0000 | U=0.6213 | Feasible=True
+joint           | T=8.6500 | E=5.0000 | U=0.5277 | Feasible=False
+
+Selected candidate: original
+Selected throughput: 9.2877
+Selected power cost: 4.0000
+
+
+-----------------------------------------------
+WEIGHTS: w_T=0.90, w_E=0.10
+-----------------------------------------------
+original        | T=9.2877 | E=4.0000 | U=0.7990 | Feasible=True
+power_only      | T=9.5098 | E=5.0000 | U=0.8000 | Feasible=True
+resource_only   | T=9.2877 | E=4.0000 | U=0.7990 | Feasible=True
+joint           | T=8.6500 | E=5.0000 | U=0.7186 | Feasible=False
+
+Selected candidate: power_only
+Selected throughput: 9.5098
+Selected power cost: 5.0000
+
+
+-----------------------------------------------
+WEIGHTS: w_T=1.00, w_E=0.00
+-----------------------------------------------
+original        | T=9.2877 | E=4.0000 | U=0.9766 | Feasible=True
+power_only      | T=9.5098 | E=5.0000 | U=1.0000 | Feasible=True
+resource_only   | T=9.2877 | E=4.0000 | U=0.9766 | Feasible=True
+joint           | T=8.6500 | E=5.0000 | U=0.9096 | Feasible=False
+
+Selected candidate: power_only
+Selected throughput: 9.5098
+Selected power cost: 5.0000
+
+
+================================================
+UTILITY SENSITIVITY SUMMARY
+================================================
+
+Selected candidate by weight setting:
+w_T=0.50, w_E=0.50 -> original
+w_T=0.60, w_E=0.40 -> original
+w_T=0.70, w_E=0.30 -> original
+w_T=0.80, w_E=0.20 -> original
+w_T=0.90, w_E=0.10 -> power_only
+w_T=1.00, w_E=0.00 -> power_only
+
+Default V2 setting:
+w_T=0.70, w_E=0.30
+Selected candidate: original
+Throughput: 9.2877
+Power cost: 4.0000
+
+CSV saved:
+results/v2_utility_sensitivity_20260926_024132.csv
+
+Latest CSV:
+results/v2_utility_sensitivity_latest.csv

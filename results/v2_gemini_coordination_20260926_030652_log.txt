@@ -1,0 +1,201 @@
+
+======================================================
+V2 GEMINI + COORDINATION END-TO-END EXPERIMENT
+======================================================
+
+Gemini model: gemini-3.5-flash
+
+Frozen controlled radio case:
+  Interaction type: indirect conflict
+  Current power: {'BS1': 2.0, 'BS2': 2.0}
+  Power proposal: {'BS1': 2.0, 'BS2': 3.0}
+  Current allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}
+  Resource proposal: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE1', 'RBG4': 'UE3'}
+
+CONTROLLED COUNTERFACTUALS
+T0  original:      9.2877
+TP  power only:    9.5098
+TR  resource only: 9.2877
+TJ  joint:         8.6500
+
+Indirect conflict condition: True
+
+
+======================================================
+CONDITION 1: ENERGY_INTERFERENCE_PRESSURE
+======================================================
+
+NON-RT CONTEXT
+Current policy: balanced
+Operator priority: balanced
+Throughput KPI: 9.0
+Interference KPI: 2.1
+Energy KPI: 4.7
+Throughput trend: stable
+
+Calling Gemini Non-RT supervisor...
+
+GEMINI SUPERVISORY DECISION
+Selected policy: energy_aware
+Throughput weight: 0.60
+Energy weight: 0.40
+Diagnosis: Both interference (2.1 vs limit 2.0) and energy consumption (4.7 vs limit 4.5) exceed operator limits and are rising.
+Reason: High energy and interference pressure requires shifting to the energy_aware policy to prioritize reducing transmit-power cost and mitigating interference, while the Near-RT coordinator maintains throughput feasibility.
+Confidence: 0.95
+Gemini latency: 29.1869 s
+API attempts: 1
+Used fallback: False
+
+Passing selected policy weights to Near-RT coordinator...
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      9.2877
+TP  (power only):    9.5098
+TR  (resource only): 9.2877
+TJ  (joint):         8.65
+Indirect conflict detected.
+Conflict severity: 6.87%
+
+Candidate evaluations:
+original       | T=9.2877 | E=4.0000 | U=0.2660 | Feasible=True
+power_only     | T=9.5098 | E=5.0000 | U=0.2000 | Feasible=True
+resource_only  | T=9.2877 | E=4.0000 | U=0.2660 | Feasible=True
+joint          | T=8.6500 | E=5.0000 | U=0.1458 | Feasible=False
+
+Selected candidate: original
+
+FINAL NEAR-RT RESULT
+Interaction classification: indirect_conflict
+Selected candidate: original
+Final power: {'BS1': 2.0, 'BS2': 2.0}
+Final allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}
+Final throughput: 9.2877
+Final power cost: 4.0000
+Harmful joint action blocked: True
+Throughput feasibility preserved: True
+
+
+======================================================
+CONDITION 2: STABLE_BALANCED
+======================================================
+
+NON-RT CONTEXT
+Current policy: balanced
+Operator priority: balanced
+Throughput KPI: 9.3
+Interference KPI: 1.5
+Energy KPI: 4.0
+Throughput trend: stable
+
+Calling Gemini Non-RT supervisor...
+
+GEMINI SUPERVISORY DECISION
+Selected policy: balanced
+Throughput weight: 0.70
+Energy weight: 0.30
+Diagnosis: All KPIs are stable and well within the operator's specified safety limits. The network is performing optimally under the current balanced policy.
+Reason: The current policy is balanced, which aligns with the operator's priority. Since all KPIs are stable and well within safety thresholds, there is no need to switch policies, avoiding unnecessary control overhead.
+Confidence: 0.95
+Gemini latency: 20.6421 s
+API attempts: 1
+Used fallback: False
+
+Passing selected policy weights to Near-RT coordinator...
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      9.2877
+TP  (power only):    9.5098
+TR  (resource only): 9.2877
+TJ  (joint):         8.65
+Indirect conflict detected.
+Conflict severity: 6.87%
+
+Candidate evaluations:
+original       | T=9.2877 | E=4.0000 | U=0.4437 | Feasible=True
+power_only     | T=9.5098 | E=5.0000 | U=0.4000 | Feasible=True
+resource_only  | T=9.2877 | E=4.0000 | U=0.4437 | Feasible=True
+joint          | T=8.6500 | E=5.0000 | U=0.3367 | Feasible=False
+
+Selected candidate: original
+
+FINAL NEAR-RT RESULT
+Interaction classification: indirect_conflict
+Selected candidate: original
+Final power: {'BS1': 2.0, 'BS2': 2.0}
+Final allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}
+Final throughput: 9.2877
+Final power cost: 4.0000
+Harmful joint action blocked: True
+Throughput feasibility preserved: True
+
+
+======================================================
+CONDITION 3: THROUGHPUT_PRESSURE
+======================================================
+
+NON-RT CONTEXT
+Current policy: balanced
+Operator priority: throughput
+Throughput KPI: 8.2
+Interference KPI: 1.4
+Energy KPI: 4.0
+Throughput trend: falling
+
+Calling Gemini Non-RT supervisor...
+
+GEMINI SUPERVISORY DECISION
+Selected policy: throughput_focused
+Throughput weight: 0.90
+Energy weight: 0.10
+Diagnosis: Throughput is currently falling and delay is rising, while interference and energy consumption remain stable with substantial headroom below their respective limits.
+Reason: The operator's priority is throughput. Given that throughput is falling and there is sufficient headroom in both energy (4.0/6.0) and interference (1.4/3.0), switching from balanced to throughput_focused is justified to arrest the throughput decline.
+Confidence: 0.95
+Gemini latency: 23.2361 s
+API attempts: 1
+Used fallback: False
+
+Passing selected policy weights to Near-RT coordinator...
+
+=== V2 COORDINATION ENGINE ===
+T0  (original):      9.2877
+TP  (power only):    9.5098
+TR  (resource only): 9.2877
+TJ  (joint):         8.65
+Indirect conflict detected.
+Conflict severity: 6.87%
+
+Candidate evaluations:
+original       | T=9.2877 | E=4.0000 | U=0.7990 | Feasible=True
+power_only     | T=9.5098 | E=5.0000 | U=0.8000 | Feasible=True
+resource_only  | T=9.2877 | E=4.0000 | U=0.7990 | Feasible=True
+joint          | T=8.6500 | E=5.0000 | U=0.7186 | Feasible=False
+
+Selected candidate: power_only
+
+FINAL NEAR-RT RESULT
+Interaction classification: indirect_conflict
+Selected candidate: power_only
+Final power: {'BS1': 2.0, 'BS2': 3.0}
+Final allocation: {'RBG1': 'UE1', 'RBG2': 'UE1', 'RBG3': 'UE3', 'RBG4': 'UE3'}
+Final throughput: 9.5098
+Final power cost: 5.0000
+Harmful joint action blocked: True
+Throughput feasibility preserved: True
+
+
+======================================================
+END-TO-END SUMMARY
+======================================================
+ENERGY_INTERFERENCE_PRESSURE   -> energy_aware         -> original      | wT=0.60, wE=0.40 | T=9.2877 | E=4.0
+STABLE_BALANCED                -> balanced             -> original      | wT=0.70, wE=0.30 | T=9.2877 | E=4.0
+THROUGHPUT_PRESSURE            -> throughput_focused   -> power_only    | wT=0.90, wE=0.10 | T=9.5098 | E=5.0
+
+Valid Gemini decisions without fallback: 3/3
+Harmful joint actions blocked: 3/3
+Throughput-feasible final actions: 3/3
+
+CSV saved:
+results/v2_gemini_coordination_20260926_030652.csv
+
+Latest CSV:
+results/v2_gemini_coordination_latest.csv
