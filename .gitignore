@@ -44,4 +44,4 @@ experiment_log_*.txt
 results/*_log_*.txt
 
 # Timestamped experiment summaries
-results/*_summary_*.csv
+results/*_summary_*.csvresults/bubbleran_data/
