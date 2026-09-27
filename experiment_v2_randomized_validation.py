@@ -469,8 +469,8 @@ def main():
                 harmful_joint_blocked += 1
 
         strict_conflict = (
-            tp + EPSILON >= t0
-            and tr + EPSILON >= t0
+            tp > t0 + EPSILON
+            and tr > t0 + EPSILON
             and tj + EPSILON < min(
                 tp,
                 tr,

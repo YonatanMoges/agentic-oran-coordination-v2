@@ -1,0 +1,38 @@
+========================================================
+V2 RANDOMIZED CONSISTENCY VALIDATION
+========================================================
+
+Seed: 20260927
+Trials: 5000
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1081
+individual_proposal_issue: 3414
+indirect_conflict: 505
+
+SELECTED CANDIDATES
+original: 1737
+power_only: 697
+resource_only: 864
+joint: 1702
+unknown: 0
+
+CONSISTENCY CHECKS
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+
+Harmful joint cases (TJ < T0): 2466
+Harmful joint actions blocked: 2466/2466 (100.00%)
+
+Strict indirect conflicts: 505
+Strict indirect conflicts blocked: 505/505 (100.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.9915
+Mean gain when coordinator changed action: +1.5031
+
+FILES
+results/v2_randomized_validation_20260928_004247.csv
+results/v2_randomized_validation_latest.csv
+results/v2_randomized_validation_20260928_004247_summary.txt
+results/v2_randomized_validation_latest_summary.txt
