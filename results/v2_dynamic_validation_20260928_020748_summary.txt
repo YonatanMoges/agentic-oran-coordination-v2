@@ -1,0 +1,61 @@
+================================================================
+V2 STAGE 2A PAIRED DYNAMIC VALIDATION
+================================================================
+
+Seed: 20260928
+Episodes: 50
+Steps per episode: 100
+Total dynamic decisions: 5000
+Per-link fading fraction: +/-0.05
+Traffic disturbance range: +/-2.00
+
+COORDINATED-BRANCH INTERACTIONS
+safe_joint: 57
+individual_proposal_issue: 4940
+indirect_conflict: 3
+
+COORDINATOR DECISIONS
+original: 4877
+power_only: 7
+resource_only: 34
+joint: 82
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 4679
+Harmful joint actions blocked: 4679/4679 (100.00%)
+Strict indirect conflicts: 3
+Strict indirect conflicts blocked: 3/3 (100.00%)
+
+SAME-STATE COORDINATION EFFECT
+Mean selected-action gain vs joint proposal: +1.2476
+
+PAIRED TRAJECTORY PERFORMANCE
+Mean coordinated throughput per step: 8.8471
+Mean uncoordinated throughput per step: 7.4600
+Aggregate trajectory throughput difference: +6935.7037
+Aggregate trajectory throughput difference (%): +18.59%
+
+Mean coordinated energy: 4.3830
+Mean uncoordinated energy: 4.9900
+
+Mean coordinated fairness: 0.5899
+Mean uncoordinated fairness: 0.6691
+
+Mean coordinated total buffer: 972.0527
+Mean uncoordinated total buffer: 1040.1934
+
+EPISODE OUTCOMES
+Higher coordinated cumulative throughput: 50/50
+Lower coordinated cumulative throughput: 0/50
+Tied cumulative throughput: 0/50
+
+FILES
+results/v2_dynamic_validation_steps_20260928_020748.csv
+results/v2_dynamic_validation_steps_latest.csv
+results/v2_dynamic_validation_episodes_20260928_020748.csv
+results/v2_dynamic_validation_episodes_latest.csv
+results/v2_dynamic_validation_20260928_020748_summary.txt
+results/v2_dynamic_validation_latest_summary.txt

@@ -1,0 +1,4 @@
+load_regime,episode,steps,coordinated_total_throughput,uncoordinated_total_throughput,throughput_difference,throughput_difference_percent,coordinated_mean_energy,uncoordinated_mean_energy,strict_conflicts,harmful_joint_cases,joint_overrides,final_coordinated_buffer,final_uncoordinated_buffer
+low,50,100,507.0231,507.0413,-0.0182,-0.003589,4.82,4.99,0,35,38,3.2442,3.2442
+moderate,50,100,740.9662,627.06,113.9062,18.16512,4.83,4.99,0,96,96,297.1823,411.2323
+high,50,100,842.8543,754.6422,88.2121,11.689261,4.95,4.99,0,97,98,1140.8741,1229.0241
