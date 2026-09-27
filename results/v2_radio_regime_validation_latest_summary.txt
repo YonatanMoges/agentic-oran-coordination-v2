@@ -1,0 +1,157 @@
+====================================================================
+V2 STAGE 2B PAIRED DYNAMIC VALIDATION BY RADIO REGIME
+====================================================================
+
+Seed: 20260928
+Radio regimes: 3
+Episodes per regime: 50
+Steps per episode: 100
+Total dynamic decisions: 15000
+Fixed arrival range per UE: 1.50-2.50
+Approx. mean aggregate offered load: 8.00
+Traffic disturbance range: +/-0.50
+Per-link fading fraction: +/-0.05
+
+--------------------------------------------------------------------
+RADIO REGIME: FAVORABLE
+--------------------------------------------------------------------
+Cross/direct ratio range: 0.05-0.20
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1209
+individual_proposal_issue: 3784
+indirect_conflict: 7
+
+COORDINATOR DECISIONS
+original: 2951
+power_only: 13
+resource_only: 406
+joint: 1630
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 2879
+Harmful joint actions blocked: 2879/2879 (100.00%)
+Strict indirect conflicts: 7
+Strict indirect conflicts blocked: 7/7 (100.00%)
+
+SAME-STATE COORDINATION EFFECT
+Mean selected-action gain vs joint proposal: +0.6336
+
+PAIRED TRAJECTORY PERFORMANCE
+Mean coordinated throughput per step: 10.0940
+Mean uncoordinated throughput per step: 10.0562
+Aggregate trajectory throughput difference: +188.9730
+Aggregate trajectory throughput difference (%): +0.38%
+Mean coordinated energy: 4.8444
+Mean uncoordinated energy: 4.9900
+Mean coordinated fairness: 0.6629
+Mean uncoordinated fairness: 0.6602
+Mean coordinated total buffer: 97.5927
+Mean uncoordinated total buffer: 106.8997
+
+EPISODE OUTCOMES
+Higher coordinated cumulative throughput: 35/50
+Lower coordinated cumulative throughput: 15/50
+Tied cumulative throughput: 0/50
+
+--------------------------------------------------------------------
+RADIO REGIME: MIXED
+--------------------------------------------------------------------
+Cross/direct ratio range: 0.20-0.40
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 63
+individual_proposal_issue: 4931
+indirect_conflict: 6
+
+COORDINATOR DECISIONS
+original: 4629
+power_only: 10
+resource_only: 77
+joint: 284
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 4504
+Harmful joint actions blocked: 4504/4504 (100.00%)
+Strict indirect conflicts: 6
+Strict indirect conflicts blocked: 6/6 (100.00%)
+
+SAME-STATE COORDINATION EFFECT
+Mean selected-action gain vs joint proposal: +0.9274
+
+PAIRED TRAJECTORY PERFORMANCE
+Mean coordinated throughput per step: 8.2661
+Mean uncoordinated throughput per step: 7.7166
+Aggregate trajectory throughput difference: +2747.5456
+Aggregate trajectory throughput difference (%): +7.12%
+Mean coordinated energy: 4.8344
+Mean uncoordinated energy: 4.9900
+Mean coordinated fairness: 0.6232
+Mean uncoordinated fairness: 0.6498
+Mean coordinated total buffer: 216.1623
+Mean uncoordinated total buffer: 247.7492
+
+EPISODE OUTCOMES
+Higher coordinated cumulative throughput: 48/50
+Lower coordinated cumulative throughput: 2/50
+Tied cumulative throughput: 0/50
+
+--------------------------------------------------------------------
+RADIO REGIME: INTERFERENCE_HEAVY
+--------------------------------------------------------------------
+Cross/direct ratio range: 0.40-0.60
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 47
+individual_proposal_issue: 4949
+indirect_conflict: 4
+
+COORDINATOR DECISIONS
+original: 4737
+power_only: 7
+resource_only: 51
+joint: 205
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 4626
+Harmful joint actions blocked: 4626/4626 (100.00%)
+Strict indirect conflicts: 4
+Strict indirect conflicts blocked: 4/4 (100.00%)
+
+SAME-STATE COORDINATION EFFECT
+Mean selected-action gain vs joint proposal: +0.8626
+
+PAIRED TRAJECTORY PERFORMANCE
+Mean coordinated throughput per step: 6.5276
+Mean uncoordinated throughput per step: 5.8661
+Aggregate trajectory throughput difference: +3307.3087
+Aggregate trajectory throughput difference (%): +11.28%
+Mean coordinated energy: 4.7358
+Mean uncoordinated energy: 4.9900
+Mean coordinated fairness: 0.6029
+Mean uncoordinated fairness: 0.6496
+Mean coordinated total buffer: 304.5701
+Mean uncoordinated total buffer: 341.5165
+
+EPISODE OUTCOMES
+Higher coordinated cumulative throughput: 48/50
+Lower coordinated cumulative throughput: 2/50
+Tied cumulative throughput: 0/50
+
+====================================================================
+FILES
+results/v2_radio_regime_validation_steps_20260928_031331.csv
+results/v2_radio_regime_validation_steps_latest.csv
+results/v2_radio_regime_validation_episodes_20260928_031331.csv
+results/v2_radio_regime_validation_episodes_latest.csv
+results/v2_radio_regime_validation_20260928_031331_summary.txt
+results/v2_radio_regime_validation_latest_summary.txt
