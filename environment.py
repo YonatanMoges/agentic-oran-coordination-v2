@@ -107,7 +107,12 @@ class ORANEnvironment:
     different control parameters.
     """
 
-    def __init__(self, scenario="normal"):
+    def __init__(
+        self,
+        scenario="normal",
+        num_bs=2,
+        ues_per_bs=2,
+    ):
         if scenario not in SCENARIOS:
             raise ValueError(
                 f"Unknown scenario: {scenario}. "
@@ -117,18 +122,99 @@ class ORANEnvironment:
         self.scenario = scenario
         self.scenario_config = dict(SCENARIOS[scenario])
 
-        self.base_stations = list(BASE_STATIONS)
-        self.serving_bs = dict(SERVING_BS)
+        self.num_bs = num_bs
+        self.ues_per_bs = ues_per_bs
+        self.num_users = num_bs * ues_per_bs
 
-        self.rbgs = list(RBGS)
+        if num_bs < 2:
+            raise ValueError("num_bs must be at least 2.")
+
+        if ues_per_bs < 1:
+            raise ValueError("ues_per_bs must be at least 1.")
+
+        # --------------------------------------------------------------
+        # Preserve the original validated 2-BS / 4-UE topology exactly.
+        # --------------------------------------------------------------
+        if num_bs == 2 and ues_per_bs == 2:
+
+            self.base_stations = list(BASE_STATIONS)
+            self.serving_bs = dict(SERVING_BS)
+            self.rbgs = list(RBGS)
+
+            self.base_users = {
+                ue: dict(values)
+                for ue, values in BASE_USERS_V2.items()
+            }
+
+            self.channel_gains = {
+                ue: dict(gains)
+                for ue, gains in CHANNEL_GAINS.items()
+            }
+
+        # --------------------------------------------------------------
+        # Generalized topology used by Stage 2C scalability experiments.
+        # Two UEs are added with every additional BS, and the RBG budget
+        # scales with the number of UEs.
+        # --------------------------------------------------------------
+        else:
+
+            self.base_stations = [
+                f"BS{i}"
+                for i in range(1, num_bs + 1)
+            ]
+
+            self.serving_bs = {}
+            self.base_users = {}
+            self.channel_gains = {}
+
+            ue_index = 1
+
+            for bs_index, bs in enumerate(
+                self.base_stations,
+                start=1,
+            ):
+                for local_index in range(ues_per_bs):
+
+                    ue = f"UE{ue_index}"
+
+                    self.serving_bs[ue] = bs
+
+                    # Alternate the two validated UE profiles.
+                    if local_index % 2 == 0:
+                        direct_gain = 1.00
+                        cross_gain = 0.20
+                        buffer = 40.0
+                        arrival_rate = 5.0
+                    else:
+                        direct_gain = 0.90
+                        cross_gain = 0.25
+                        buffer = 30.0
+                        arrival_rate = 4.0
+
+                    self.base_users[ue] = {
+                        "buffer": buffer,
+                        "arrival_rate": arrival_rate,
+                    }
+
+                    self.channel_gains[ue] = {}
+
+                    for other_bs in self.base_stations:
+
+                        if other_bs == bs:
+                            gain = direct_gain
+                        else:
+                            gain = cross_gain
+
+                        self.channel_gains[ue][other_bs] = gain
+
+                    ue_index += 1
+
+            self.rbgs = [
+                f"RBG{i}"
+                for i in range(1, self.num_users + 1)
+            ]
+
         self.users = self.initialize_users()
-
-        # Channel gains are copied so future experiments can vary them
-        # without changing the module-level defaults.
-        self.channel_gains = {
-            ue: dict(gains)
-            for ue, gains in CHANNEL_GAINS.items()
-        }
 
         self.noise_power = NOISE_POWER
         self.bandwidth_per_rbg = BANDWIDTH_PER_RBG_V2
@@ -141,7 +227,7 @@ class ORANEnvironment:
         cfg = self.scenario_config
         users = {}
 
-        for ue, base in BASE_USERS_V2.items():
+        for ue, base in self.base_users.items():
             users[ue] = {
                 "buffer": max(
                     0.0,

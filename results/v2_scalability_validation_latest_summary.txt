@@ -1,0 +1,143 @@
+====================================================================
+V2 STAGE 2C SCALABILITY VALIDATION
+====================================================================
+
+Seed: 20260928
+Topologies: 4
+Trials per topology: 5000
+Total coordination decisions: 20000
+
+--------------------------------------------------------------------
+TOPOLOGY: 2 BS / 4 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1165
+individual_proposal_issue: 3461
+indirect_conflict: 374
+
+SELECTED CANDIDATES
+original: 2075
+power_only: 113
+resource_only: 1036
+joint: 1776
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 2258
+Harmful joint actions blocked: 2258/2258 (100.00%)
+Strict indirect conflicts: 374
+Strict indirect conflicts blocked: 374/374 (100.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.6317
+Mean gain when coordinator overrode joint: +0.9797
+
+COORDINATION RUNTIME
+Mean coordination time: 644.19 us
+95th-percentile coordination time: 1037.71 us
+
+--------------------------------------------------------------------
+TOPOLOGY: 3 BS / 6 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1013
+individual_proposal_issue: 3688
+indirect_conflict: 299
+
+SELECTED CANDIDATES
+original: 2111
+power_only: 219
+resource_only: 1060
+joint: 1610
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 2386
+Harmful joint actions blocked: 2386/2386 (100.00%)
+Strict indirect conflicts: 299
+Strict indirect conflicts blocked: 299/299 (100.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.6465
+Mean gain when coordinator overrode joint: +0.9535
+
+COORDINATION RUNTIME
+Mean coordination time: 860.08 us
+95th-percentile coordination time: 1253.12 us
+
+--------------------------------------------------------------------
+TOPOLOGY: 4 BS / 8 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1083
+individual_proposal_issue: 3674
+indirect_conflict: 243
+
+SELECTED CANDIDATES
+original: 2103
+power_only: 275
+resource_only: 962
+joint: 1660
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 2326
+Harmful joint actions blocked: 2326/2326 (100.00%)
+Strict indirect conflicts: 243
+Strict indirect conflicts blocked: 243/243 (100.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.6566
+Mean gain when coordinator overrode joint: +0.9829
+
+COORDINATION RUNTIME
+Mean coordination time: 969.98 us
+95th-percentile coordination time: 1435.24 us
+
+--------------------------------------------------------------------
+TOPOLOGY: 5 BS / 10 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1118
+individual_proposal_issue: 3688
+indirect_conflict: 194
+
+SELECTED CANDIDATES
+original: 1994
+power_only: 340
+resource_only: 948
+joint: 1718
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 2272
+Harmful joint actions blocked: 2272/2272 (100.00%)
+Strict indirect conflicts: 194
+Strict indirect conflicts blocked: 194/194 (100.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.6194
+Mean gain when coordinator overrode joint: +0.9436
+
+COORDINATION RUNTIME
+Mean coordination time: 1188.17 us
+95th-percentile coordination time: 1754.65 us
+
+====================================================================
+FILES
+results/v2_scalability_validation_20260928_033142.csv
+results/v2_scalability_validation_latest.csv
+results/v2_scalability_validation_20260928_033142_summary.txt
+results/v2_scalability_validation_latest_summary.txt

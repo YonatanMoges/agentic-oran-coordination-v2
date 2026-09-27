@@ -1,0 +1,143 @@
+====================================================================
+V2 STAGE 2C SCALABILITY VALIDATION
+====================================================================
+
+Seed: 20260928
+Topologies: 4
+Trials per topology: 5
+Total coordination decisions: 20
+
+--------------------------------------------------------------------
+TOPOLOGY: 2 BS / 4 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 0
+individual_proposal_issue: 5
+indirect_conflict: 0
+
+SELECTED CANDIDATES
+original: 3
+power_only: 0
+resource_only: 1
+joint: 1
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 2
+Harmful joint actions blocked: 2/2 (100.00%)
+Strict indirect conflicts: 0
+Strict indirect conflicts blocked: 0/0 (0.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.5797
+Mean gain when coordinator overrode joint: +0.7246
+
+COORDINATION RUNTIME
+Mean coordination time: 928.66 us
+95th-percentile coordination time: 1789.16 us
+
+--------------------------------------------------------------------
+TOPOLOGY: 3 BS / 6 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1
+individual_proposal_issue: 4
+indirect_conflict: 0
+
+SELECTED CANDIDATES
+original: 2
+power_only: 0
+resource_only: 1
+joint: 2
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 2
+Harmful joint actions blocked: 2/2 (100.00%)
+Strict indirect conflicts: 0
+Strict indirect conflicts blocked: 0/0 (0.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.6676
+Mean gain when coordinator overrode joint: +1.1127
+
+COORDINATION RUNTIME
+Mean coordination time: 1347.81 us
+95th-percentile coordination time: 1769.20 us
+
+--------------------------------------------------------------------
+TOPOLOGY: 4 BS / 8 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 0
+individual_proposal_issue: 5
+indirect_conflict: 0
+
+SELECTED CANDIDATES
+original: 3
+power_only: 0
+resource_only: 1
+joint: 1
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 4
+Harmful joint actions blocked: 4/4 (100.00%)
+Strict indirect conflicts: 0
+Strict indirect conflicts blocked: 0/0 (0.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +1.2474
+Mean gain when coordinator overrode joint: +1.5593
+
+COORDINATION RUNTIME
+Mean coordination time: 1731.21 us
+95th-percentile coordination time: 3352.28 us
+
+--------------------------------------------------------------------
+TOPOLOGY: 5 BS / 10 UE
+--------------------------------------------------------------------
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 0
+individual_proposal_issue: 5
+indirect_conflict: 0
+
+SELECTED CANDIDATES
+original: 4
+power_only: 0
+resource_only: 0
+joint: 1
+unknown: 0
+
+CONSISTENCY / SAFETY
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+Harmful joint cases (TJ < T0): 4
+Harmful joint actions blocked: 4/4 (100.00%)
+Strict indirect conflicts: 0
+Strict indirect conflicts blocked: 0/0 (0.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.5972
+Mean gain when coordinator overrode joint: +0.7465
+
+COORDINATION RUNTIME
+Mean coordination time: 1880.64 us
+95th-percentile coordination time: 4198.67 us
+
+====================================================================
+FILES
+results/v2_scalability_validation_20260928_033102.csv
+results/v2_scalability_validation_latest.csv
+results/v2_scalability_validation_20260928_033102_summary.txt
+results/v2_scalability_validation_latest_summary.txt

@@ -52,19 +52,28 @@ class PowerAgent:
     def propose_action(self, state):
 
         users = state.get("users", {})
+        base_stations = list(
+            state.get("base_stations", [])
+        )
+        serving_bs = state.get("serving_bs", {})
 
         # ----------------------------------------------------
-        # Fallback / first-step behavior.
+        # Fallback behavior.
         # ----------------------------------------------------
 
-        if not users:
+        if not base_stations:
+            base_stations = ["BS1", "BS2"]
+
+        if not users or not serving_bs:
+
+            proposal = {
+                bs: MEDIUM_POWER
+                for bs in base_stations
+            }
 
             return {
                 "agent": "PowerAgent",
-                "proposal": {
-                    "BS1": MEDIUM_POWER,
-                    "BS2": MEDIUM_POWER,
-                },
+                "proposal": proposal,
                 "reason": (
                     "No UE performance information was available; "
                     "medium transmit power was selected."
@@ -77,96 +86,90 @@ class PowerAgent:
             }
 
         # ----------------------------------------------------
-        # Previous throughput achieved by users of each BS.
+        # Aggregate previous throughput for each BS.
         # ----------------------------------------------------
 
-        bs1_performance = (
-            users["UE1"].get("previous_throughput", 0.0)
-            + users["UE2"].get("previous_throughput", 0.0)
-        )
+        performance = {
+            bs: 0.0
+            for bs in base_stations
+        }
 
-        bs2_performance = (
-            users["UE3"].get("previous_throughput", 0.0)
-            + users["UE4"].get("previous_throughput", 0.0)
-        )
+        for ue, values in users.items():
+
+            bs = serving_bs[ue]
+
+            performance[bs] += values.get(
+                "previous_throughput",
+                0.0,
+            )
 
         # ----------------------------------------------------
         # First simulation step:
         # no previous service information exists yet.
         # ----------------------------------------------------
 
-        if (
-            bs1_performance == 0.0
-            and bs2_performance == 0.0
+        if all(
+            value == 0.0
+            for value in performance.values()
         ):
 
             proposal = {
-                "BS1": MEDIUM_POWER,
-                "BS2": MEDIUM_POWER,
+                bs: MEDIUM_POWER
+                for bs in base_stations
             }
 
             reason = (
                 "No previous throughput observations are available yet, "
-                "so both base stations use medium transmit power."
+                "so all base stations use medium transmit power."
             )
 
             priority = 0.5
 
-        # ----------------------------------------------------
-        # BS1 users are receiving lower service.
-        # ----------------------------------------------------
-
-        elif bs1_performance < bs2_performance:
-
-            proposal = {
-                "BS1": HIGH_POWER,
-                "BS2": MEDIUM_POWER,
-            }
-
-            reason = (
-                "Users served by BS1 achieved lower previous throughput "
-                "than users served by BS2, so BS1 requests higher "
-                "transmit power."
-            )
-
-            priority = 0.8
-
-        # ----------------------------------------------------
-        # BS2 users are receiving lower service.
-        # ----------------------------------------------------
-
-        elif bs2_performance < bs1_performance:
-
-            proposal = {
-                "BS1": MEDIUM_POWER,
-                "BS2": HIGH_POWER,
-            }
-
-            reason = (
-                "Users served by BS2 achieved lower previous throughput "
-                "than users served by BS1, so BS2 requests higher "
-                "transmit power."
-            )
-
-            priority = 0.8
-
-        # ----------------------------------------------------
-        # Similar service performance.
-        # ----------------------------------------------------
-
         else:
 
-            proposal = {
-                "BS1": MEDIUM_POWER,
-                "BS2": MEDIUM_POWER,
-            }
-
-            reason = (
-                "Both base stations achieved similar previous service "
-                "performance, so medium transmit power is maintained."
+            minimum_performance = min(
+                performance.values()
             )
 
-            priority = 0.6
+            lowest_bs = [
+                bs
+                for bs in base_stations
+                if performance[bs] == minimum_performance
+            ]
+
+            # If all BSs have equal performance, retain medium power.
+            if len(lowest_bs) == len(base_stations):
+
+                proposal = {
+                    bs: MEDIUM_POWER
+                    for bs in base_stations
+                }
+
+                reason = (
+                    "All base stations achieved similar previous service "
+                    "performance, so medium transmit power is maintained."
+                )
+
+                priority = 0.6
+
+            else:
+
+                proposal = {
+                    bs: (
+                        HIGH_POWER
+                        if bs in lowest_bs
+                        else MEDIUM_POWER
+                    )
+                    for bs in base_stations
+                }
+
+                reason = (
+                    "The lowest-performing base station or stations "
+                    "request higher transmit power based on previous "
+                    "UE service throughput."
+                )
+
+                priority = 0.8
 
         return {
             "agent": "PowerAgent",
@@ -178,8 +181,8 @@ class PowerAgent:
             ),
             "priority": priority,
             "observed_performance": {
-                "BS1": round(bs1_performance, 4),
-                "BS2": round(bs2_performance, 4),
+                bs: round(value, 4)
+                for bs, value in performance.items()
             },
         }
 
@@ -216,19 +219,11 @@ class ResourceAgent:
 
         if not users:
 
-            proposal = {
-                rbgs[0]: "UE1",
-                rbgs[1]: "UE2",
-                rbgs[2]: "UE3",
-                rbgs[3]: "UE4",
-            }
-
             return {
                 "agent": "ResourceAgent",
-                "proposal": proposal,
+                "proposal": {},
                 "reason": (
-                    "No UE traffic information was available; "
-                    "one RBG was assigned to each UE."
+                    "No UE traffic information was available."
                 ),
                 "constraint": (
                     "Allocate the available RBGs according "
@@ -250,16 +245,33 @@ class ResourceAgent:
             ),
         )
 
-        first = ranked_users[0]
-        second = ranked_users[1]
-        third = ranked_users[2]
+        proposal = {}
 
-        proposal = {
-            rbgs[0]: first,
-            rbgs[1]: first,
-            rbgs[2]: second,
-            rbgs[3]: third,
-        }
+        # Highest-demand UE receives two RBGs whenever possible.
+        rbg_index = 0
+
+        if rbgs:
+
+            proposal[rbgs[rbg_index]] = ranked_users[0]
+            rbg_index += 1
+
+        if rbg_index < len(rbgs):
+
+            proposal[rbgs[rbg_index]] = ranked_users[0]
+            rbg_index += 1
+
+        # Remaining RBGs go one each to the next-ranked UEs.
+        user_index = 1
+
+        while rbg_index < len(rbgs):
+
+            if user_index >= len(ranked_users):
+                user_index = 0
+
+            proposal[rbgs[rbg_index]] = ranked_users[user_index]
+
+            rbg_index += 1
+            user_index += 1
 
         ranked_demand = {
             ue: round(
@@ -273,9 +285,9 @@ class ResourceAgent:
             "agent": "ResourceAgent",
             "proposal": proposal,
             "reason": (
-                f"{first} has the highest buffered traffic and "
-                "receives two RBGs; "
-                f"{second} and {third} receive one RBG each."
+                "The highest-demand UE receives two RBGs when "
+                "available; remaining RBGs are assigned in "
+                "descending buffer-demand order."
             ),
             "constraint": (
                 "Prioritize higher traffic demand using the "
