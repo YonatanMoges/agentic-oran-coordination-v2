@@ -11,10 +11,10 @@ individual_proposal_issue: 3478
 indirect_conflict: 324
 
 SELECTED CANDIDATES
-original: 2119
-power_only: 122
-resource_only: 1295
-joint: 1464
+original: 2118
+power_only: 115
+resource_only: 995
+joint: 1772
 unknown: 0
 
 POWER AGENT PROPOSALS
@@ -31,12 +31,20 @@ Harmful joint actions blocked: 2201/2201 (100.00%)
 Strict indirect conflicts: 324
 Strict indirect conflicts blocked: 324/324 (100.00%)
 
+
+RESOLUTION CASES SELECTING JOINT
+Resolution triggered but joint selected: 574
+  individual_proposal_issue: 574
+  indirect_conflict: 0
+  harmful joint (TJ < T0): 0
+  mean TJ - T0: +1.3987
+
 PERFORMANCE
 Mean throughput difference vs uncoordinated joint execution: +0.6472
-Mean gain when coordinator changed action: +0.9152
+Mean gain when coordinator overrode joint execution: +1.0025
 
 FILES
-results/v2_agent_randomized_validation_20260928_004452.csv
+results/v2_agent_randomized_validation_20260928_011040.csv
 results/v2_agent_randomized_validation_latest.csv
-results/v2_agent_randomized_validation_20260928_004452_summary.txt
+results/v2_agent_randomized_validation_20260928_011040_summary.txt
 results/v2_agent_randomized_validation_latest_summary.txt

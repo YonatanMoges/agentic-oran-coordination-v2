@@ -1,0 +1,42 @@
+============================================================
+V2 RANDOMIZED AGENT-DRIVEN VALIDATION
+============================================================
+
+Seed: 20260928
+Trials: 5000
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1198
+individual_proposal_issue: 3478
+indirect_conflict: 324
+
+SELECTED CANDIDATES
+original: 2118
+power_only: 115
+resource_only: 995
+joint: 1772
+unknown: 0
+
+POWER AGENT PROPOSALS
+(2.0, 3.0): 2507
+(3.0, 2.0): 2493
+
+CONSISTENCY CHECKS
+Classification mismatches: 0
+Throughput-feasibility violations: 0
+
+Harmful joint cases (TJ < T0): 2201
+Harmful joint actions blocked: 2201/2201 (100.00%)
+
+Strict indirect conflicts: 324
+Strict indirect conflicts blocked: 324/324 (100.00%)
+
+PERFORMANCE
+Mean throughput difference vs uncoordinated joint execution: +0.6472
+Mean gain when coordinator overrode joint execution: +1.0025
+
+FILES
+results/v2_agent_randomized_validation_20260928_005706.csv
+results/v2_agent_randomized_validation_latest.csv
+results/v2_agent_randomized_validation_20260928_005706_summary.txt
+results/v2_agent_randomized_validation_latest_summary.txt

@@ -209,43 +209,36 @@ def expected_classification(
     return "safe_joint"
 
 
-def identify_selected_candidate(
-    final_power,
-    final_allocation,
-    current_power,
-    current_allocation,
-    power_proposal,
-    resource_proposal,
-):
-    candidates = {
-        "original": (
-            current_power,
-            current_allocation,
-        ),
-        "power_only": (
-            power_proposal,
-            current_allocation,
-        ),
-        "resource_only": (
-            current_power,
-            resource_proposal,
-        ),
-        "joint": (
-            power_proposal,
-            resource_proposal,
-        ),
-    }
+def get_coordinator_decision(log):
+    """
+    Recover the coordinator's actual logical decision.
 
-    for name, (
-        candidate_power,
-        candidate_allocation,
-    ) in candidates.items():
+    For safe_joint interactions, the coordinator directly accepts
+    the joint proposal.
 
+    For interactions requiring resolution, the coordinator records
+    the selected candidate in its candidate-evaluation round.
+
+    This deliberately uses the coordinator's decision log rather
+    than inferring the choice from the final configuration, because
+    multiple candidate labels can represent identical actions when
+    an agent proposal is a no-op.
+    """
+
+    if (
+        log["interaction_classification"]
+        == "safe_joint"
+    ):
+        return "joint"
+
+    for round_info in log["negotiation_rounds"]:
         if (
-            final_power == candidate_power
-            and final_allocation == candidate_allocation
+            round_info.get("type")
+            == "candidate_evaluation"
         ):
-            return name
+            return round_info[
+                "selected_candidate"
+            ]
 
     return "unknown"
 
@@ -308,6 +301,13 @@ def main():
 
     throughput_gains = []
     changed_action_gains = []
+
+    # Track cases where coordination is triggered,
+    # but joint execution is still selected.
+    resolution_joint_cases = 0
+    resolution_joint_by_class = Counter()
+    resolution_joint_harmful = 0
+    resolution_joint_gains = []
 
     for trial in range(
         1,
@@ -429,14 +429,7 @@ def main():
         ]
 
         selected_candidate = (
-            identify_selected_candidate(
-                final_power=final_power,
-                final_allocation=final_allocation,
-                current_power=current_power,
-                current_allocation=current_allocation,
-                power_proposal=power_proposal,
-                resource_proposal=resource_proposal,
-            )
+            get_coordinator_decision(log)
         )
 
         classification_counts[
@@ -446,6 +439,23 @@ def main():
         selected_counts[
             selected_candidate
         ] += 1
+        # Track resolution cases where joint is still selected.
+        if (
+            actual != "safe_joint"
+            and selected_candidate == "joint"
+        ):
+            resolution_joint_cases += 1
+
+            resolution_joint_by_class[
+                actual
+            ] += 1
+
+            if tj + EPSILON < t0:
+                resolution_joint_harmful += 1
+
+            resolution_joint_gains.append(
+                tj - t0
+            )
 
         power_signature = (
             power_proposal["BS1"],
@@ -491,7 +501,7 @@ def main():
             if selected_candidate != "joint":
                 strict_conflicts_blocked += 1
 
-        coordinator_changed_action = (
+        coordinator_overrode_joint = (
             selected_candidate != "joint"
         )
 
@@ -503,7 +513,7 @@ def main():
             throughput_gain
         )
 
-        if coordinator_changed_action:
+        if coordinator_overrode_joint:
             changed_action_gains.append(
                 throughput_gain
             )
@@ -672,14 +682,41 @@ def main():
             f"({strict_block_rate:.2f}%)"
         ),
         "",
+                "",
+        "RESOLUTION CASES SELECTING JOINT",
+        (
+            "Resolution triggered but joint selected: "
+            f"{resolution_joint_cases}"
+        ),
+        (
+            "  individual_proposal_issue: "
+            f"{resolution_joint_by_class['individual_proposal_issue']}"
+        ),
+        (
+            "  indirect_conflict: "
+            f"{resolution_joint_by_class['indirect_conflict']}"
+        ),
+        (
+            "  harmful joint (TJ < T0): "
+            f"{resolution_joint_harmful}"
+        ),
+        (
+            "  mean TJ - T0: "
+            f"{mean(resolution_joint_gains):+.4f}"
+            if resolution_joint_gains
+            else
+            "  mean TJ - T0: N/A"
+        ),
+        "",
         "PERFORMANCE",
+        
         (
             "Mean throughput difference vs "
             "uncoordinated joint execution: "
             f"{mean(throughput_gains):+.4f}"
         ),
         (
-            "Mean gain when coordinator changed action: "
+            "Mean gain when coordinator overrode joint execution: "
             f"{mean(changed_action_gains):+.4f}"
             if changed_action_gains
             else
