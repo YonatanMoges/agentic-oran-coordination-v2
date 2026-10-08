@@ -1,0 +1,4 @@
+policy,throughput_weight,energy_weight,T0,TP,TR,TJ,strict_indirect_conflict,harmful_joint,interaction_classification,selected_candidate,final_throughput,final_energy,joint_selected,harmful_joint_blocked,throughput_feasible
+energy_aware,0.6,0.4,8.6439,8.8548,8.9658,7.4831,True,True,indirect_conflict,resource_only,8.9658,4.0,False,True,True
+balanced,0.7,0.3,8.6439,8.8548,8.9658,7.4831,True,True,indirect_conflict,resource_only,8.9658,4.0,False,True,True
+throughput_focused,0.9,0.1,8.6439,8.8548,8.9658,7.4831,True,True,indirect_conflict,resource_only,8.9658,4.0,False,True,True

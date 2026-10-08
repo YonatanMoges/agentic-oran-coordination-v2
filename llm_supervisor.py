@@ -43,7 +43,7 @@ DEFAULT_MODEL = "gemini-3.5-flash"
 MAX_API_ATTEMPTS = 2
 
 # Base delay before retrying a transient 503.
-RETRY_BASE_SECONDS = 2.0
+RETRY_BASE_SECONDS = 6.0
 
 
 # ============================================================
