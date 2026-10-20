@@ -1,0 +1,2042 @@
+[
+  {
+    "state_id": 1,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.2572881566706195,
+        "BS2": 0.6197104809843937
+      },
+      "UE2": {
+        "BS1": 0.6738203232005486,
+        "BS2": 0.3962810108751568
+      },
+      "UE3": {
+        "BS1": 0.3748738408435551,
+        "BS2": 0.763373451820106
+      },
+      "UE4": {
+        "BS1": 0.4415372819404052,
+        "BS2": 1.3306814732034704
+      }
+    },
+    "noise_power": 0.162955046324503,
+    "users": {
+      "UE1": {
+        "buffer": 78.73450303843664,
+        "arrival_rate": 9.700559639983652,
+        "previous_throughput": 1.8835,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 93.29815643643344,
+        "arrival_rate": 9.240286668249343,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 56.378836298092345,
+        "arrival_rate": 6.322335825531748,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 79.95614717988943,
+        "arrival_rate": 6.700061250631662,
+        "previous_throughput": 4.4394,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE4",
+      "RBG4": "UE1"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 2,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.861859420836926,
+        "BS2": 0.3133125667186547
+      },
+      "UE2": {
+        "BS1": 1.0928098200638399,
+        "BS2": 0.4925293465672949
+      },
+      "UE3": {
+        "BS1": 0.2789445649828412,
+        "BS2": 1.0398127119485265
+      },
+      "UE4": {
+        "BS1": 0.21883047982198375,
+        "BS2": 0.7621188903862097
+      }
+    },
+    "noise_power": 0.10008125603348234,
+    "users": {
+      "UE1": {
+        "buffer": 77.26776270644562,
+        "arrival_rate": 9.476262357407812,
+        "previous_throughput": 2.1884,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 72.505858560394,
+        "arrival_rate": 2.098848030951623,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 55.29469214796768,
+        "arrival_rate": 8.533134525861584,
+        "previous_throughput": 3.3738,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 91.80904959454102,
+        "arrival_rate": 9.781672743143158,
+        "previous_throughput": 1.592,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE4",
+      "RBG2": "UE1",
+      "RBG3": "UE3",
+      "RBG4": "UE3"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE1",
+      "RBG4": "UE2"
+    }
+  },
+  {
+    "state_id": 3,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.6419402571648237,
+        "BS2": 0.24312424026905283
+      },
+      "UE2": {
+        "BS1": 1.2115896960039763,
+        "BS2": 0.19857859489732854
+      },
+      "UE3": {
+        "BS1": 0.4981225403565388,
+        "BS2": 1.0086522117974877
+      },
+      "UE4": {
+        "BS1": 0.27493575117819263,
+        "BS2": 1.175648846800385
+      }
+    },
+    "noise_power": 0.061339375171145315,
+    "users": {
+      "UE1": {
+        "buffer": 52.84858746799836,
+        "arrival_rate": 3.5787839315755328,
+        "previous_throughput": 0.8575,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 56.91332366861837,
+        "arrival_rate": 2.266579410720519,
+        "previous_throughput": 3.0158,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 73.30336047910922,
+        "arrival_rate": 9.854923394907475,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 46.64020246348842,
+        "arrival_rate": 5.766524218958719,
+        "previous_throughput": 3.5221,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE4",
+      "RBG2": "UE1",
+      "RBG3": "UE2",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE2",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 4,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.2497045345647924,
+        "BS2": 0.7048784655922637
+      },
+      "UE2": {
+        "BS1": 0.9852395517576827,
+        "BS2": 0.5793433499966368
+      },
+      "UE3": {
+        "BS1": 0.26794366636673905,
+        "BS2": 1.3473492719567128
+      },
+      "UE4": {
+        "BS1": 0.7303658692863033,
+        "BS2": 1.2815357859866539
+      }
+    },
+    "noise_power": 0.05471820022116269,
+    "users": {
+      "UE1": {
+        "buffer": 87.65669884416484,
+        "arrival_rate": 5.878481056504378,
+        "previous_throughput": 1.3127,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 79.76737853220618,
+        "arrival_rate": 5.937712478370547,
+        "previous_throughput": 0.6319,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 33.372733328279686,
+        "arrival_rate": 9.843074425293292,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 98.58298350509867,
+        "arrival_rate": 8.887513666370698,
+        "previous_throughput": 2.56,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE4",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE1",
+      "RBG4": "UE2"
+    }
+  },
+  {
+    "state_id": 5,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.1363363414652365,
+        "BS2": 0.18084249001879188
+      },
+      "UE2": {
+        "BS1": 1.096986063586215,
+        "BS2": 0.10504464616530228
+      },
+      "UE3": {
+        "BS1": 0.12342964046432768,
+        "BS2": 1.3671954589081765
+      },
+      "UE4": {
+        "BS1": 0.3719119155179399,
+        "BS2": 0.8602583942236434
+      }
+    },
+    "noise_power": 0.17966715965422897,
+    "users": {
+      "UE1": {
+        "buffer": 22.12450863591843,
+        "arrival_rate": 5.0511921534863635,
+        "previous_throughput": 4.1041,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 80.47938671551744,
+        "arrival_rate": 2.7540764257354633,
+        "previous_throughput": 2.442,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 25.704115496016566,
+        "arrival_rate": 4.016081280702229,
+        "previous_throughput": 3.4082,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 62.25787094225399,
+        "arrival_rate": 3.7440151199766545,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE1",
+      "RBG3": "UE2",
+      "RBG4": "UE1"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    }
+  },
+  {
+    "state_id": 6,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.2335100564533263,
+        "BS2": 0.6316738870978361
+      },
+      "UE2": {
+        "BS1": 0.961623935457635,
+        "BS2": 0.3237304580826336
+      },
+      "UE3": {
+        "BS1": 0.07146690478559807,
+        "BS2": 1.1424944971175426
+      },
+      "UE4": {
+        "BS1": 0.3767400221279825,
+        "BS2": 0.6668474584518668
+      }
+    },
+    "noise_power": 0.1765406333123256,
+    "users": {
+      "UE1": {
+        "buffer": 42.76108140088219,
+        "arrival_rate": 8.607506496888888,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 70.17087136547323,
+        "arrival_rate": 8.037039989624937,
+        "previous_throughput": 2.6341,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 51.17993469578287,
+        "arrival_rate": 3.7079147532438084,
+        "previous_throughput": 3.8895,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 49.29494159268159,
+        "arrival_rate": 5.862892289460466,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE3",
+      "RBG4": "UE4"
+    }
+  },
+  {
+    "state_id": 7,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.6622902095699513,
+        "BS2": 0.35065694578096135
+      },
+      "UE2": {
+        "BS1": 1.3740428151537023,
+        "BS2": 0.19171695782453363
+      },
+      "UE3": {
+        "BS1": 0.34265891733730447,
+        "BS2": 1.150728009409324
+      },
+      "UE4": {
+        "BS1": 0.5582517847235461,
+        "BS2": 1.1186360192043039
+      }
+    },
+    "noise_power": 0.05832707433938886,
+    "users": {
+      "UE1": {
+        "buffer": 24.141419704070977,
+        "arrival_rate": 6.744728206654487,
+        "previous_throughput": 0.9045,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 75.77436079014548,
+        "arrival_rate": 5.406888266029215,
+        "previous_throughput": 4.0785,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 93.20792923912063,
+        "arrival_rate": 6.595060339575373,
+        "previous_throughput": 2.7526,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 50.219601402451445,
+        "arrival_rate": 8.704953169040444,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE1",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE2",
+      "RBG4": "UE4"
+    }
+  },
+  {
+    "state_id": 8,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.7364935607076717,
+        "BS2": 0.19476144595958453
+      },
+      "UE2": {
+        "BS1": 0.7903408470916284,
+        "BS2": 0.11688548233158777
+      },
+      "UE3": {
+        "BS1": 0.4597066699512183,
+        "BS2": 1.3985973113075707
+      },
+      "UE4": {
+        "BS1": 0.2952304724130213,
+        "BS2": 0.7038537837215597
+      }
+    },
+    "noise_power": 0.12390525463217078,
+    "users": {
+      "UE1": {
+        "buffer": 36.931592135625735,
+        "arrival_rate": 2.791411564698701,
+        "previous_throughput": 3.2458,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 66.99221152320632,
+        "arrival_rate": 9.690370413414964,
+        "previous_throughput": 2.1146,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 97.02529211471098,
+        "arrival_rate": 9.65868055518456,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 81.71135275384319,
+        "arrival_rate": 9.879787398882272,
+        "previous_throughput": 1.984,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE2",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE4",
+      "RBG4": "UE2"
+    }
+  },
+  {
+    "state_id": 9,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.0576797290265374,
+        "BS2": 0.2452084487154397
+      },
+      "UE2": {
+        "BS1": 1.2587184373100264,
+        "BS2": 0.34003463102017284
+      },
+      "UE3": {
+        "BS1": 0.2581374925085653,
+        "BS2": 1.1542658964644592
+      },
+      "UE4": {
+        "BS1": 0.6994507648564287,
+        "BS2": 1.2502226868487079
+      }
+    },
+    "noise_power": 0.14398397270950708,
+    "users": {
+      "UE1": {
+        "buffer": 93.46715779296404,
+        "arrival_rate": 9.818244548785337,
+        "previous_throughput": 1.7676,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 33.05321481055052,
+        "arrival_rate": 7.914561661572654,
+        "previous_throughput": 3.3222,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 35.918985935801416,
+        "arrival_rate": 2.2358120285739,
+        "previous_throughput": 2.6426,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 79.76228840236244,
+        "arrival_rate": 4.958661854665057,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE1",
+      "RBG3": "UE2",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    }
+  },
+  {
+    "state_id": 10,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.0578689460393342,
+        "BS2": 0.3513628546226055
+      },
+      "UE2": {
+        "BS1": 1.3558136390092832,
+        "BS2": 0.09048185419904285
+      },
+      "UE3": {
+        "BS1": 0.057641808574834905,
+        "BS2": 0.7883665680847813
+      },
+      "UE4": {
+        "BS1": 0.09712738455752933,
+        "BS2": 0.8716592421279812
+      }
+    },
+    "noise_power": 0.052383773571346125,
+    "users": {
+      "UE1": {
+        "buffer": 28.79845311455222,
+        "arrival_rate": 8.066746791729312,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 67.3509619817701,
+        "arrival_rate": 6.916210933040676,
+        "previous_throughput": 9.6858,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 59.88666969001482,
+        "arrival_rate": 9.26060973494377,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 37.2756837426747,
+        "arrival_rate": 5.845008041839635,
+        "previous_throughput": 3.5364,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE3",
+      "RBG4": "UE4"
+    }
+  },
+  {
+    "state_id": 11,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.9406940765899334,
+        "BS2": 0.08774190812978062
+      },
+      "UE2": {
+        "BS1": 1.3545829835069512,
+        "BS2": 0.597642337980312
+      },
+      "UE3": {
+        "BS1": 0.7208457164709395,
+        "BS2": 1.203713260641413
+      },
+      "UE4": {
+        "BS1": 0.14486033766478473,
+        "BS2": 0.6501849610463651
+      }
+    },
+    "noise_power": 0.07583821467720996,
+    "users": {
+      "UE1": {
+        "buffer": 49.061053388538355,
+        "arrival_rate": 6.037244355257687,
+        "previous_throughput": 3.6122,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 99.29407867526906,
+        "arrival_rate": 7.917022135750504,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 60.66881413741779,
+        "arrival_rate": 2.0929194989408932,
+        "previous_throughput": 3.1604,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 64.96374443556687,
+        "arrival_rate": 3.963071760434561,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE3",
+      "RBG4": "UE1"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    }
+  },
+  {
+    "state_id": 12,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.899965143387358,
+        "BS2": 0.045963462680710984
+      },
+      "UE2": {
+        "BS1": 0.9431783431658731,
+        "BS2": 0.2278160895344661
+      },
+      "UE3": {
+        "BS1": 0.5542996351525653,
+        "BS2": 1.2405375283636981
+      },
+      "UE4": {
+        "BS1": 0.1922029511107421,
+        "BS2": 1.345318276933946
+      }
+    },
+    "noise_power": 0.18746581639387166,
+    "users": {
+      "UE1": {
+        "buffer": 30.287289852727373,
+        "arrival_rate": 6.073898971491622,
+        "previous_throughput": 1.9131,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 87.30852846536655,
+        "arrival_rate": 5.516449391423736,
+        "previous_throughput": 2.1173,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 32.76641946857036,
+        "arrival_rate": 3.555070232537231,
+        "previous_throughput": 2.5891,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 66.06804334384927,
+        "arrival_rate": 4.733482446457801,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE2",
+      "RBG3": "UE2",
+      "RBG4": "UE3"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    }
+  },
+  {
+    "state_id": 13,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.3237436131524607,
+        "BS2": 0.22269406168458125
+      },
+      "UE2": {
+        "BS1": 1.1476364520572757,
+        "BS2": 0.18988966194532375
+      },
+      "UE3": {
+        "BS1": 0.45172022728740174,
+        "BS2": 1.0279502421775017
+      },
+      "UE4": {
+        "BS1": 0.2737624780094044,
+        "BS2": 1.3369665892279954
+      }
+    },
+    "noise_power": 0.10737430603292074,
+    "users": {
+      "UE1": {
+        "buffer": 71.6368122589441,
+        "arrival_rate": 8.398556227829157,
+        "previous_throughput": 3.5266,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 82.09580134360597,
+        "arrival_rate": 6.404007158164152,
+        "previous_throughput": 1.7467,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 96.11439971858752,
+        "arrival_rate": 6.664527738682594,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 95.35452718759979,
+        "arrival_rate": 7.697369705114087,
+        "previous_throughput": 3.0028,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE1",
+      "RBG3": "UE1",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE4",
+      "RBG4": "UE2"
+    }
+  },
+  {
+    "state_id": 14,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.3816233563500413,
+        "BS2": 0.3664053365290737
+      },
+      "UE2": {
+        "BS1": 1.393715818293763,
+        "BS2": 0.1441135189888392
+      },
+      "UE3": {
+        "BS1": 0.15225672446474797,
+        "BS2": 0.6303488099487286
+      },
+      "UE4": {
+        "BS1": 0.32101715752611243,
+        "BS2": 1.2482451126403573
+      }
+    },
+    "noise_power": 0.16028601927102593,
+    "users": {
+      "UE1": {
+        "buffer": 83.84896670952159,
+        "arrival_rate": 6.424456198922473,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 46.85509893979544,
+        "arrival_rate": 7.0711993646360165,
+        "previous_throughput": 3.3677,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 52.22289056751442,
+        "arrival_rate": 7.14122489562475,
+        "previous_throughput": 3.2111,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 59.72054683931007,
+        "arrival_rate": 8.0987487418474,
+        "previous_throughput": 1.6881,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE2",
+      "RBG3": "UE3",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    }
+  },
+  {
+    "state_id": 15,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.241230963136028,
+        "BS2": 0.7364260850515559
+      },
+      "UE2": {
+        "BS1": 0.775615237052995,
+        "BS2": 0.18723540840338507
+      },
+      "UE3": {
+        "BS1": 0.39305502736273235,
+        "BS2": 1.2521143651548505
+      },
+      "UE4": {
+        "BS1": 0.14987363394439368,
+        "BS2": 1.1668193635483952
+      }
+    },
+    "noise_power": 0.07447448061161277,
+    "users": {
+      "UE1": {
+        "buffer": 52.40155070339404,
+        "arrival_rate": 5.105659336230258,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 91.11313556131665,
+        "arrival_rate": 2.429508424175264,
+        "previous_throughput": 2.7923,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 29.30071426073445,
+        "arrival_rate": 4.989957493078276,
+        "previous_throughput": 2.5914,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 88.04641496469371,
+        "arrival_rate": 7.214230654179163,
+        "previous_throughput": 2.0419,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 1.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE4",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 16,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.3011258168799273,
+        "BS2": 0.1391726588315417
+      },
+      "UE2": {
+        "BS1": 1.2825057360629244,
+        "BS2": 0.6313317927018467
+      },
+      "UE3": {
+        "BS1": 0.14009397291751988,
+        "BS2": 0.6391060233240135
+      },
+      "UE4": {
+        "BS1": 0.3544455591614871,
+        "BS2": 0.8452572694349694
+      }
+    },
+    "noise_power": 0.0696883139488644,
+    "users": {
+      "UE1": {
+        "buffer": 28.164148498314326,
+        "arrival_rate": 9.295841567818353,
+        "previous_throughput": 2.2444,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 33.194253050719325,
+        "arrival_rate": 2.608145602158861,
+        "previous_throughput": 0.9728,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 40.184986072939154,
+        "arrival_rate": 6.361594295952071,
+        "previous_throughput": 2.8264,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 88.62770653429101,
+        "arrival_rate": 4.802465923322553,
+        "previous_throughput": 2.3178,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE3",
+      "RBG3": "UE2",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    }
+  },
+  {
+    "state_id": 17,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.9576988005128708,
+        "BS2": 0.45117338163243365
+      },
+      "UE2": {
+        "BS1": 1.0922072104257827,
+        "BS2": 0.5849821824660655
+      },
+      "UE3": {
+        "BS1": 0.5780615107010848,
+        "BS2": 1.2954287409949186
+      },
+      "UE4": {
+        "BS1": 0.20110211831222546,
+        "BS2": 0.6345324573809697
+      }
+    },
+    "noise_power": 0.09646205300504146,
+    "users": {
+      "UE1": {
+        "buffer": 43.95179240526157,
+        "arrival_rate": 2.35760430921788,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 71.71258950920618,
+        "arrival_rate": 7.616292495537686,
+        "previous_throughput": 1.8429,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 48.61121098964941,
+        "arrival_rate": 2.2713413998785015,
+        "previous_throughput": 1.2722,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 58.67076118600718,
+        "arrival_rate": 9.094870691020354,
+        "previous_throughput": 2.9848,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE4",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    }
+  },
+  {
+    "state_id": 18,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.7684530225853395,
+        "BS2": 0.3190078678584345
+      },
+      "UE2": {
+        "BS1": 0.9350622984404116,
+        "BS2": 0.3603350024324689
+      },
+      "UE3": {
+        "BS1": 0.4235413999351132,
+        "BS2": 1.0250443166867422
+      },
+      "UE4": {
+        "BS1": 0.19083795640728687,
+        "BS2": 1.0560544041289723
+      }
+    },
+    "noise_power": 0.12856483810835828,
+    "users": {
+      "UE1": {
+        "buffer": 27.958273353062957,
+        "arrival_rate": 9.1372580028771,
+        "previous_throughput": 2.1486,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 56.01549207129014,
+        "arrival_rate": 5.06566904079526,
+        "previous_throughput": 2.2706,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 36.058790836488576,
+        "arrival_rate": 8.0873930359808,
+        "previous_throughput": 1.0361,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 25.70313828803763,
+        "arrival_rate": 5.369250602149791,
+        "previous_throughput": 1.6181,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 1.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE3",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 19,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.1141079430466687,
+        "BS2": 0.08955639940836693
+      },
+      "UE2": {
+        "BS1": 1.0408194662704902,
+        "BS2": 0.2692876016121067
+      },
+      "UE3": {
+        "BS1": 0.22080790042759232,
+        "BS2": 1.234074974412819
+      },
+      "UE4": {
+        "BS1": 0.15325866394564894,
+        "BS2": 1.0174915970211191
+      }
+    },
+    "noise_power": 0.1844204427607115,
+    "users": {
+      "UE1": {
+        "buffer": 66.60380348463315,
+        "arrival_rate": 9.834038794609228,
+        "previous_throughput": 3.3496,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 42.81750647909586,
+        "arrival_rate": 5.402334119377231,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 85.1174925316078,
+        "arrival_rate": 9.80613888009475,
+        "previous_throughput": 5.9065,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 35.769511505025605,
+        "arrival_rate": 6.462026243199277,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE1",
+      "RBG4": "UE3"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE1",
+      "RBG4": "UE2"
+    }
+  },
+  {
+    "state_id": 20,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.2397509965283287,
+        "BS2": 0.07352130893344255
+      },
+      "UE2": {
+        "BS1": 1.2534739334338805,
+        "BS2": 0.07858494191641667
+      },
+      "UE3": {
+        "BS1": 0.11800024217272231,
+        "BS2": 0.6379372885510303
+      },
+      "UE4": {
+        "BS1": 0.22330832147230367,
+        "BS2": 0.7479716312059644
+      }
+    },
+    "noise_power": 0.14770853807140938,
+    "users": {
+      "UE1": {
+        "buffer": 60.939988985969904,
+        "arrival_rate": 4.381188954219527,
+        "previous_throughput": 2.3802,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 20.62165514959334,
+        "arrival_rate": 8.938767857010795,
+        "previous_throughput": 2.3537,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 81.74796122443811,
+        "arrival_rate": 6.498239225643472,
+        "previous_throughput": 2.5365,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 36.3102039591672,
+        "arrival_rate": 4.020633441352325,
+        "previous_throughput": 2.3311,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE1",
+      "RBG4": "UE4"
+    }
+  },
+  {
+    "state_id": 21,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.8509307042991728,
+        "BS2": 0.2600601588184069
+      },
+      "UE2": {
+        "BS1": 0.757985505500461,
+        "BS2": 0.10533514677057407
+      },
+      "UE3": {
+        "BS1": 0.39633416331706034,
+        "BS2": 0.9320835269804442
+      },
+      "UE4": {
+        "BS1": 0.09104908468682757,
+        "BS2": 0.9923766999260725
+      }
+    },
+    "noise_power": 0.06385860167713206,
+    "users": {
+      "UE1": {
+        "buffer": 78.23017847106726,
+        "arrival_rate": 5.914013129952032,
+        "previous_throughput": 3.1507,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 55.86357653504753,
+        "arrival_rate": 4.656137991653549,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 32.60634558495517,
+        "arrival_rate": 6.564654410357841,
+        "previous_throughput": 0.8024,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 26.11477108468901,
+        "arrival_rate": 4.483444188565084,
+        "previous_throughput": 3.9598,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 1.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE1",
+      "RBG3": "UE4",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE2",
+      "RBG4": "UE3"
+    }
+  },
+  {
+    "state_id": 22,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.38538631631795,
+        "BS2": 0.21302067806565156
+      },
+      "UE2": {
+        "BS1": 1.3246011132087254,
+        "BS2": 0.6753858948777761
+      },
+      "UE3": {
+        "BS1": 0.3966660489156875,
+        "BS2": 1.1839703255176266
+      },
+      "UE4": {
+        "BS1": 0.5324436337774233,
+        "BS2": 0.8940061380364326
+      }
+    },
+    "noise_power": 0.07848430633342364,
+    "users": {
+      "UE1": {
+        "buffer": 29.27857605052358,
+        "arrival_rate": 4.364191680419305,
+        "previous_throughput": 3.8106,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 43.45002331983981,
+        "arrival_rate": 4.547709479604673,
+        "previous_throughput": 0.9462,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 72.92738269390009,
+        "arrival_rate": 2.4022977316961542,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 40.862044507142656,
+        "arrival_rate": 5.920187448547615,
+        "previous_throughput": 1.9733,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE2",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE2",
+      "RBG4": "UE4"
+    }
+  },
+  {
+    "state_id": 23,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.1371256676919952,
+        "BS2": 0.19241127084120832
+      },
+      "UE2": {
+        "BS1": 0.6348856500674168,
+        "BS2": 0.10413622565793029
+      },
+      "UE3": {
+        "BS1": 0.1297105102618562,
+        "BS2": 0.8096076866115786
+      },
+      "UE4": {
+        "BS1": 0.5102139236027258,
+        "BS2": 0.8616461367697648
+      }
+    },
+    "noise_power": 0.05977779691890506,
+    "users": {
+      "UE1": {
+        "buffer": 43.51280781019752,
+        "arrival_rate": 8.455644981401548,
+        "previous_throughput": 1.8309,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 35.00758763723457,
+        "arrival_rate": 4.8166162365580725,
+        "previous_throughput": 3.5042,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 64.39214391789994,
+        "arrival_rate": 9.587444370121945,
+        "previous_throughput": 3.2548,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 88.57477699133814,
+        "arrival_rate": 2.3425106242206892,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE2",
+      "RBG3": "UE2",
+      "RBG4": "UE1"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 24,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.8001892487142244,
+        "BS2": 0.29069342931445846
+      },
+      "UE2": {
+        "BS1": 0.8577379976562881,
+        "BS2": 0.43329534989093754
+      },
+      "UE3": {
+        "BS1": 0.2243759095499263,
+        "BS2": 0.772896469148994
+      },
+      "UE4": {
+        "BS1": 0.20604348831635094,
+        "BS2": 0.909477039055444
+      }
+    },
+    "noise_power": 0.051360930823945605,
+    "users": {
+      "UE1": {
+        "buffer": 95.69451182473648,
+        "arrival_rate": 6.676212042870417,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 36.4985306001661,
+        "arrival_rate": 7.953490740286554,
+        "previous_throughput": 2.6575,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 61.69041703215076,
+        "arrival_rate": 8.925398172561474,
+        "previous_throughput": 2.0948,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 33.67402903888171,
+        "arrival_rate": 8.146970963087693,
+        "previous_throughput": 1.2378,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 1.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE2",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    }
+  },
+  {
+    "state_id": 25,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.9226950445706039,
+        "BS2": 0.2575728102868535
+      },
+      "UE2": {
+        "BS1": 1.1053442846324368,
+        "BS2": 0.5782234640455896
+      },
+      "UE3": {
+        "BS1": 0.375190641929335,
+        "BS2": 1.0923630779102507
+      },
+      "UE4": {
+        "BS1": 0.2764831867569646,
+        "BS2": 0.810794117064155
+      }
+    },
+    "noise_power": 0.1970068625615521,
+    "users": {
+      "UE1": {
+        "buffer": 26.377400853175608,
+        "arrival_rate": 9.266834231015133,
+        "previous_throughput": 3.0751,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 33.269945829147176,
+        "arrival_rate": 8.468698186073901,
+        "previous_throughput": 1.1006,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 23.801069812422647,
+        "arrival_rate": 3.6672173197212503,
+        "previous_throughput": 2.1567,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 53.40672292549871,
+        "arrival_rate": 3.474017009295462,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE1",
+      "RBG3": "UE3",
+      "RBG4": "UE1"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE2",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 26,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.261941627840942,
+        "BS2": 0.20783795679661268
+      },
+      "UE2": {
+        "BS1": 0.625017678886482,
+        "BS2": 0.2844669579456257
+      },
+      "UE3": {
+        "BS1": 0.40747340820611405,
+        "BS2": 1.0320426239463891
+      },
+      "UE4": {
+        "BS1": 0.4165582332533754,
+        "BS2": 1.0363532686632189
+      }
+    },
+    "noise_power": 0.07945301680826442,
+    "users": {
+      "UE1": {
+        "buffer": 45.341644513218746,
+        "arrival_rate": 4.54313066150795,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 96.61737685809922,
+        "arrival_rate": 2.9063368024886866,
+        "previous_throughput": 2.6211,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 92.2249808852728,
+        "arrival_rate": 3.8168567021610107,
+        "previous_throughput": 1.6843,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 57.10284362976842,
+        "arrival_rate": 8.163912947078712,
+        "previous_throughput": 0.8317,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 1.0
+    },
+    "current_allocation": {
+      "RBG1": "UE4",
+      "RBG2": "UE3",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE3",
+      "RBG4": "UE4"
+    }
+  },
+  {
+    "state_id": 27,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.1092130459917096,
+        "BS2": 0.13022789421679795
+      },
+      "UE2": {
+        "BS1": 1.3998531399925336,
+        "BS2": 0.3524423425600544
+      },
+      "UE3": {
+        "BS1": 0.24925237359839628,
+        "BS2": 1.1763066628811465
+      },
+      "UE4": {
+        "BS1": 0.29368282503092846,
+        "BS2": 1.3023048293248412
+      }
+    },
+    "noise_power": 0.15403007375176547,
+    "users": {
+      "UE1": {
+        "buffer": 73.3174832988321,
+        "arrival_rate": 4.3062191371514835,
+        "previous_throughput": 3.7564,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 67.6532186963649,
+        "arrival_rate": 9.535898746558376,
+        "previous_throughput": 1.3949,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 78.09669091948183,
+        "arrival_rate": 2.6929891779542414,
+        "previous_throughput": 2.7727,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 96.78086497533661,
+        "arrival_rate": 6.705205637170879,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE3",
+      "RBG3": "UE1",
+      "RBG4": "UE2"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 28,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.8270193540378448,
+        "BS2": 0.49447337778673617
+      },
+      "UE2": {
+        "BS1": 0.7167822100833146,
+        "BS2": 0.3888204199927253
+      },
+      "UE3": {
+        "BS1": 0.1694985637609215,
+        "BS2": 0.817690026913828
+      },
+      "UE4": {
+        "BS1": 0.19451574234197494,
+        "BS2": 0.6010827731049649
+      }
+    },
+    "noise_power": 0.13687450865874673,
+    "users": {
+      "UE1": {
+        "buffer": 67.902149120119,
+        "arrival_rate": 4.86850306125323,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 95.80694475644619,
+        "arrival_rate": 9.592234861949025,
+        "previous_throughput": 1.898,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 21.0777349453534,
+        "arrival_rate": 8.099259538529477,
+        "previous_throughput": 1.4427,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 69.01919675403545,
+        "arrival_rate": 4.431089843170524,
+        "previous_throughput": 2.1992,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 1.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 29,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.3935776877198038,
+        "BS2": 0.5766392892796969
+      },
+      "UE2": {
+        "BS1": 1.3834503877743414,
+        "BS2": 0.1291621608981595
+      },
+      "UE3": {
+        "BS1": 0.5448809515942086,
+        "BS2": 0.9569073032300413
+      },
+      "UE4": {
+        "BS1": 0.7190418039880835,
+        "BS2": 1.2781937935566239
+      }
+    },
+    "noise_power": 0.1933192279892254,
+    "users": {
+      "UE1": {
+        "buffer": 66.31843683714767,
+        "arrival_rate": 5.7595743303051625,
+        "previous_throughput": 1.5725,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 23.65869733363846,
+        "arrival_rate": 2.5952321387996022,
+        "previous_throughput": 1.7579,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 84.79283693688585,
+        "arrival_rate": 8.486028433423192,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 77.81139995428738,
+        "arrival_rate": 4.84581051556051,
+        "previous_throughput": 2.3793,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 1.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE2",
+      "RBG3": "UE1",
+      "RBG4": "UE4"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE4",
+      "RBG4": "UE1"
+    }
+  },
+  {
+    "state_id": 30,
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.0149856364844734,
+        "BS2": 0.299881901425794
+      },
+      "UE2": {
+        "BS1": 1.245841308000042,
+        "BS2": 0.5277557947981354
+      },
+      "UE3": {
+        "BS1": 0.397083676603266,
+        "BS2": 0.6957905875361886
+      },
+      "UE4": {
+        "BS1": 0.3443216932100002,
+        "BS2": 0.9436002612777437
+      }
+    },
+    "noise_power": 0.13054931512462664,
+    "users": {
+      "UE1": {
+        "buffer": 31.022190325547186,
+        "arrival_rate": 8.08567768731547,
+        "previous_throughput": 3.1414,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 88.49603901251575,
+        "arrival_rate": 2.739318855374652,
+        "previous_throughput": 1.2951,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 31.256112175022103,
+        "arrival_rate": 3.1510519862154753,
+        "previous_throughput": 1.7037,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 82.92968437964474,
+        "arrival_rate": 9.46468775831211,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      }
+    },
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE3",
+      "RBG2": "UE1",
+      "RBG3": "UE2",
+      "RBG4": "UE1"
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE4",
+      "RBG4": "UE3"
+    }
+  }
+]

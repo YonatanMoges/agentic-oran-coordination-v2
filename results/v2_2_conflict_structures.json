@@ -1,0 +1,466 @@
+{
+  "revise_both": {
+    "trial": 11,
+    "archetype": "revise_both",
+    "current_power": {
+      "BS1": 2.0,
+      "BS2": 2.0
+    },
+    "power_proposal": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE4",
+      "RBG3": "UE2",
+      "RBG4": "UE3"
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE1"
+    },
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.015931047992848,
+        "BS2": 0.42630427508518215
+      },
+      "UE2": {
+        "BS1": 1.1907752187507976,
+        "BS2": 0.6764413450901005
+      },
+      "UE3": {
+        "BS1": 0.3065261046423657,
+        "BS2": 1.2495710965175924
+      },
+      "UE4": {
+        "BS1": 0.5175621265250759,
+        "BS2": 1.2861765626394532
+      }
+    },
+    "noise_power": 0.17306163956337134,
+    "users": {
+      "UE1": {
+        "buffer": 64.17424619506701,
+        "arrival_rate": 9.868863406962081,
+        "previous_throughput": 1.5758,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 63.140239753286,
+        "arrival_rate": 9.74171360553674,
+        "previous_throughput": 1.3565,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 66.22082872547641,
+        "arrival_rate": 4.270491585221075,
+        "previous_throughput": 2.0632,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 84.67494353684015,
+        "arrival_rate": 6.523688222175438,
+        "previous_throughput": 1.6457,
+        "channel_quality": 10.0
+      }
+    },
+    "interaction": {
+      "T0": 6.6413,
+      "TP": 6.7634,
+      "TR": 6.9305,
+      "TJ": 6.3395,
+      "E0": 4.0,
+      "EP": 5.0,
+      "ER": 4.0,
+      "EJ": 5.0
+    },
+    "best_candidate": {
+      "name": "revise_both_3",
+      "strategy": "revise_both",
+      "throughput": 7.401,
+      "energy": 4.01,
+      "utility": 0.4594,
+      "metadata": {
+        "changed_bs": "BS1",
+        "alpha": 0.01,
+        "changed_rbg": "RBG4"
+      }
+    },
+    "shared_normalization": {
+      "Tmax": 7.401,
+      "Emax": 5.0
+    }
+  },
+  "resource_only": {
+    "trial": 15,
+    "archetype": "resource_only",
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 1.0
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE3",
+      "RBG3": "UE1",
+      "RBG4": "UE4"
+    },
+    "resource_proposal": {
+      "RBG1": "UE1",
+      "RBG2": "UE1",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    },
+    "channel_gains": {
+      "UE1": {
+        "BS1": 1.1256837463649814,
+        "BS2": 0.6176567496937334
+      },
+      "UE2": {
+        "BS1": 1.0598598557864107,
+        "BS2": 0.524940163129048
+      },
+      "UE3": {
+        "BS1": 0.1830568859778559,
+        "BS2": 1.167893757040116
+      },
+      "UE4": {
+        "BS1": 0.1549600888302906,
+        "BS2": 0.9777926429439134
+      }
+    },
+    "noise_power": 0.06717625446677511,
+    "users": {
+      "UE1": {
+        "buffer": 81.17372561973094,
+        "arrival_rate": 8.147101957894854,
+        "previous_throughput": 2.5683,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 61.36555703648392,
+        "arrival_rate": 6.236918083184427,
+        "previous_throughput": 2.6713,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 69.64556016182355,
+        "arrival_rate": 7.269870977177886,
+        "previous_throughput": 1.5335,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 48.571655905620574,
+        "arrival_rate": 6.096703194565686,
+        "previous_throughput": 1.5048,
+        "channel_quality": 10.0
+      }
+    },
+    "interaction": {
+      "T0": 8.2778,
+      "TP": 8.633,
+      "TR": 9.3414,
+      "TJ": 6.6183,
+      "E0": 4.0,
+      "EP": 5.0,
+      "ER": 4.0,
+      "EJ": 5.0
+    },
+    "best_candidate": {
+      "name": "resource_only",
+      "strategy": "prefer_resource",
+      "throughput": 9.3414,
+      "energy": 4.0,
+      "utility": 0.4996661101836394,
+      "metadata": {}
+    },
+    "shared_normalization": {
+      "Tmax": 9.3414,
+      "Emax": 5.99
+    }
+  },
+  "moderate_power": {
+    "trial": 239,
+    "archetype": "moderate_power",
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 1.0
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE4",
+      "RBG2": "UE3",
+      "RBG3": "UE4",
+      "RBG4": "UE2"
+    },
+    "resource_proposal": {
+      "RBG1": "UE3",
+      "RBG2": "UE3",
+      "RBG3": "UE1",
+      "RBG4": "UE2"
+    },
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.7141348591627379,
+        "BS2": 0.20316229682784823
+      },
+      "UE2": {
+        "BS1": 0.6925279196606864,
+        "BS2": 0.3479901656393486
+      },
+      "UE3": {
+        "BS1": 0.6294702293219456,
+        "BS2": 1.3150262645858608
+      },
+      "UE4": {
+        "BS1": 0.6210704096043416,
+        "BS2": 1.2043066400223865
+      }
+    },
+    "noise_power": 0.06129715690309397,
+    "users": {
+      "UE1": {
+        "buffer": 60.73073898669237,
+        "arrival_rate": 5.239880758691749,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 22.586579908070547,
+        "arrival_rate": 5.403408654700622,
+        "previous_throughput": 2.6031,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 83.14617695836982,
+        "arrival_rate": 8.636255038391345,
+        "previous_throughput": 0.7437,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 22.55622239692854,
+        "arrival_rate": 6.965312459468178,
+        "previous_throughput": 1.4023,
+        "channel_quality": 10.0
+      }
+    },
+    "interaction": {
+      "T0": 4.7491,
+      "TP": 6.9982,
+      "TR": 7.2766,
+      "TJ": 6.8092,
+      "E0": 4.0,
+      "EP": 5.0,
+      "ER": 4.0,
+      "EJ": 5.0
+    },
+    "best_candidate": {
+      "name": "moderate_power_100",
+      "strategy": "moderate_power",
+      "throughput": 6.7962,
+      "energy": 3.02,
+      "utility": 0.50253402208566,
+      "metadata": {
+        "changed_bs": "BS2",
+        "alpha": 0.01
+      }
+    },
+    "shared_normalization": {
+      "Tmax": 7.2766,
+      "Emax": 5.99
+    }
+  },
+  "moderate_resource": {
+    "trial": 1707,
+    "archetype": "moderate_resource",
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 1.0
+    },
+    "power_proposal": {
+      "BS1": 2.0,
+      "BS2": 3.0
+    },
+    "current_allocation": {
+      "RBG1": "UE2",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE3"
+    },
+    "resource_proposal": {
+      "RBG1": "UE2",
+      "RBG2": "UE2",
+      "RBG3": "UE3",
+      "RBG4": "UE4"
+    },
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.6547887922379841,
+        "BS2": 0.13387478166179462
+      },
+      "UE2": {
+        "BS1": 0.9134876399571483,
+        "BS2": 0.3698978718713915
+      },
+      "UE3": {
+        "BS1": 0.4213143918096281,
+        "BS2": 0.8048805512764243
+      },
+      "UE4": {
+        "BS1": 0.26510772822526135,
+        "BS2": 1.286478743422089
+      }
+    },
+    "noise_power": 0.08263342520692538,
+    "users": {
+      "UE1": {
+        "buffer": 27.98239127714443,
+        "arrival_rate": 2.4063644378420843,
+        "previous_throughput": 0.0,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 95.8645874994055,
+        "arrival_rate": 5.954822103176066,
+        "previous_throughput": 2.8188,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 39.29989009676595,
+        "arrival_rate": 7.025907387210544,
+        "previous_throughput": 1.352,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 35.52921776311536,
+        "arrival_rate": 3.052636886866255,
+        "previous_throughput": 1.3018,
+        "channel_quality": 10.0
+      }
+    },
+    "interaction": {
+      "T0": 5.4726,
+      "TP": 7.9116,
+      "TR": 7.6154,
+      "TJ": 7.4002,
+      "E0": 4.0,
+      "EP": 5.0,
+      "ER": 4.0,
+      "EJ": 5.0
+    },
+    "best_candidate": {
+      "name": "moderate_resource_1",
+      "strategy": "moderate_resource",
+      "throughput": 8.9271,
+      "energy": 5.0,
+      "utility": 0.4495826377295492,
+      "metadata": {
+        "changed_rbg": "RBG2"
+      }
+    },
+    "shared_normalization": {
+      "Tmax": 8.9271,
+      "Emax": 5.99
+    }
+  },
+  "power_only": {
+    "trial": 2074,
+    "archetype": "power_only",
+    "current_power": {
+      "BS1": 3.0,
+      "BS2": 3.0
+    },
+    "power_proposal": {
+      "BS1": 3.0,
+      "BS2": 2.0
+    },
+    "current_allocation": {
+      "RBG1": "UE1",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    },
+    "resource_proposal": {
+      "RBG1": "UE4",
+      "RBG2": "UE4",
+      "RBG3": "UE3",
+      "RBG4": "UE2"
+    },
+    "channel_gains": {
+      "UE1": {
+        "BS1": 0.6853196603954941,
+        "BS2": 0.3227446788097924
+      },
+      "UE2": {
+        "BS1": 1.110240749667315,
+        "BS2": 0.47870331745943623
+      },
+      "UE3": {
+        "BS1": 0.5752017083267603,
+        "BS2": 1.2335393694672443
+      },
+      "UE4": {
+        "BS1": 0.39961845386087386,
+        "BS2": 0.8974351378997583
+      }
+    },
+    "noise_power": 0.09122587252327569,
+    "users": {
+      "UE1": {
+        "buffer": 24.014540573188896,
+        "arrival_rate": 5.069072340128278,
+        "previous_throughput": 1.5561,
+        "channel_quality": 10.0
+      },
+      "UE2": {
+        "buffer": 58.42561151106909,
+        "arrival_rate": 5.3005978404881295,
+        "previous_throughput": 1.6694,
+        "channel_quality": 10.0
+      },
+      "UE3": {
+        "buffer": 92.1739838224427,
+        "arrival_rate": 7.5128248633577694,
+        "previous_throughput": 1.6026,
+        "channel_quality": 10.0
+      },
+      "UE4": {
+        "buffer": 98.69838187601664,
+        "arrival_rate": 9.282428561285045,
+        "previous_throughput": 1.6262,
+        "channel_quality": 10.0
+      }
+    },
+    "interaction": {
+      "T0": 6.4542,
+      "TP": 6.48,
+      "TR": 6.5243,
+      "TJ": 5.8153,
+      "E0": 6.0,
+      "EP": 5.0,
+      "ER": 6.0,
+      "EJ": 5.0
+    },
+    "best_candidate": {
+      "name": "power_only",
+      "strategy": "prefer_power",
+      "throughput": 6.48,
+      "energy": 5.0,
+      "utility": 0.4452469996781264,
+      "metadata": {}
+    },
+    "shared_normalization": {
+      "Tmax": 6.5243,
+      "Emax": 6.0
+    }
+  }
+}
