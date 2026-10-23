@@ -1,0 +1,47 @@
+========================================================================
+FINE-GRAINED NEGOTIATION FRACTION ABLATION
+========================================================================
+
+Seed: 20261008
+Trials: 5000
+Utility weights: T=0.70, E=0.30
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1101
+individual_proposal_issue: 3503
+indirect_conflict: 396
+
+INDIRECT-CONFLICT DECISIONS
+Indirect conflicts evaluated: 396
+Negotiated candidate selected: 37/396 (9.34%)
+Original candidate retained: 359/396
+
+SAFETY
+Throughput-feasibility violations: 0
+
+ALL INDIRECT CONFLICTS
+Mean throughput difference (augmented - original): +0.043268
+Mean energy difference (augmented - original): +0.015556
+
+WHEN NEGOTIATION WAS SELECTED
+Mean throughput difference: +0.372754
+Mean energy difference: +0.058378
+
+SELECTED FRACTIONS
+0.010: 35
+0.025: 0
+0.050: 1
+0.075: 0
+0.100: 1
+0.150: 0
+0.200: 0
+
+SELECTED CHANGED BS
+BS1: 21
+BS2: 16
+
+FILES
+results/v2_2_fraction_ablation_20261009_015930.csv
+results/v2_2_fraction_ablation_latest.csv
+results/v2_2_fraction_ablation_20261009_015930_summary.txt
+results/v2_2_fraction_ablation_latest_summary.txt

@@ -1,0 +1,49 @@
+========================================================================
+POLICY-CONSISTENT NEGOTIATION COMPARISON
+========================================================================
+
+Seed: 20261008
+Trials: 5000
+Utility weights: T=0.70, E=0.30
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1101
+individual_proposal_issue: 3503
+indirect_conflict: 396
+
+INDIRECT-CONFLICT DECISIONS
+Indirect conflicts evaluated: 396
+Negotiated candidate selected: 27/396 (6.82%)
+Original candidate retained: 369/396
+
+SAFETY
+Throughput-feasibility violations: 0
+
+ALL INDIRECT CONFLICTS
+Mean throughput difference (augmented - original): +0.035203
+Mean energy difference (augmented - original): +0.030303
+
+WHEN A NEGOTIATED CANDIDATE WAS SELECTED
+Mean throughput difference: +0.392522
+Mean energy difference: +0.296296
+
+SELECTED NEGOTIATION FRACTIONS
+0.10: 27
+0.20: 0
+0.30: 0
+0.40: 0
+0.50: 0
+0.60: 0
+0.70: 0
+0.80: 0
+0.90: 0
+
+SELECTED CHANGED BS
+BS1: 16
+BS2: 11
+
+FILES
+results/v2_2_policy_comparison_20261009_015702.csv
+results/v2_2_policy_comparison_latest.csv
+results/v2_2_policy_comparison_20261009_015702_summary.txt
+results/v2_2_policy_comparison_latest_summary.txt

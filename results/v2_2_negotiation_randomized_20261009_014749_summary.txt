@@ -1,0 +1,44 @@
+====================================================================
+V2.2 RANDOMIZED NEGOTIATION STUDY
+====================================================================
+
+Seed: 20261008
+Trials: 5000
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1101
+individual_proposal_issue: 3503
+indirect_conflict: 396
+
+NEGOTIATION
+Negotiation triggered: 396
+Conflicts with at least one feasible intermediate compromise: 342/396 (86.36%)
+Conflicts where negotiated compromise beat best original V2 candidate: 25/396 (6.31%)
+Conflicts where original V2 candidate remained at least as good: 371
+
+SAFETY
+Negotiated feasibility violations: 0
+
+IMPROVEMENT WHEN NEGOTIATION WON
+Mean throughput improvement over best original V2 candidate: +0.547560
+
+BEST COMPROMISE FRACTIONS
+0.10: 25
+0.20: 0
+0.30: 0
+0.40: 0
+0.50: 0
+0.60: 0
+0.70: 0
+0.80: 0
+0.90: 0
+
+BEST CHANGED BS
+BS1: 14
+BS2: 11
+
+FILES
+results/v2_2_negotiation_randomized_20261009_014749.csv
+results/v2_2_negotiation_randomized_latest.csv
+results/v2_2_negotiation_randomized_20261009_014749_summary.txt
+results/v2_2_negotiation_randomized_latest_summary.txt

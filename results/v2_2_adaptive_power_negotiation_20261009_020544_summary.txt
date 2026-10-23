@@ -1,0 +1,47 @@
+============================================================================
+ADAPTIVE POWER NEGOTIATION STUDY
+============================================================================
+
+Seed: 20261008
+Trials: 5000
+Alpha search: 0.01 to 0.99 in increments of 0.01
+Utility weights: T=0.70, E=0.30
+
+INTERACTION CLASSIFICATIONS
+safe_joint: 1101
+individual_proposal_issue: 3503
+indirect_conflict: 396
+
+INDIRECT-CONFLICT DECISIONS
+Indirect conflicts evaluated: 396
+Negotiated candidate selected: 2/396 (0.51%)
+Original candidate retained: 394/396
+
+SAFETY
+Throughput-feasibility violations: 0
+
+ALL INDIRECT CONFLICTS
+Mean throughput difference (adaptive - original): -0.000787
+Mean energy difference (adaptive - original): -0.000758
+Mean utility difference (adaptive - original): +0.000001
+
+WHEN NEGOTIATION WAS SELECTED
+Mean throughput difference: -0.155900
+Mean energy difference: -0.150000
+Mean utility difference: +0.000273
+
+SELECTED ALPHA STATISTICS
+Minimum selected alpha: 0.04
+Maximum selected alpha: 0.11
+Mean selected alpha: 0.0750
+Median selected alpha: 0.0750
+
+MOST COMMON SELECTED ALPHAS
+0.04: 1
+0.11: 1
+
+FILES
+results/v2_2_adaptive_power_negotiation_20261009_020544.csv
+results/v2_2_adaptive_power_negotiation_latest.csv
+results/v2_2_adaptive_power_negotiation_20261009_020544_summary.txt
+results/v2_2_adaptive_power_negotiation_latest_summary.txt
